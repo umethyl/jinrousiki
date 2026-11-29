@@ -38,14 +38,14 @@ class Role_serve_support extends RoleAbility_serve_support {
   protected function IgnoreVoteKillActionActor($uname) {
     $list = DB::$USER->ByUname($uname)->GetPartner($this->role);
     if (null === $list) {
-      return false;
+      return true;
     }
 
     //ここに来ている時点で配列には従者系しかいないはずなので
     //役職を参照せずに生存・能力喪失判定を行う
     foreach ($list as $id) {
       $user = DB::$USER->ByID($id);
-      if (true === $user->IsDead() || true === $user->IsActive()) {
+      if (true === $user->IsLive() && true === $user->IsActive()) {
 	return false;
       }
     }
