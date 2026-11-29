@@ -151,6 +151,7 @@ final class RoleData {
     'jammer_servant'		=> '参謀',
     'sweet_servant'		=> '仲人',
     'barrier_servant'		=> '番犬',
+    'dummy_servant'		=> '夢従者',
     'doll'			=> '上海人形',
     'friend_doll'		=> '仏蘭西人形',
     'phantom_doll'		=> '倫敦人形',
