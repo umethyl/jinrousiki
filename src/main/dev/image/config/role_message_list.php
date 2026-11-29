@@ -478,6 +478,10 @@ class RoleMessageList {
     'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#家臣#です。初日の夜に主となる人を選び、_投票数_の支援を行います。二日目以降は支援を打ち切ることもできます。",
    'type' => 'servant', 'delimiter' => ['_' => 'authority']];
 
+  public $corpse_servant = [
+    'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#死人遣い#です。初日の夜に主となる人を選び、死者になったら_投票数_を獲得します。二日目以降は^蘇生^を=妨害=することもできます。",
+    'type' => 'servant', 'delimiter' => ['_' => 'authority', '^' => 'revive', '=' => 'wolf']];
+
   public $jammer_servant = [
     'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#参謀#です。初日の夜に主となる人を選び、_占い_・^霊能^を=妨害=します。二日目以降に主の死体から^正体^を調べることもできます。",
    'type' => 'servant', 'delimiter' => ['_' => 'mage', '^' => 'necromancer', '=' => 'wolf']];
@@ -1925,6 +1929,10 @@ class RoleMessageList {
   public $aspirator = [
     'message' => "　あなたは|吸毒者|です。#処刑#時に発動する|毒|に優先的に中ってしまいます。",
     'delimiter' => ['|' => 'poison', '#' => 'vote']];
+
+  public $jammer_ressurect = [
+    'message' => "　あなたは|蘇生妨害|を受けています。あなたの#蘇生#が成功することはありません。",
+    'delimiter' => ['|' => 'wolf', '#' => 'revive']];
 
   public $levitation = ['message' => "　あなたは|空中浮遊|しているので|足音|が鳴りません。",
     'delimiter' => ['|' => 'step']];

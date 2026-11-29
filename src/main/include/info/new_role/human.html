@@ -2304,7 +2304,7 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 <li>蘇生成功率のうち、1/5 は指定した人以外が対象になる「誤爆蘇生」となる。<br>
   例) 25% : 成功 : 20% / 誤爆 :  5%</li>
 <li>指定した人以外に蘇生可能な人がいない場合は誤爆が発生しない。</li>
-<li>身代わり君・<a href="ability.php#revive">蘇生能力者</a>・<a href="sub_role.php#lovers">恋人</a>・<a href="#detective_common">探偵</a>は蘇生できない。</li>
+<li>身代わり君・<a href="ability.php#revive">蘇生能力者</a>・<a href="sub_role.php#lovers">恋人</a>・<a href="#detective_common">探偵</a>・<a href="sub_role.php#jammer_ressurect">蘇生制限</a>は蘇生できない。</li>
 <li>蘇生対象外の人が選ばれた場合は確実に失敗する。</li>
 <li>蘇生に失敗した場合は霊界と<a href="#attempt_necromancer">蟲姫</a>・<a href="ogre.php#vajra_yaksa">金剛夜叉</a>にだけ見えるシステムメッセージが表示される。</li>
 <li><a href="human.php#reverse_assassin">反魂蘇生</a>時の蘇生投票は無効</li>
@@ -4158,6 +4158,7 @@ MVP の賞品としてプレゼントしたものです。
 <a href="#servant">従者</a>
 <a href="#vassal_servant">家臣</a>
 <a href="#jammer_servant">参謀</a>
+<a href="#corpse_servant">死人遣い</a>
 <a href="#sweet_servant">仲人</a>
 <a href="#barrier_servant">番犬</a>
 </p>
@@ -4309,6 +4310,33 @@ MVP の賞品としてプレゼントしたものです。
 主が死亡している状態で「裏切り」を行う状況とは何か、という命題を元に
 主の情報隠蔽工作を主任務として、裏切ると情報を奪っていく、という構図としました。
 能力的には裏切り得なので、積極的に主の死を願う従者となってしまう可能性も・・・
+</pre>
+
+<h3 id="corpse_servant">死人遣い (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α5]</h3>
+<h4>[従者能力] 主選択：<a href="sub_role.php#serve_support">従者支援</a>付加 / 支援：本人投票数 +1 / 裏切り：<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>付加</h4>
+<pre>
+支援先の主が死亡時に本人の投票数が +1 される従者。
+裏切り時には<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>を付加する。
+</pre>
+<h4>支援能力</h4>
+<ol>
+<li><a href="sub_role.php#serve_support">従者支援</a>を付加する。</li>
+<li>主が死亡時に、本人の投票数が +1 される。</li>
+</ol>
+<h4>裏切り能力</h4>
+<ol>
+<li>付与している<a href="sub_role.php#serve_support">従者支援</a>の効果が消失する。</li>
+<li><a href="sub_role.php#jammer_ressurect">蘇生妨害</a>を付加する。</li>
+<li>付加した<a href="#corpse_servant">死人遣い</a>が死亡していても有効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#serve_support">従者支援</a>・<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>・<a href="ability.php#anti_revive">蘇生妨害能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+主の死がトリガーとなる能力です。
+自分が力を得るために主の死を願うことになるので、扱いに困る存在です。
 </pre>
 
 <h3 id="sweet_servant">仲人 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α2]</h3>

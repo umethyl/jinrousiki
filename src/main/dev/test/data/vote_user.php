@@ -76,7 +76,7 @@ RQ::GetTest()->test_users[25]->role = 'sacrifice_ogre disfavor';
 RQ::GetTest()->test_users[25]->live = UserLive::LIVE;
 RQ::GetTest()->test_users[25]->profile = "あーうー\nうーあー";
 
-RQ::GetTest()->test_users[26]->role = 'trick_mania';
+RQ::GetTest()->test_users[26]->role = 'trick_mania serve_support[35]';
 RQ::GetTest()->test_users[26]->live = UserLive::DEAD;
 
 RQ::GetTest()->test_users[27]->role = 'revive_mania[24] mind_friend[27] penetration';
@@ -91,7 +91,7 @@ RQ::GetTest()->test_users[29]->live = UserLive::LIVE;
 RQ::GetTest()->test_users[30]->role = 'voodoo_killer';
 RQ::GetTest()->test_users[30]->live = UserLive::LIVE;
 
-RQ::GetTest()->test_users[31]->role = 'necromancer serve_support[35]';
+RQ::GetTest()->test_users[31]->role = 'necromancer';
 RQ::GetTest()->test_users[31]->live = UserLive::LIVE;
 
 RQ::GetTest()->test_users[32]->role = 'psycho_necromancer serve_protect[33]';
@@ -103,5 +103,5 @@ RQ::GetTest()->test_users[33]->live = UserLive::LIVE;
 RQ::GetTest()->test_users[34]->role = 'seal_fox';
 RQ::GetTest()->test_users[34]->live = UserLive::LIVE;
 
-RQ::GetTest()->test_users[35]->role = 'jammer_servant[31]';
+RQ::GetTest()->test_users[35]->role = 'corpse_servant[26]';
 RQ::GetTest()->test_users[35]->live = UserLive::LIVE;

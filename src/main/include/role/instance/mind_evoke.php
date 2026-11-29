@@ -2,6 +2,8 @@
 /*
   ◆口寄せ (mind_evoke)
   ○仕様
+  ・死者役職表示：あり
+  ・霊界遺言登録：イタコの遺言更新
 */
 RoleLoader::LoadFile('mind_read');
 class Role_mind_evoke extends Role_mind_read {
