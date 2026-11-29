@@ -478,6 +478,10 @@ class RoleMessageList {
     'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#家臣#です。初日の夜に主となる人を選び、_投票数_の支援を行います。二日目以降は支援を打ち切ることもできます。",
    'type' => 'servant', 'delimiter' => ['_' => 'authority']];
 
+  public $jammer_servant = [
+    'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#参謀#です。初日の夜に主となる人を選び、_占い_・^霊能^を=妨害=します。二日目以降に主の死体から^正体^を調べることもできます。",
+   'type' => 'servant', 'delimiter' => ['_' => 'mage', '^' => 'necromancer', '=' => 'wolf']];
+
   public $sweet_servant = [
     'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#仲人#です。初日の夜に主となる人を選び、_恋耳鳴_を付与します。二日目以降は^臆病者^を付与することもできます。",
    'type' => 'servant', 'delimiter' => ['_' => 'no_last_words', '^' => 'voice']];

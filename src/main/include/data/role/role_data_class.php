@@ -146,6 +146,7 @@ final class RoleData {
     'astray_wizard'		=> '左道使い',
     'servant'			=> '従者',
     'vassal_servant'		=> '家臣',
+    'jammer_servant'		=> '参謀',
     'sweet_servant'		=> '仲人',
     'barrier_servant'		=> '番犬',
     'doll'			=> '上海人形',

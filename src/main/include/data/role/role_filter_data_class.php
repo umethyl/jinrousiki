@@ -167,7 +167,7 @@ final class RoleFilterData {
 
   //処刑者カウンター
   public static $vote_kill_counter = [
-    'scarlet_peach', 'brownie', 'sun_brownie', 'doom_doll',
+    'serve_support', 'scarlet_peach', 'brownie', 'sun_brownie', 'doom_doll',
     'miasma_fox', 'follow_vampire', 'follow_chiroptera', 'mirror_fairy'
   ];
 
@@ -273,6 +273,9 @@ final class RoleFilterData {
 
   //厄払い
   public static $guard_curse = ['anti_voodoo'];
+
+  //占い妨害
+  public static $jammer_mage = ['serve_support'];
 
   //護衛後処理
   public static $guard_finish_action = ['serve_doll_master'];

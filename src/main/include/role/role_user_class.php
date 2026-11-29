@@ -410,6 +410,16 @@ final class RoleUser {
     return false;
   }
 
+  //占い妨害
+  public static function JammerMage(User $user) {
+    foreach (RoleLoader::LoadUser($user, 'jammer_mage') as $filter) {
+      if (true === $filter->JammerMage()) {
+	return true;
+      }
+    }
+    return false;
+  }
+
   //復活無効化 (覚醒天狼 > メイン役職判定)
   public static function DisableResurrect(User $user) {
     if (self::IsSiriusWolf($user) || $user->IsRole(RoleFilterData::$disable_resurrect)) {

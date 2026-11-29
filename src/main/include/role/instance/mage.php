@@ -49,21 +49,25 @@ class Role_mage extends Role {
     if ($this->IgnoreJammer()) { //無効判定
       return false;
     }
+    $actor = $this->GetActor(); //$actor を退避しておく
 
-    //妨害要素個別判定
-    $half    = DB::$ROOM->IsEvent('half_moon') && Lottery::Bool(); //半月
+    //妨害個別判定
+    $weather = DB::$ROOM->IsEvent('half_moon') && Lottery::Bool(); //天候
+    $jammer  = RoleUser::JammerMage($user); //占い妨害
     $phantom = $user->IsLiveRoleGroup('phantom') && $user->IsActive(); //幻系
 
-    if (true === $half || true === $phantom) { //厄払い発動判定
+    RoleLoader::SetActor($actor); //再セット
+    if (true === $weather || true === $jammer || true === $phantom) { //厄払い発動判定
       if (RoleUser::GuardCurse($this->GetActor(), false)) {
 	return false;
       }
     }
 
-    if (true === $half || $this->InStack($this->GetID(), 'jammer')) { //占い妨害判定
+    //占い妨害成立判定 (妨害成立 > 幻系)
+    if (true === $weather || true === $jammer || $this->InStack($this->GetID(), 'jammer')) {
       return true;
-    } elseif (true === $phantom) { //幻系判定 (発動を記録)
-      $this->AddSuccess($user->id, RoleVoteSuccess::PHANTOM);
+    } elseif (true === $phantom) {
+      $this->AddSuccess($user->id, RoleVoteSuccess::PHANTOM); //発動を記録
       return true;
     } else {
       return false;
