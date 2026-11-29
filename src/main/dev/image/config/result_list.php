@@ -143,6 +143,7 @@ class ResultList extends RoleMessageList {
   public $result_servant = ['message' => "さんは|従者|でした", 'delimiter' => ['|' => 'servant']];
   public $result_vassal_servant = ['message' => "さんは|家臣|でした", 'type' => 'result_servant'];
   public $result_corpse_servant = ['message' => "さんは|死人遣い|でした", 'type' => 'result_servant'];
+  public $result_miasma_servant = ['message' => "さんは|崇拝者|でした", 'type' => 'result_servant'];
   public $result_jammer_servant = ['message' => "さんは|参謀|でした", 'type' => 'result_servant'];
   public $result_sweet_servant = ['message' => "さんは|仲人|でした", 'type' => 'result_servant'];
   public $result_barrier_servant = ['message' => "さんは|番犬|でした", 'type' => 'result_servant'];

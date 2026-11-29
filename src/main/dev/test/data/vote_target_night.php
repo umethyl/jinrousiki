@@ -124,7 +124,7 @@ if (VoteTestRoom::DATE == 1) {
     //['user_no' => 33,	RequestDataVote::TARGET => 32,	'type' => VoteAction::SERVE_END],
     ['user_no' => 33,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_SERVE_END],
     //['user_no' => 34,	RequestDataVote::TARGET => '7 13 19',	'type' => VoteAction::SPARK_WIZARD],
-    ['user_no' => 35,	RequestDataVote::TARGET => 26,		'type' => VoteAction::SERVE_END],
+    ['user_no' => 35,	RequestDataVote::TARGET => 31,		'type' => VoteAction::SERVE_END],
     //['user_no' => 35,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_SERVE_END],
   ];
 }

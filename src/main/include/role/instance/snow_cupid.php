@@ -12,8 +12,12 @@ class Role_snow_cupid extends Role_cupid {
     return RoleStackVoteKill::INIT;
   }
 
-  protected function IgnoreVoteKillAction(User $user) {
-    return RoleUser::AvoidLovers($user, true);
+  protected function EnableIgnoreVoteKillActionAvoid() {
+    return false;
+  }
+
+  protected function EnableIgnoreVoteKillActionAvoidLovers() {
+    return true;
   }
 
   protected function IsVoteKillActionTarget(User $user) {

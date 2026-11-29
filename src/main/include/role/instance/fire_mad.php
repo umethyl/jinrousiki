@@ -6,7 +6,7 @@
 */
 RoleLoader::LoadFile('critical_mad');
 class Role_fire_mad extends Role_critical_mad {
-  protected function IgnoreVoteKillAction(User $user) {
+  protected function EnableIgnoreVoteKillActionAvoid() {
     return false;
   }
 

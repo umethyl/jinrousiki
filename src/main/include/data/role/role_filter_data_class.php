@@ -144,7 +144,7 @@ final class RoleFilterData {
   //処刑投票能力者 (サブ)
   public static $vote_kill_sub = [
     'impatience', 'infatuated', 'decide', 'plague', 'counter_decide', 'dropout', 'good_luck',
-    'bad_luck', 'authority', 'rebel', 'vega_lovers'
+    'bad_luck', 'authority', 'rebel', 'serve_support', 'vega_lovers'
   ];
 
   //処刑投票補正能力者
@@ -180,7 +180,7 @@ final class RoleFilterData {
     'spell_common', 'miasma_jealousy', 'critical_jealousy', 'corpse_courier_mad', 'amaze_mad',
     'miasma_mad', 'fire_mad', 'fire_depraver', 'critical_mad', 'critical_fox', 'critical_avenger',
     'purple_wolf', 'purple_fox', 'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid',
-    'step_vampire', 'disguise_wolf'
+    'step_vampire', 'serve_support', 'disguise_wolf'
   ];
 
   //霊能

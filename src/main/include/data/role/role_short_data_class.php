@@ -146,6 +146,7 @@ final class RoleShortData {
     'servant'			=> '従',
     'vassal_servant'		=> '臣',
     'corpse_servant'		=> '死遣',
+    'miasma_servant'		=> '拝',
     'jammer_servant'		=> '参',
     'sweet_servant'		=> '仲',
     'barrier_servant'		=> '番',
