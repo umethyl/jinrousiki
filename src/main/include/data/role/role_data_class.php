@@ -147,6 +147,7 @@ final class RoleData {
     'servant'			=> '従者',
     'vassal_servant'		=> '家臣',
     'corpse_servant'		=> '死人遣い',
+    'miasma_servant'		=> '崇拝者',
     'jammer_servant'		=> '参謀',
     'sweet_servant'		=> '仲人',
     'barrier_servant'		=> '番犬',

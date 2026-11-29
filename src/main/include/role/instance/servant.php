@@ -7,6 +7,7 @@
   ・主支援役職：従者支援
   ・主裏切り：従者支援変化
   ・主裏切り追加処理：なし
+  ・従者支援(処刑投票情報収集タイプ)：なし
   ・従者支援(投票数)：変化なし
   ・従者支援(得票数)：支援：-1 / 裏切り：+1 / 死亡：0
   ・従者支援(霊能妨害)：支援：無効 / 裏切り：無効
@@ -192,6 +193,10 @@ class RoleAbility_servant extends Role {
   //従者支援有効判定
   protected function EnableServe() {
     return $this->IsActorLive() && $this->IsActorActive();
+  }
+
+  protected function GetStackVoteKillType() {
+    return null;
   }
 
   protected function GetVoteDoCount() {
