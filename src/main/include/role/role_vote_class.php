@@ -131,6 +131,7 @@ class RoleVote {
   public static function VoteKillCounter() {
     $method = __FUNCTION__;
     $user   = self::GetVoteKill();
+    $user->stolen_flag = false;
     $stack  = RoleManager::Stack()->GetKeyList(VoteDayElement::TARGET_LIST, $user->uname); //投票者
     foreach (RoleLoader::LoadUser($user, 'vote_kill_counter') as $filter) {
       $filter->$method($stack);
@@ -139,7 +140,6 @@ class RoleVote {
 
   //処刑投票能力
   public static function VoteKillAction() {
-    self::GetVoteKill()->stolen_flag = false;
     self::Filter('vote_kill_action', __FUNCTION__);
   }
 

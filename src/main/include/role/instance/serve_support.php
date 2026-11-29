@@ -5,6 +5,8 @@
   ・役職表示：無し
   ・投票数：従者側に移譲
   ・得票数：従者側に移譲
+  ・処刑：従者側に移譲
+  ・占い妨害：従者側に移譲
 */
 class Role_serve_support extends RoleAbility_serve_support {
   public $mix_in = ['authority', 'upper_luck'];
@@ -29,6 +31,37 @@ class Role_serve_support extends RoleAbility_serve_support {
       $count += $this->CallServant($id, $method);
     }
     return $count;
+  }
+
+  public function VoteKillCounter(array $list) {
+    $list = $this->GetActor()->GetPartner($this->role);
+    if (null === $list) {
+      return;
+    }
+
+    $actor  = $this->GetActor();
+    $method = 'JammerNecromancer';
+    foreach ($list as $id) {
+      if (true === $this->CallServant($id, $method)) {
+	$actor->stolen_flag = true;
+	return;
+      }
+    }
+  }
+
+  //占い妨害判定
+  final public function JammerMage() {
+    $list = $this->GetActor()->GetPartner($this->role);
+    if (null === $list) {
+      return false;
+    }
+
+    foreach ($list as $id) {
+      if (true === $this->CallServant($id, __FUNCTION__)) {
+	return true;
+      }
+    }
+    return false;
   }
 }
 

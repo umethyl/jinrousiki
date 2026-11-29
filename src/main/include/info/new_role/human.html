@@ -766,7 +766,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </pre>
 <h4>関連役職</h4>
 <pre>
-<a href="ability.php#necromancer">特殊霊能判定能力者</a>・<a href="ability.php#necromancer_jammer">霊能妨害能力者</a>
+<a href="ability.php#necromancer">霊能能力者</a>・<a href="ability.php#necromancer_result">特殊霊能判定能力者</a>・<a href="ability.php#necromancer_jammer">霊能妨害能力者</a>
 </pre>
 
 <h3 id="necromancer">霊能者 (占い結果：村人 / 霊能結果：村人)</h3>
@@ -790,7 +790,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </pre>
 <h4>関連役職</h4>
 <pre>
-<a href="#spiritism_wizard">交霊術師</a>・<a href="mania.php#soul_mania">覚醒者</a>・<a href="ability.php#soul">役職鑑定能力者</a>
+<a href="#spiritism_wizard">交霊術師</a>・<a href="#jammer_servant">参謀</a>・<a href="mania.php#soul_mania">覚醒者</a>・<a href="ability.php#soul">役職鑑定能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -4157,6 +4157,7 @@ MVP の賞品としてプレゼントしたものです。
 <p>
 <a href="#servant">従者</a>
 <a href="#vassal_servant">家臣</a>
+<a href="#jammer_servant">参謀</a>
 <a href="#sweet_servant">仲人</a>
 <a href="#barrier_servant">番犬</a>
 </p>
@@ -4200,11 +4201,14 @@ MVP の賞品としてプレゼントしたものです。
 <h4 id="servant_rule_support_end">裏切り</h4>
 <ol>
 <li>2 日目以降の夜に実行できる (<a href="../spec.php#vote_night">判定順</a>)。</li>
-<li>投票実行時に主が死亡していた場合は実行不可。</li>
-<li>判定実行時に死亡していた場合は無効。</li>
 <li>裏切りが成立すると投票能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
 <li>裏切りで発生する効果は個々で異なる。</li>
 </ol>
+<h5>Ver. 5.2.0 α5</h5>
+<ul>
+<li>投票実行時に主が死亡していても実行可能に変更</li>
+<li>判定実行時に死亡していても有効に変更</li>
+</ul>
 <h4>関連役職</h4>
 <pre>
 <a href="ability.php#count_limit">回数制限能力者</a>
@@ -4238,7 +4242,7 @@ MVP の賞品としてプレゼントしたものです。
 <a href="#barrier_servant">番犬</a>の実装にあたり、合致する投票能力が存在しなかったので新設することにしました。
 <a href="duelist.php#avenger_group">復讐者系</a>と<a href="duelist.php#patron_group">後援者系</a>を併せ持つような能力ですが、勝利条件の枷とはなっていません。
 自らが選んだ「主」は果たして味方(村人陣営)なのか、
-敵対陣営と見限って裏切りをするか否かの選択に迫られることになります。
+敵対陣営と見限って裏切りを行うか否かの選択に迫られることになります。
 </pre>
 
 <h3 id="vassal_servant">家臣 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α2]</h3>
@@ -4269,6 +4273,42 @@ MVP の賞品としてプレゼントしたものです。
 <a href="#servant">従者</a>の投票数支援バージョンです。
 主に「権力」を与え、「下剋上」でその「権力」を剥奪する、というデザインです。
 <a href="wolf.php#elder_wolf">古狼</a>が仲間と共謀して騙ることも可能です。
+</pre>
+
+<h3 id="jammer_servant">参謀 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α5]</h3>
+<h4>[従者能力] 主選択：<a href="sub_role.php#serve_support">従者支援</a>付加 / 支援：占い・霊能妨害 / 裏切り：特殊霊能</h4>
+<pre>
+占い・霊能妨害の支援能力を持つ従者。
+主が死亡している状態で裏切ると特殊霊能が発動する。
+</pre>
+<h4>支援能力</h4>
+<ol>
+<li><a href="sub_role.php#serve_support">従者支援</a>を付加する。</li>
+<li>主に常時<a href="ability.php#phantom">占い妨害</a>が付与される(回数制限のない幻系相当)。</li>
+<li>主に常時<a href="ability.php#necromancer_jammer">霊能妨害</a>が付与される。</li>
+<li>支援している<a href="#jammer_servant">参謀</a>が死亡している場合は無効。</li>
+</ol>
+<h4>裏切り能力</h4>
+<ol>
+<li>付与している<a href="sub_role.php#serve_support">従者支援</a>の効果が消失する。</li>
+<li>主が死亡している状態で裏切ると特殊霊能が発動する。</li>
+</ol>
+<h4>特殊霊能能力</h4>
+<ol>
+<li>裏切り投票を実行した時点で主が死亡していると有効となる。</li>
+<li>霊能効果は<a href="#soul_necromancer">雲外鏡</a>相当で、本人にのみ表示される。</li>
+<li><a href="ability.php#necromancer_jammer">霊能妨害</a>の影響を受けない。</li>
+<li>主が死亡した当日以外に実行しても有効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="#soul_necromancer">雲外鏡</a>・<a href="sub_role.php#serve_support">従者支援</a>・<a href="ability.php#phantom">占い妨害能力者</a>・<a href="ability.php#necromancer">霊能能力者</a>・<a href="ability.php#necromancer_jammer">霊能妨害能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+主が死亡している状態で「裏切り」を行う状況とは何か、という命題を元に
+主の情報隠蔽工作を主任務として、裏切ると情報を奪っていく、という構図としました。
+能力的には裏切り得なので、積極的に主の死を願う従者となってしまう可能性も・・・
 </pre>
 
 <h3 id="sweet_servant">仲人 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α2]</h3>
@@ -4322,7 +4362,7 @@ MVP の賞品としてプレゼントしたものです。
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="sub_role.php#serve_protect">従者護衛</a>・<a href="ability.php#guard">護衛能力者</a>・<a href="ability.php#resist_wolf">人狼襲撃耐性能力者</a>・<a href="ability.php#result_mage">特殊占い判定能力者</a>・<a href="ability.php#necromancer">特殊霊能判定能力者</a>
+<a href="sub_role.php#serve_protect">従者護衛</a>・<a href="ability.php#guard">護衛能力者</a>・<a href="ability.php#resist_wolf">人狼襲撃耐性能力者</a>・<a href="ability.php#result_mage">特殊占い判定能力者</a>・<a href="ability.php#necromancer_result">特殊霊能判定能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>

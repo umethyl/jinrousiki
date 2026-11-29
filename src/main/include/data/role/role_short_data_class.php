@@ -145,6 +145,7 @@ final class RoleShortData {
     'astray_wizard'		=> '左',
     'servant'			=> '従',
     'vassal_servant'		=> '臣',
+    'jammer_servant'		=> '参',
     'sweet_servant'		=> '仲',
     'barrier_servant'		=> '番',
     'doll'			=> '海',

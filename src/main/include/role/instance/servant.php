@@ -8,7 +8,9 @@
   ・主裏切り：従者支援変化
   ・主裏切り追加処理：なし
   ・従者支援(投票数)：変化なし
-  ・従者支援(得票数)：支援：-1 / 裏切り：+1
+  ・従者支援(得票数)：支援：-1 / 裏切り：+1 / 死亡：0
+  ・従者支援(霊能妨害)：支援：無効 / 裏切り：無効
+  ・従者支援(占い妨害)：支援：無効 / 裏切り：無効
 */
 class Role_servant extends RoleAbility_servant {
   protected function GetServantTargetRole() {
@@ -16,14 +18,10 @@ class Role_servant extends RoleAbility_servant {
   }
 
   protected function GetVotePollCount() {
-    //生存時のみ有効
-    $user = $this->GetActor();
-    if ($user->IsDead()) {
+    if (true === $this->IsActorDead()) {
       return 0;
     }
-
-    //支援中判定
-    return $user->IsActive() ? -1 : +1;
+    return $this->IsActorActive() ? -1 : 1;
   }
 }
 
@@ -121,6 +119,10 @@ class RoleAbility_servant extends Role {
     }
   }
 
+  protected function IsVoteNightCheckboxLive($live) {
+    return true;
+  }
+
   protected function DisableVoteNightCheckboxDummyBoy() {
     return true;
   }
@@ -173,9 +175,7 @@ class RoleAbility_servant extends Role {
     $this->GetActor()->LostAbility();
 
     //追加処理
-    if ($user->IsLive(true)) {
-      $this->ServantEndAction($user);
-    }
+    $this->ServantEndAction($user);
   }
 
   //主裏切り追加処理
@@ -189,12 +189,25 @@ class RoleAbility_servant extends Role {
   }
 
   //-- 従者支援用 --//
+  //従者支援有効判定
+  protected function EnableServe() {
+    return $this->IsActorLive() && $this->IsActorActive();
+  }
+
   protected function GetVoteDoCount() {
     return 0;
   }
 
   protected function GetVotePollCount() {
     return 0;
+  }
+
+  protected function JammerNecromancer() {
+    return false;
+  }
+
+  protected function JammerMage() {
+    return false;
   }
 
   //-- 従者護衛用 --//
