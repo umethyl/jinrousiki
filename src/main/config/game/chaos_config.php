@@ -390,10 +390,14 @@ final class ChaosConfig {
     'philosophy_wizard'     =>  10,
     'barrier_wizard'        =>  10,
     'astray_wizard'         =>  12,
-    'servant'               =>  55,
-    'vassal_servant'        =>  25,
-    'sweet_servant'         =>  25,
-    'barrier_servant'       =>  15,
+    'servant'               =>  40,
+    'vassal_servant'        =>  18,
+    'corpse_servant'        =>  10,
+    'miasma_servant'        =>   8,
+    'jammer_servant'        =>  10,
+    'sweet_servant'         =>  10,
+    'barrier_servant'       =>   6,
+    'dummy_servant'         =>  18,
     'doll'                  =>  50,
     'friend_doll'           =>  30,
     'phantom_doll'          =>  20,
@@ -874,6 +878,7 @@ final class ChaosConfig {
 			  'dummy_common'      => 1,
 			  'dummy_poison'      => 1,
 			  'dummy_scanner'     => 1,
+			  'dummy_servant'     => 1,
 			  'dummy_chiroptera'  => 1,
 			  'dummy_mania'       => 1],
 			 ['psycho_mage'        => 10,
@@ -1087,8 +1092,10 @@ final class ChaosConfig {
   */
   public static $boost_rate_fix_rate = 20;
   public static $boost_rate_list = [
-    'a' => ['fix' => ['seal_wolf' => 20,
-		      'seal_fox'  => 20]],
+    'a' => ['fix' => ['corpse_servant' => 20,
+		      'miasma_servant' => 20,
+		      'jammer_servant' => 20,
+		      'dummy_servant'  => 10]],
     'b' => ['zero' => ['elder',
 		       'scripter',
 		       'eccentricer',
@@ -1103,6 +1110,8 @@ final class ChaosConfig {
 		       'philosophy_wizard',
 		       'servant',
 		       'vassal_servant',
+		       'corpse_servant',
+		       'dummy_servant',
 		       'divine_escaper',
 		       'ascetic_wolf',
 		       'elder_wolf',
@@ -1165,6 +1174,7 @@ final class ChaosConfig {
 		       'missfire_cat',
 		       'fetish_cat',
 		       'eclipse_cat',
+		       'corpse_servant',
 		       'revive_doll_master',
 		       'possessed_mad',
 		       'grave_mad',
@@ -1335,6 +1345,7 @@ final class ChaosConfig {
 		       'esper_wizard',
 		       'philosophy_wizard',
 		       'astray_wizard',
+		       'miasma_servant',
 		       'doom_doll',
 		       'doom_escaper',
 		       'purple_wolf',
@@ -1406,7 +1417,7 @@ final class ChaosConfig {
 		       'critical_jealousy',
 		       'maple_brownie',
 		       'astray_wizard',
-		       'sweet_servant',
+		       'dummy_servant',
 		       'silver_doll',
 		       'stargazer_escaper',
 		       'emperor_wolf',
@@ -1769,6 +1780,9 @@ final class ChaosConfig {
 			 'count' => 2]]],
     'k2' => ['fix' => ['scarlet_peach' => 1, 'bell_brownie' => 1]],
     'k3' => ['fix' => ['seal_wolf' => 1, 'seal_fox' => 1]],
+    'k4' => ['pick' => [['list' => ['corpse_servant', 'miasma_servant', 'jammer_servant',
+				    'dummy_servant'],
+			 'count' => 2]]],
   ];
 
   //-- 博物館モード(倍率型) --//
@@ -1927,6 +1941,7 @@ final class ChaosConfig {
     'k1' => ['boost' => ['servant', 'vassal_servant', 'sweet_servant', 'barrier_servant']],
     'k2' => ['boost' => ['scarlet_peach', 'bell_brownie']],
     'k3' => ['boost' => ['seal_wolf', 'seal_fox']],
+    'k4' => ['boost' => ['corpse_servant', 'miasma_servant', 'jammer_servant','dummy_servant']],
   ];
 
   //サブ役職制限：EASYモード
