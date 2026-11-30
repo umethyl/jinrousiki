@@ -272,11 +272,11 @@ abstract class Option {
       return false;
     }
 
-    $this->name = Text::CutPop(get_class($this), OptionLoader::CLASS_PREFIX);
+    $this->name = Text::ParsePop(get_class($this), OptionLoader::CLASS_PREFIX);
 
     $enable  = sprintf('%s_enable',  $this->name);
     $default = sprintf('default_%s', $this->name);
-    $this->enable = isset(GameOptionConfig::$$enable) ? GameOptionConfig::$$enable : true;
+    $this->enable = GameOptionConfig::$$enable ?? true;
     if (false === isset($this->form_name)) {
       $this->form_name  = $this->name;
     }
@@ -525,7 +525,7 @@ abstract class OptionTextCheckbox extends OptionCheckbox {
     if (true === empty($post)) {
       $flag = false;
     } else {
-      $post = strtolower($post); //小文字で正規化する
+      $post = Text::ToLower($post); //小文字で正規化する
       $list = Cast::GetChaosCustomConfig($this->name);
       $flag = isset($list[$post]);
     }
@@ -541,7 +541,7 @@ abstract class OptionTextCheckbox extends OptionCheckbox {
   abstract public function GetTextSize();
 
   protected function GetRoomCaptionFooter() {
-    return $this->GetRoomCaptionConfig('Type:%s', strtoupper($this->GetRoomType()));
+    return $this->GetRoomCaptionConfig('Type:%s', Text::ToUpper($this->GetRoomType()));
   }
 }
 
@@ -759,7 +759,7 @@ abstract class OptionSelector extends Option {
   //有効判定
   private function IsEnable($name) {
     $enable = sprintf('%s_enable', $name);
-    return isset(GameOptionConfig::$$enable) ? GameOptionConfig::$$enable : true;
+    return GameOptionConfig::$$enable ?? true;
   }
 }
 
@@ -789,7 +789,7 @@ trait OptionChaosRole {
 
   //村用画像追加メッセージ取得
   protected function GetRoomImageFooter() {
-    return Text::QuoteBracket(strtoupper($this->GetRoomType()));
+    return Text::QuoteBracket(Text::ToUpper($this->GetRoomType()));
   }
 }
 

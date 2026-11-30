@@ -608,7 +608,7 @@ final class GameHTML {
     }
 
     $header = Text::BR . Message::SPACER;
-    $uname  = str_replace($stack->trip_from, $stack->trip_to, $user->uname); //トリップ対応
+    $uname  = Text::Replace($user->uname, $stack->trip_from, $stack->trip_to); //トリップ対応
     if (! $real->IsSame($user) && $real->IsLive()) { //憑依状態なら憑依者を追加
       $uname .= $header . Text::QuoteBracket($real->uname);
     }
@@ -641,7 +641,7 @@ final class GameHTML {
     $base   = true;
     $class  = null;
     $reason = null;
-    $action = strtolower($type);
+    $action = Text::ToLower($type);
     $open_reason = DB::$ROOM->IsOpenData();
     $show_reason = (true === $open_reason) || self::FilterShowReason();
 
@@ -701,7 +701,7 @@ final class GameHTML {
       $base  = false;
       $class = 'sudden-death';
       if (true === $show_reason) {
-	$reason = strtolower($result);
+	$reason = Text::ToLower($result);
       }
       break;
 
@@ -710,7 +710,7 @@ final class GameHTML {
     case DeadReason::PIERROT:
       $base   = false;
       $class  = 'fairy';
-      $action = strtolower($type . '_' . $result);
+      $action = Text::ToLower($type . '_' . $result);
       break;
 
     case DeadReason::JOKER_MOVED:
@@ -739,7 +739,7 @@ final class GameHTML {
 
       $base   = false;
       $class  = 'wolf';
-      $action = strtolower($type . '_' . $result);
+      $action = Text::ToLower($type . '_' . $result);
       break;
 
     case DeadReason::BELL:
@@ -849,7 +849,7 @@ final class GameHTML {
 
   //アイコン用改行変換
   private static function ConvertImageLine($str) {
-    return str_replace(Text::LF, '&#13;&#10;', $str);
+    return Text::Replace($str, Text::LF, '&#13;&#10;');
   }
 
   //ヘッダリンクタグ

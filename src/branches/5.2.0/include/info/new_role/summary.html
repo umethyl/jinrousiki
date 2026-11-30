@@ -142,6 +142,7 @@ Ver. 5.2.0
 <a href="#ver520a2">α2</a>
 <a href="#ver520a3">α3</a>
 <a href="#ver520a4">α4</a>
+<a href="#ver520a5">α5</a>
 </p>
 
 <p>
@@ -208,6 +209,7 @@ Ver. 5.1.0
 Ver. 5.2.0
 <a href="#sub_ver520a2">α2</a>
 <a href="#sub_ver520a4">α4</a>
+<a href="#sub_ver520a5">α5</a>
 </p>
 
 <table id="main_role">
@@ -3897,6 +3899,42 @@ Ver. 5.2.0
   <td class="ability"><a href="wolf.php#wolf_group">人狼</a>に襲撃されたら死亡する代わりに襲撃してきた人狼に<a href="sub_role.php#lost_fang">抜牙</a>を付加する妖狐。</td>
   <td>Ver. 5.2.0 α4</td>
 </tr>
+<tr id="ver520a5">
+  <td><a href="human.php#jammer_servant">参謀</a></td>
+  <td><a href="human.php">村人</a></td>
+  <td><a href="human.php#servant_group">従者系</a></td>
+  <td>村人</td>
+  <td>村人</td>
+  <td class="ability">占い・霊能妨害の支援能力を持つ従者。主が死亡している状態で裏切ると特殊霊能が発動する。</td>
+  <td>Ver. 5.2.0 α5</td>
+</tr>
+<tr>
+  <td><a href="human.php#corpse_servant">死人遣い</a></td>
+  <td><a href="human.php">村人</a></td>
+  <td><a href="human.php#servant_group">従者系</a></td>
+  <td>村人</td>
+  <td>村人</td>
+  <td class="ability">支援先の主が死亡時に本人の投票数が +1 される従者。裏切り時には<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>を付加する。
+  <td>Ver. 5.2.0 α5</td>
+</tr>
+<tr>
+  <td><a href="human.php#miasma_servant">崇拝者</a></td>
+  <td><a href="human.php">村人</a></td>
+  <td><a href="human.php#servant_group">従者系</a></td>
+  <td>村人</td>
+  <td>村人</td>
+  <td class="ability">主の処刑投票に<a href="sub_role.php#febris">熱病</a>を付加する支援能力を持つ従者。裏切ると主に<a href="sub_role.php#febris">熱病</a>を付加する。
+  <td>Ver. 5.2.0 α5</td>
+</tr>
+<tr>
+  <td><a href="human.php#dummy_servant">夢従者</a></td>
+  <td><a href="human.php">村人</a></td>
+  <td><a href="human.php#servant_group">従者系</a></td>
+  <td>村人</td>
+  <td>村人</td>
+  <td class="ability">本人には「選択した主を支援している<a href="human.php#servant">従者</a>」と表示されている村人。裏切ると主に<a href="sub_role.php#critical_luck">痛恨</a>を付加する。
+  <td>Ver. 5.2.0 α5</td>
+</tr>
 </table>
 
 <table id="sub_role">
@@ -4790,6 +4828,13 @@ Ver. 5.2.0
     <td>強制</td>
     <td class="ability">襲撃に成功しても噛み殺すことができなくなる。</td>
     <td>Ver. 5.2.0 α4</td>
+  </tr>
+  <tr id="sub_ver520a5">
+    <td><a href="sub_role.php#jammer_ressurect">蘇生妨害</a></td>
+    <td><a href="sub_role.php#other_group">その他</a></td>
+    <td>強制</td>
+    <td class="ability"><a href="human.php#revive_rule">蘇生</a>不可になる。</td>
+    <td>Ver. 5.2.0 α5</td>
   </tr>
 </table>
 

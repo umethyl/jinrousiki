@@ -15,8 +15,11 @@ final class RoleFilterData {
     'mind_read', 'mind_evoke', 'mind_lonely', 'mind_receiver', 'mind_friend', 'mind_sympathy',
     'mind_sheep', 'mind_presage', 'wisp', 'black_wisp', 'spell_wisp', 'foughten_wisp', 'gold_wisp',
     'tengu_spell_wisp', 'sheep_wisp', 'male_status', 'female_status', 'gender_status', 'lost_fang',
-    'aspirator'
+    'aspirator', 'jammer_ressurect'
   ];
+
+  //死亡時強制表示サブ役職
+  public static $display_dead = ['mind_evoke', 'jammer_ressurect'];
 
   //初期配役抑制役職
   public static $disable_cast = [
@@ -27,8 +30,8 @@ final class RoleFilterData {
     'fake_lovers', 'possessed_exchange', 'letter_exchange', 'joker', 'rival', 'enemy', 'supported',
     'death_note', 'death_selected', 'possessed_target', 'possessed', 'lost_fang', 'infected',
     'psycho_infected', 'bad_status', 'face_status', 'sweet_status', 'male_status', 'female_status',
-    'gender_status', 'protected', 'penetration', 'aspirator', 'levitation', 'serve_support',
-    'serve_protect', 'lost_ability', 'muster_ability',
+    'gender_status', 'protected', 'penetration', 'aspirator', 'jammer_ressurect', 'levitation',
+    'serve_support', 'serve_protect', 'lost_ability', 'muster_ability',
     'changed_disguise', 'changed_therian', 'changed_vindictive', 'changed_tailtip',
     'copied', 'copied_trick', 'copied_basic', 'copied_nymph', 'copied_soul', 'copied_teller'
   ];
@@ -102,9 +105,9 @@ final class RoleFilterData {
 
   //処刑投票 (メイン)
   public static $vote_do_main = [
-    'human', 'elder', 'scripter', 'eccentricer', 'elder_guard', 'critical_common', 'ascetic_wolf',
-    'elder_wolf', 'possessed_mad', 'elder_fox', 'elder_chiroptera', 'critical_duelist',
-    'cowboy_duelist'
+    'human', 'elder', 'scripter', 'eccentricer', 'elder_guard', 'critical_common', 'corpse_servant',
+    'ascetic_wolf', 'elder_wolf', 'possessed_mad', 'elder_fox', 'elder_chiroptera',
+    'critical_duelist', 'cowboy_duelist'
   ];
 
   //処刑投票 (サブ / 順番依存あり)
@@ -141,7 +144,7 @@ final class RoleFilterData {
   //処刑投票能力者 (サブ)
   public static $vote_kill_sub = [
     'impatience', 'infatuated', 'decide', 'plague', 'counter_decide', 'dropout', 'good_luck',
-    'bad_luck', 'authority', 'rebel', 'vega_lovers'
+    'bad_luck', 'authority', 'rebel', 'serve_support', 'vega_lovers'
   ];
 
   //処刑投票補正能力者
@@ -167,7 +170,7 @@ final class RoleFilterData {
 
   //処刑者カウンター
   public static $vote_kill_counter = [
-    'scarlet_peach', 'brownie', 'sun_brownie', 'doom_doll',
+    'serve_support', 'scarlet_peach', 'brownie', 'sun_brownie', 'doom_doll',
     'miasma_fox', 'follow_vampire', 'follow_chiroptera', 'mirror_fairy'
   ];
 
@@ -177,7 +180,7 @@ final class RoleFilterData {
     'spell_common', 'miasma_jealousy', 'critical_jealousy', 'corpse_courier_mad', 'amaze_mad',
     'miasma_mad', 'fire_mad', 'fire_depraver', 'critical_mad', 'critical_fox', 'critical_avenger',
     'purple_wolf', 'purple_fox', 'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid',
-    'step_vampire', 'disguise_wolf'
+    'step_vampire', 'serve_support', 'disguise_wolf'
   ];
 
   //霊能
@@ -274,6 +277,9 @@ final class RoleFilterData {
   //厄払い
   public static $guard_curse = ['anti_voodoo'];
 
+  //占い妨害
+  public static $jammer_mage = ['serve_support'];
+
   //護衛後処理
   public static $guard_finish_action = ['serve_doll_master'];
 
@@ -307,7 +313,9 @@ final class RoleFilterData {
   public static $revive_cancel = ['doom_cat'];
 
   //蘇生制限判定
-  public static $limited_revive = ['detective_common', 'scarlet_vampire', 'resurrect_mania'];
+  public static $limited_revive = [
+    'detective_common', 'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
+  ];
 
   //復活
   public static $resurrect = [

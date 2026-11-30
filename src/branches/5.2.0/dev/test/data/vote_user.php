@@ -103,5 +103,5 @@ RQ::GetTest()->test_users[33]->live = UserLive::LIVE;
 RQ::GetTest()->test_users[34]->role = 'seal_fox';
 RQ::GetTest()->test_users[34]->live = UserLive::LIVE;
 
-RQ::GetTest()->test_users[35]->role = 'sweet_servant[34]';
+RQ::GetTest()->test_users[35]->role = 'dummy_servant[34]';
 RQ::GetTest()->test_users[35]->live = UserLive::LIVE;

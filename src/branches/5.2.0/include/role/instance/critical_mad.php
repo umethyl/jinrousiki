@@ -15,8 +15,12 @@ class Role_critical_mad extends Role {
 	continue;
       }
 
+      if ($this->CallParent('IgnoreVoteKillActionActor', $uname)) {
+	continue;
+      }
+
       $user = DB::$USER->ByRealUname($target_uname);
-      if ($user->IsDead(true) || $this->CallParent('IgnoreVoteKillAction', $user)) {
+      if ($user->IsDead(true) || $this->IgnoreVoteKillAction($user)) {
 	continue;
       }
 
@@ -26,9 +30,36 @@ class Role_critical_mad extends Role {
     }
   }
 
+  //処刑投票能力実行者スキップ判定
+  protected function IgnoreVoteKillActionActor($uname) {
+    return false;
+  }
+
   //処刑投票能力スキップ判定
-  protected function IgnoreVoteKillAction(User $user) {
-    return RoleUser::Avoid($user);
+  final protected function IgnoreVoteKillAction(User $user) {
+    if ($this->CallParent('EnableIgnoreVoteKillActionAvoid')) {
+      if (true === RoleUser::Avoid($user)) {
+	return true;
+      }
+    }
+
+    if ($this->CallParent('EnableIgnoreVoteKillActionAvoidLovers')) {
+      if (true === RoleUser::AvoidLovers($user, true)) {
+	return true;
+      }
+    }
+
+    return false;
+  }
+
+  //処刑投票能力スキップ回避有効判定
+  protected function EnableIgnoreVoteKillActionAvoid() {
+    return true;
+  }
+
+  //処刑投票能力スキップ恋人回避有効判定
+  protected function EnableIgnoreVoteKillActionAvoidLovers() {
+    return false;
   }
 
   //処刑投票能力対象者判定

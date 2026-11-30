@@ -1479,7 +1479,7 @@ LW が<a href="#strong_voice">大声</a>・<a href="#strong_voice">小声</a>だ
 </pre>
 <h4>関連役職</h4>
 <pre>
-<a href="human.php#servant">従者</a>・<a href="human.php#vassal_servant">家臣</a>
+<a href="human.php#servant">従者</a>・<a href="human.php#vassal_servant">家臣</a>・<a href="human.php#corpse_servant">死人遣い</a>・<a href="human.php#miasma_servant">崇拝者</a>・<a href="human.php#jammer_servant">参謀</a>
 </pre>
 <h4>詳細仕様</h4>
 <ol>
@@ -1551,6 +1551,7 @@ LW が<a href="#strong_voice">大声</a>・<a href="#strong_voice">小声</a>だ
 <li>熱病能力者(<a href="ability.php#febris_vote">処刑型</a>・<a href="ability.php#febris_bad_status">悪戯型</a>) の能力無効</li>
 <li><a href="human.php#critical_mage">一言主神</a>・<a href="ability.php#vote_kill_counter_random">処刑カウンター能力者(確率付与型)</a>・<a href="ability.php#vote_action_luck">処刑投票能力者(得票数変化型)</a> の能力無効</li>
 <li><a href="fox.php#fire_depraver">紂王</a>の能力無効</li>
+<li><a href="human.php#dummy_servant">夢従者</a>の裏切り能力無効</li>
 <li><a href="human.php#esper_wizard">超能力者</a>の能力一部無効</li>
 </ol>
 <h5>Ver. 2.3.0 α3</h5>
@@ -2292,6 +2293,7 @@ B：「恋人陣営の勝利」
 <a href="#protected">庇護者</a>
 <a href="#penetration">護衛貫通</a>
 <a href="#aspirator">吸毒者</a>
+<a href="#jammer_ressurect">蘇生妨害</a>
 <a href="#levitation">空中浮遊</a>
 <a href="#lost_ability">能力喪失</a>
 <a href="#muster_ability">能力発現</a>
@@ -2419,6 +2421,23 @@ B：「恋人陣営の勝利」
 <pre>
 毒に対する戦略に変化を与えることが狙いです。
 村の主導者についてしまった場合は非常に悩ましい選択を強いられる事になります。
+</pre>
+
+<h3 id="jammer_ressurect">蘇生妨害 [Ver. 5.2.0 α5]</h3>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+<a href="human.php#revive_rule">蘇生</a>不可になる。
+生きている時から表示される (死んでも表示される)。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="human.php#corpse_servant">死人遣い</a>・<a href="ability.php#revive_limit">蘇生制限対象者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="human.php#corpse_servant">死人遣い</a>用に実装されたサブ役職です。
+強力な妨害能力ですが、狙った相手に付加できるわけでもないので
+扱いが難しいと思います。
 </pre>
 
 <h3 id="levitation">空中浮遊 [Ver. 3.1.0 α10]</h3>

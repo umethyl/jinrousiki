@@ -19,13 +19,6 @@ class Role_barrier_servant extends RoleAbility_servant {
   }
 
   public function ResistWolfEat() {
-    //生存時のみ有効
-    $user = $this->GetActor();
-    if ($user->IsDead()) {
-      return false;
-    }
-
-    //支援中判定
-    return $user->IsActive();
+    return $this->EnableServe();
   }
 }
