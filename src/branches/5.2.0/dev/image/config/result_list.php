@@ -142,8 +142,12 @@ class ResultList extends RoleMessageList {
   public $result_astray_wizard = ['message' => "さんは|左道使い|でした", 'type' => 'result_wizard'];
   public $result_servant = ['message' => "さんは|従者|でした", 'delimiter' => ['|' => 'servant']];
   public $result_vassal_servant = ['message' => "さんは|家臣|でした", 'type' => 'result_servant'];
+  public $result_corpse_servant = ['message' => "さんは|死人遣い|でした", 'type' => 'result_servant'];
+  public $result_miasma_servant = ['message' => "さんは|崇拝者|でした", 'type' => 'result_servant'];
+  public $result_jammer_servant = ['message' => "さんは|参謀|でした", 'type' => 'result_servant'];
   public $result_sweet_servant = ['message' => "さんは|仲人|でした", 'type' => 'result_servant'];
   public $result_barrier_servant = ['message' => "さんは|番犬|でした", 'type' => 'result_servant'];
+  public $result_dummy_servant = ['message' => "さんは|夢従者|でした", 'type' => 'result_servant'];
   public $result_doll = ['message' => "さんは|上海人形|でした", 'delimiter' => ['|' => 'doll']];
   public $result_friend_doll = ['message' => "さんは|仏蘭西人形|でした", 'type' => 'result_doll'];
   public $result_phantom_doll = ['message' => "さんは|倫敦人形|でした", 'type' => 'result_doll'];

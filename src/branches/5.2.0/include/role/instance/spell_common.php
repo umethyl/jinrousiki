@@ -12,7 +12,7 @@ class Role_spell_common extends Role_common {
     return RoleStackVoteKill::INIT;
   }
 
-  protected function IgnoreVoteKillAction(User $user) {
+  protected function EnableIgnoreVoteKillActionAvoid() {
     return false;
   }
 

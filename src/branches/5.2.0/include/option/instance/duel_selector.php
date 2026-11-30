@@ -39,7 +39,7 @@ class Option_duel_selector extends OptionSelector {
 
   public function GenerateImage() {
     $str  = $this->GetRoomImageFooter();
-    $name = Text::CutPick($this->name);
+    $name = Text::ParsePick($this->name);
     return ImageManager::Room()->Generate($name, $this->GetRoomCaption()) . $str;
   }
 
@@ -63,6 +63,6 @@ class Option_duel_selector extends OptionSelector {
 
   //村用画像追加メッセージ取得
   protected function GetRoomImageFooter() {
-    return Text::QuoteBracket(strtoupper($this->GetRoomType()));
+    return Text::QuoteBracket(Text::ToUpper($this->GetRoomType()));
   }
 }

@@ -7,10 +7,11 @@ final class RoleHTML {
       return false;
     }
 
-    if (DB::$SELF->IsDead()) { //死亡したら口寄せ以外は表示しない
+    if (DB::$SELF->IsDead()) {
       echo HTML::GenerateSpan(RoleAbilityMessage::DEAD, 'ability ability-dead') . Text::BR;
-      if (DB::$SELF->IsRole('mind_evoke')) {
-	ImageManager::Role()->Output('mind_evoke');
+      //死亡時強制表示役職
+      foreach (RoleLoader::LoadUser(DB::$SELF, 'display_dead') as $filter) {
+	$filter->OutputAbility();
       }
 
       //身代わり君のみ隠蔽情報を表示
@@ -244,6 +245,12 @@ final class RoleHTML {
       $footer = 'clairvoyance_result_footer';
       $limit  = true;
       $uniq   = true;
+      break;
+
+    case RoleAbility::SERVE_NECROMANCER:
+      $type   = RoleAbility::NECROMANCER;
+      $header = 'necromancer';
+      $limit  = true;
       break;
 
     case RoleAbility::SEX_WOLF:

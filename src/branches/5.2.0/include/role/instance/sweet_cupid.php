@@ -13,7 +13,7 @@ class Role_sweet_cupid extends Role_cupid {
     return RoleStackVoteKill::INIT;
   }
 
-  protected function IgnoreVoteKillAction(User $user) {
+  protected function EnableIgnoreVoteKillActionAvoid() {
     return false;
   }
 

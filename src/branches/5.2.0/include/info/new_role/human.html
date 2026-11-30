@@ -766,7 +766,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </pre>
 <h4>関連役職</h4>
 <pre>
-<a href="ability.php#necromancer">特殊霊能判定能力者</a>・<a href="ability.php#necromancer_jammer">霊能妨害能力者</a>
+<a href="ability.php#necromancer">霊能能力者</a>・<a href="ability.php#necromancer_result">特殊霊能判定能力者</a>・<a href="ability.php#necromancer_jammer">霊能妨害能力者</a>
 </pre>
 
 <h3 id="necromancer">霊能者 (占い結果：村人 / 霊能結果：村人)</h3>
@@ -790,7 +790,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </pre>
 <h4>関連役職</h4>
 <pre>
-<a href="#spiritism_wizard">交霊術師</a>・<a href="mania.php#soul_mania">覚醒者</a>・<a href="ability.php#soul">役職鑑定能力者</a>
+<a href="#spiritism_wizard">交霊術師</a>・<a href="#jammer_servant">参謀</a>・<a href="mania.php#soul_mania">覚醒者</a>・<a href="ability.php#soul">役職鑑定能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -1980,6 +1980,7 @@ PP ラインの計算を複雑にするために作成してみました。
 <li>熱病能力者(<a href="ability.php#febris_vote">処刑型</a>・<a href="ability.php#febris_bad_status">悪戯型</a>) の能力無効</li>
 <li><a href="#critical_mage">一言主神</a>・<a href="ability.php#vote_kill_counter_random">処刑カウンター能力者(確率付与型)</a>・<a href="ability.php#vote_action_luck">処刑投票能力者(得票数変化型)</a> の能力無効</li>
 <li><a href="fox.php#fire_depraver">紂王</a>の能力無効</li>
+<li><a href="#dummy_servant">夢従者</a>の裏切り能力無効</li>
 <li><a href="#esper_wizard">超能力者</a>の能力一部無効</li>
 <li><a href="#revive_rule">蘇生</a>不可</li>
 </ol>
@@ -2304,7 +2305,7 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 <li>蘇生成功率のうち、1/5 は指定した人以外が対象になる「誤爆蘇生」となる。<br>
   例) 25% : 成功 : 20% / 誤爆 :  5%</li>
 <li>指定した人以外に蘇生可能な人がいない場合は誤爆が発生しない。</li>
-<li>身代わり君・<a href="ability.php#revive">蘇生能力者</a>・<a href="sub_role.php#lovers">恋人</a>・<a href="#detective_common">探偵</a>は蘇生できない。</li>
+<li>身代わり君・<a href="ability.php#revive">蘇生能力者</a>・<a href="sub_role.php#lovers">恋人</a>・<a href="#detective_common">探偵</a>・<a href="sub_role.php#jammer_ressurect">蘇生制限</a>は蘇生できない。</li>
 <li>蘇生対象外の人が選ばれた場合は確実に失敗する。</li>
 <li>蘇生に失敗した場合は霊界と<a href="#attempt_necromancer">蟲姫</a>・<a href="ogre.php#vajra_yaksa">金剛夜叉</a>にだけ見えるシステムメッセージが表示される。</li>
 <li><a href="human.php#reverse_assassin">反魂蘇生</a>時の蘇生投票は無効</li>
@@ -4157,8 +4158,12 @@ MVP の賞品としてプレゼントしたものです。
 <p>
 <a href="#servant">従者</a>
 <a href="#vassal_servant">家臣</a>
+<a href="#corpse_servant">死人遣い</a>
+<a href="#miasma_servant">崇拝者</a>
+<a href="#jammer_servant">参謀</a>
 <a href="#sweet_servant">仲人</a>
 <a href="#barrier_servant">番犬</a>
+<a href="#dummy_servant">夢従者</a>
 </p>
 
 <h3 id="servant_rule">基本ルール [従者]</h3>
@@ -4200,11 +4205,14 @@ MVP の賞品としてプレゼントしたものです。
 <h4 id="servant_rule_support_end">裏切り</h4>
 <ol>
 <li>2 日目以降の夜に実行できる (<a href="../spec.php#vote_night">判定順</a>)。</li>
-<li>投票実行時に主が死亡していた場合は実行不可。</li>
-<li>判定実行時に死亡していた場合は無効。</li>
 <li>裏切りが成立すると投票能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
 <li>裏切りで発生する効果は個々で異なる。</li>
 </ol>
+<h5>Ver. 5.2.0 α5</h5>
+<ul>
+<li>投票実行時に主が死亡していても実行可能に変更</li>
+<li>判定実行時に死亡していても有効に変更</li>
+</ul>
 <h4>関連役職</h4>
 <pre>
 <a href="ability.php#count_limit">回数制限能力者</a>
@@ -4229,6 +4237,10 @@ MVP の賞品としてプレゼントしたものです。
 <li>支援している<a href="#servant">従者</a>が死亡している場合は無効。</li>
 <li>他の<a href="#servant">従者</a>の支援/裏切り効果と重複する。</li>
 </ol>
+<h4>同一表示役職</h4>
+<pre>
+<a href="#dummy_servant">夢従者</a>
+</pre>
 <h4>関連役職</h4>
 <pre>
 <a href="sub_role.php#star">人気者</a>・<a href="sub_role.php#disfavor">不人気</a>・<a href="sub_role.php#serve_support">従者支援</a>・<a href="ability.php#luck">得票数変化能力者</a>
@@ -4238,7 +4250,7 @@ MVP の賞品としてプレゼントしたものです。
 <a href="#barrier_servant">番犬</a>の実装にあたり、合致する投票能力が存在しなかったので新設することにしました。
 <a href="duelist.php#avenger_group">復讐者系</a>と<a href="duelist.php#patron_group">後援者系</a>を併せ持つような能力ですが、勝利条件の枷とはなっていません。
 自らが選んだ「主」は果たして味方(村人陣営)なのか、
-敵対陣営と見限って裏切りをするか否かの選択に迫られることになります。
+敵対陣営と見限って裏切りを行うか否かの選択に迫られることになります。
 </pre>
 
 <h3 id="vassal_servant">家臣 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α2]</h3>
@@ -4269,6 +4281,97 @@ MVP の賞品としてプレゼントしたものです。
 <a href="#servant">従者</a>の投票数支援バージョンです。
 主に「権力」を与え、「下剋上」でその「権力」を剥奪する、というデザインです。
 <a href="wolf.php#elder_wolf">古狼</a>が仲間と共謀して騙ることも可能です。
+</pre>
+
+<h3 id="corpse_servant">死人遣い (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α5]</h3>
+<h4>[従者能力] 主選択：<a href="sub_role.php#serve_support">従者支援</a>付加 / 支援：本人投票数 +1 / 裏切り：<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>付加</h4>
+<pre>
+支援先の主が死亡時に本人の投票数が +1 される従者。
+裏切り時には<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>を付加する。
+</pre>
+<h4>支援能力</h4>
+<ol>
+<li><a href="sub_role.php#serve_support">従者支援</a>を付加する。</li>
+<li>主が死亡時に、本人の投票数が +1 される。</li>
+</ol>
+<h4>裏切り能力</h4>
+<ol>
+<li>付与している<a href="sub_role.php#serve_support">従者支援</a>の効果が消失する。</li>
+<li><a href="sub_role.php#jammer_ressurect">蘇生妨害</a>を付加する。</li>
+<li>付加した<a href="#corpse_servant">死人遣い</a>が死亡していても有効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#serve_support">従者支援</a>・<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>・<a href="ability.php#anti_revive">蘇生妨害能力者</a>・<a href="ability.php#authority">投票数変化能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+主の死がトリガーとなる能力です。
+自分が力を得るために主の死を願うことになるので、扱いに困る存在です。
+</pre>
+
+<h3 id="miasma_servant">崇拝者 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α5]</h3>
+<h4>[従者能力] 主選択：<a href="sub_role.php#serve_support">従者支援</a>付加 / 支援：主の処刑投票に<a href="sub_role.php#febris">熱病</a>付加 / 裏切り：主に<a href="sub_role.php#febris">熱病</a>付加</h4>
+<pre>
+主の処刑投票に<a href="sub_role.php#febris">熱病</a>を付加する支援能力を持つ従者。
+裏切ると主に<a href="sub_role.php#febris">熱病</a>を付加する。
+</pre>
+<h4>支援能力</h4>
+<ol>
+<li><a href="sub_role.php#serve_support">従者支援</a>を付加する。</li>
+<li>主の処刑投票に<a href="sub_role.php#febris">熱病</a>が付与される(<a href="wolf.php#miasma_mad">土蜘蛛</a>相当)。</li>
+<li>支援している<a href="#jammer_servant">崇拝者</a>が死亡している場合は無効。</li>
+</ol>
+<h4>裏切り能力</h4>
+<ol>
+<li>付与している<a href="sub_role.php#serve_support">従者支援</a>の効果が消失する。</li>
+<li><a href="sub_role.php#febris">熱病</a>を付加する(<a href="ability.php#special_resist">特殊耐性能力者</a>には無効)。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="wolf.php#miasma_mad">土蜘蛛</a>・<a href="sub_role.php#serve_support">従者支援</a>・<a href="ability.php#vote_action">処刑投票能力者</a>・<a href="ability.php#febris">熱病能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+「主を神のように崇めておきながら醒めたら強烈な手のひら返しをする」という
+主従関係をデザインしてみました。
+主の選択次第で大惨事を招く可能性がありますが、結果はまさしく神のみぞ知る。
+</pre>
+
+<h3 id="jammer_servant">参謀 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α5]</h3>
+<h4>[従者能力] 主選択：<a href="sub_role.php#serve_support">従者支援</a>付加 / 支援：占い・霊能妨害 / 裏切り：特殊霊能</h4>
+<pre>
+占い・霊能妨害の支援能力を持つ従者。
+主が死亡している状態で裏切ると特殊霊能が発動する。
+</pre>
+<h4>支援能力</h4>
+<ol>
+<li><a href="sub_role.php#serve_support">従者支援</a>を付加する。</li>
+<li>主に常時<a href="ability.php#phantom">占い妨害</a>が付与される(回数制限のない幻系相当)。</li>
+<li>主に常時<a href="ability.php#necromancer_jammer">霊能妨害</a>が付与される。</li>
+<li>支援している<a href="#jammer_servant">参謀</a>が死亡している場合は無効。</li>
+</ol>
+<h4>裏切り能力</h4>
+<ol>
+<li>付与している<a href="sub_role.php#serve_support">従者支援</a>の効果が消失する。</li>
+<li>主が死亡している状態で裏切ると特殊霊能が発動する。</li>
+</ol>
+<h4>特殊霊能能力</h4>
+<ol>
+<li>裏切り投票を実行した時点で主が死亡していると有効となる。</li>
+<li>霊能効果は<a href="#soul_necromancer">雲外鏡</a>相当で、本人にのみ表示される。</li>
+<li><a href="ability.php#necromancer_jammer">霊能妨害</a>の影響を受けない。</li>
+<li>主が死亡した当日以外に実行しても有効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="#soul_necromancer">雲外鏡</a>・<a href="sub_role.php#serve_support">従者支援</a>・<a href="ability.php#phantom">占い妨害能力者</a>・<a href="ability.php#necromancer">霊能能力者</a>・<a href="ability.php#necromancer_jammer">霊能妨害能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+主が死亡している状態で「裏切り」を行う状況とは何か、という命題を元に
+主の情報隠蔽工作を主任務として、裏切ると情報を奪っていく、という構図としました。
+能力的には裏切り得なので、積極的に主の死を願う従者となってしまう可能性も・・・
 </pre>
 
 <h3 id="sweet_servant">仲人 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α2]</h3>
@@ -4322,13 +4425,41 @@ MVP の賞品としてプレゼントしたものです。
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="sub_role.php#serve_protect">従者護衛</a>・<a href="ability.php#guard">護衛能力者</a>・<a href="ability.php#resist_wolf">人狼襲撃耐性能力者</a>・<a href="ability.php#result_mage">特殊占い判定能力者</a>・<a href="ability.php#necromancer">特殊霊能判定能力者</a>
+<a href="sub_role.php#serve_protect">従者護衛</a>・<a href="ability.php#guard">護衛能力者</a>・<a href="ability.php#resist_wolf">人狼襲撃耐性能力者</a>・<a href="ability.php#result_mage">特殊占い判定能力者</a>・<a href="ability.php#necromancer_result">特殊霊能判定能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
 トガの狼の犬に相当します。
 強力な護衛・殺傷力を持ちますが、占い・霊能からは人狼にしか見えないので
 大きな混乱をきたす可能性があります。
+</pre>
+
+<h3 id="dummy_servant">夢従者 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α5]</h3>
+<h4>[役職表示] <a href="#servant">従者</a></h4>
+<h4>[耐性] 獏襲撃：死亡 / 精神鑑定：嘘つき</h4>
+<h4>[従者能力] 主選択：なし / 支援：なし / 裏切り：<a href="sub_role.php#critical_luck">痛恨</a>付加</h4>
+<pre>
+本人には「選択した主を支援している<a href="#servant">従者</a>」と表示されている村人。
+実際は何も付与しておらず、支援は発生しない。
+裏切ると主に<a href="sub_role.php#critical_luck">痛恨</a>を付加する。
+</pre>
+<h4>支援能力</h4>
+<ol>
+<li>何もしない。</li>
+<li>自分が支援している主の表示だけは選択通りに行われる。</li>
+</ol>
+<h4>裏切り能力</h4>
+<ol>
+<li><a href="sub_role.php#critical_luck">痛恨</a>を付加する(<a href="ability.php#special_resist">特殊耐性能力者</a>には無効)。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="mania.php#dummy_mania">夢語部</a>・<a href="ability.php#vote_action">処刑投票能力者</a>・<a href="ability.php#luck">得票数変化能力者</a>・<a href="ability.php#critical_luck">痛恨能力者</a>・<a href="ability.php#dummy">夢能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#dummy_mage">夢見人</a>の従者バージョンです。
+なぜか裏切りだけは成功してしまう、はた迷惑さが従者系らしさを感じます。
 </pre>
 
 
