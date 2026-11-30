@@ -1,6 +1,6 @@
 <?php
 //-- 画像管理クラス --//
-class ImageManager {
+final class ImageManager {
   //村
   public static function Room() {
     static $filter;
