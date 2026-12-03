@@ -92,12 +92,13 @@
 <a href="#elder">長老</a>
 <a href="#scripter">執筆者</a>
 <a href="#eccentricer">傾奇者</a>
-<a href="#tough">益荒男</a>
 <a href="#prince">ろくろ首</a>
+<a href="#tough">益荒男</a>
+<a href="#returner">赤ずきん</a>
 <a href="#scarlet_peach">桃娘</a>
-<a href="#suspect">不審者</a>
 </p>
 <p>
+<a href="#suspect">不審者</a>
 <a href="#unconscious">無意識</a>
 </p>
 
@@ -266,8 +267,7 @@ PP ラインの計算を複雑にするために作成してみました。
 <li>一度発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
 <li>発動すると<a href="../spec.php#dead_day">専用メッセージ</a>が表示される。</li>
 <li>判定は<a href="../spec.php#vote_day">天候処理</a>の後。</li>
-<li>発動するまでは処刑死した者として処理される (例：霊能結果は普通に出る)。
-</li>
+<li>発動するまでは処刑死した者として処理される (例：霊能結果は普通に出る)。</li>
 <li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
 </ol>
 <h4>関連役職</h4>
@@ -280,8 +280,34 @@ PP ラインの計算を複雑にするために作成してみました。
 上手くタイミングを合わせるとショック死などを回避することが出来ます。
 </pre>
 
+<h3 id="returner">赤ずきん (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 人狼襲撃：死亡 + 頭巾 / 蘇生：特殊 / 憑依：無効</h4>
+<pre>
+自分を噛み殺した人狼が死亡したら蘇生する村人。
+<a href="sub_role.php#hood_return">頭巾</a>以外の能力では蘇生不可。
+</pre>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>発動すると<a href="sub_role.php#hood_return">頭巾</a>を付加する。</li>
+<li><a href="sub_role.php#hood_return">頭巾</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+<li>身代わり君への襲撃時は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃時は無効。</li>
+<li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#hood_return">頭巾</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>・<a href="ability.php#revive">蘇生能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+他国に実在する役職です。
+人狼に噛み殺されたと思ったら実は仮死状態・または死を偽装していて
+人狼が死亡したタイミングで生還してくる、といった解釈になります。
+</pre>
+
 <h3 id="scarlet_peach">桃娘 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α3]</h3>
 <h4>[役職表示] <a href="#human">村人</a></h4>
+<h4>[耐性] 処刑：特殊 / 人狼襲撃：特殊</h4>
 <pre>
 処刑、または人狼の襲撃で死亡したら死亡メッセージ欄に専用メッセージが出力される村人。
 人狼の襲撃は身代わり君か、<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。

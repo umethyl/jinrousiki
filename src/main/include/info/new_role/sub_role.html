@@ -2293,9 +2293,12 @@ B：「恋人陣営の勝利」
 <a href="#protected">庇護者</a>
 <a href="#penetration">護衛貫通</a>
 <a href="#aspirator">吸毒者</a>
+<a href="#hood_return">頭巾</a>
 <a href="#jammer_ressurect">蘇生妨害</a>
 <a href="#levitation">空中浮遊</a>
 <a href="#lost_ability">能力喪失</a>
+</p>
+<p>
 <a href="#muster_ability">能力発現</a>
 </p>
 
@@ -2421,6 +2424,35 @@ B：「恋人陣営の勝利」
 <pre>
 毒に対する戦略に変化を与えることが狙いです。
 村の主導者についてしまった場合は非常に悩ましい選択を強いられる事になります。
+</pre>
+
+<h3 id="hood_return">頭巾 [Ver. 5.2.0 α6]</h3>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+所持者が死亡時に、付加した<a href="human.php#returner">赤ずきん</a>が蘇生する。
+</pre>
+<h4>発動条件</h4>
+<ol>
+<li>所持者が夜投票開始時点、または判定時に死亡している。</li>
+<li>獲得当日に死亡した場合は無効(翌日以降に発動する)。</li>
+<li><a href="../spec.php#vote_night">判定</a>は蘇生レイヤーの生還能力判定。</li>
+</ol>
+<h4>蘇生能力</h4>
+<ol>
+<li>蘇生実行時、蘇生対象に<a href="sub_role.php#lost_ability">能力喪失</a>を付加する。</li>
+<li>蘇生対象が<a href="sub_role.php#lost_ability">能力喪失</a>している場合は無効。</li>
+<li>蘇生対象が<a href="lovers.php">恋人陣営</a>の場合は無効。</li>
+<li>蘇生対象が<a href="#jammer_ressurect">蘇生妨害</a>の場合は無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="human.php#returner">赤ずきん</a>・<a href="ability.php#revive">蘇生能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="human.php#returner">赤ずきん</a>用に実装されたサブ役職です。
+襲撃した人狼側に表示されるので、工夫次第では
+蘇生した<a href="human.php#returner">赤ずきん</a>に疑惑を与えることができるかも。
 </pre>
 
 <h3 id="jammer_ressurect">蘇生妨害 [Ver. 5.2.0 α5]</h3>

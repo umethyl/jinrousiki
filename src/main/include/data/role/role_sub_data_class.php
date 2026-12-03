@@ -118,6 +118,7 @@ final class RoleSubData {
     'protected'			=> '庇護者',
     'penetration'		=> '護衛貫通',
     'aspirator'			=> '吸毒者',
+    'hood_return'		=> '頭巾',
     'jammer_ressurect'		=> '蘇生妨害',
     'levitation'		=> '空中浮遊',
     'serve_support'		=> '従者支援',
