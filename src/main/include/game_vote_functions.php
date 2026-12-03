@@ -838,6 +838,7 @@ final class VoteNight extends VoteBase {
       if (false === DB::$ROOM->IsOpenCast()) {
 	self::LoadGrave();
 	self::FilterRevive();
+	self::FilterReviveReturn();
       }
       self::FilterRiote();
 
@@ -1499,6 +1500,15 @@ final class VoteNight extends VoteBase {
 	  continue;
 	}
 	RoleLoader::LoadMain($user)->ReviveCancelAction();
+      }
+    }
+  }
+
+  //生還能力者の処理
+  private static function FilterReviveReturn() {
+    foreach (RoleFilterData::$revive_return as $role) {
+      foreach (DB::$USER->GetRoleUser($role) as $user) {
+	RoleLoader::Load($role)->ReviveReturn($user);
       }
     }
   }

@@ -1,7 +1,7 @@
 <?php
 final class ScriptInfo {
   //パッケージのバージョン
-  const VERSION = 'Ver. 5.2.0 α5';
+  const VERSION = 'Ver. 5.2.0 α6';
 
   //パッケージの最終更新日
   const LAST_UPDATE = '2026/11/30 (Mon) 20:24';
