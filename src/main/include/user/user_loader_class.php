@@ -211,14 +211,21 @@ final class UserLoader extends stdClass {
     非公開条件
     ・身代わり君は判定対象外
     ・天人存在 (能力発動前)
+    ・生還能力者生存 (能力発動前)
     ・イタコ生存 (投票前)
     ・時間差コピー能力者 (投票前 / 能力発動前)
     ・蘇生能力者生存
+    ・生還システム発動中
     ・イタコ/口寄せシステム発動中
   */
   public function IsOpenCast() {
+    $returner      = [];
+    $hood_return   = [];
+    $return_fox    = [];
+    $stone_return  = [];
     $evoke_scanner = [];
     $mind_evoke    = [];
+
     foreach ($this->rows as $user) {
       if ($user->IsDummyBoy()) {
 	continue;
@@ -227,6 +234,24 @@ final class UserLoader extends stdClass {
       if ($user->IsRole('revive_priest')) {
 	if ($user->IsActive()) {
 	  return false;
+	}
+      } elseif ($user->IsRole('returner')) {
+	//生存時で未発動なら非公開
+	if ($user->IsActive()) {
+	  if ($user->IsLive()) {
+	    return false;
+	  } else {
+	    $returner[] = $user->id;
+	  }
+	}
+      } elseif ($user->IsRole('return_fox')) {
+	//生存時で未発動なら非公開
+	if ($user->IsActive()) {
+	  if ($user->IsLive()) {
+	    return false;
+	  } else {
+	    $return_fox[] = $user->id;
+	  }
 	}
       } elseif ($user->IsRole('evoke_scanner')) {
 	if ($user->IsLive()) {
@@ -246,10 +271,27 @@ final class UserLoader extends stdClass {
 	}
       }
 
+      if ($user->IsRole('hood_return')) {
+	ArrayFilter::AddMerge($hood_return, $user->GetPartner('hood_return'));
+      }
+
+      if ($user->IsRole('stone_return')) {
+	ArrayFilter::AddMerge($stone_return, $user->GetPartner('stone_return'));
+      }
+
       if ($user->IsRole('mind_evoke')) {
 	ArrayFilter::AddMerge($mind_evoke, $user->GetPartner('mind_evoke'));
       }
     }
+
+    if (false === count(array_intersect($returner, $hood_return)) < 1) {
+      return false;
+    }
+
+    if (false === count(array_intersect($return_fox, $stone_return)) < 1) {
+      return false;
+    }
+
     return count(array_intersect($evoke_scanner, $mind_evoke)) < 1;
   }
 

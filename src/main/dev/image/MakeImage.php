@@ -19,7 +19,7 @@ $font = 'azuki.ttf';
 //$role = 'result_seal_fox';
 //$role = 'servant_target';
 //$role = 'prediction_weather_no_escape';
-$role = 'returner';
+//$role = 'returner';
 //$role = 'servant';
 //$role = 'vassal_servant';
 //$role = 'corpse_servant';
@@ -30,9 +30,10 @@ $role = 'returner';
 //$role = 'bell_brownie';
 //$role = 'seal_wolf';
 //$role = 'seal_fox';
+$role = 'return_fox';
 
-$calib_list = [0,0,0,0];
-//$calib_list = [0.5,0,0,0]; //wolf, vampire
+//$calib_list = [0,0,0,0];
+$calib_list = [0.5,0,0,0]; //wolf, vampire
 //$calib_list = [0.8,0,0.7]; //collector_ogre
 //$calib_list = [0.3,0,0,0]; //duelist
 

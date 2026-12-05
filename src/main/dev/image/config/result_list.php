@@ -247,6 +247,7 @@ class ResultList extends RoleMessageList {
   public $result_tiger_fox = ['message' => "さんは|虎狐|でした", 'type' => 'result_fox'];
   public $result_gold_fox = ['message' => "さんは|金狐|でした", 'type' => 'result_fox'];
   public $result_phantom_fox = ['message' => "さんは|幻狐|でした", 'type' => 'result_fox'];
+  public $result_return_fox = ['message' => "さんは|玉藻前|でした", 'type' => 'result_fox'];
   public $result_sweet_fox = ['message' => "さんは|局狐|でした", 'type' => 'result_fox'];
   public $result_purple_fox = ['message' => "さんは|紫狐|でした", 'type' => 'result_fox'];
   public $result_snow_fox = ['message' => "さんは|雪狐|でした", 'type' => 'result_fox'];

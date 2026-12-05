@@ -33,7 +33,7 @@ final class RoleGroupSubData {
     'chiroptera'   => ['bad_status', 'face_status', 'sweet_status', 'male_status', 'female_status',
 		       'gender_status'],
     'guard'        => ['protected', 'penetration', 'serve_protect'],
-    'poison'       => ['aspirator', 'hood_return'],
+    'poison'       => ['aspirator', 'hood_return', 'stone_return'],
     'step'         => ['levitation'],
     'servant'      => ['serve_support'],
     'human'        => ['lost_ability', 'muster_ability'],
