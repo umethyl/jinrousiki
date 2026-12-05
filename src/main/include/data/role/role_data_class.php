@@ -251,6 +251,7 @@ final class RoleData {
     'tiger_fox'			=> '虎狐',
     'gold_fox'			=> '金狐',
     'phantom_fox'		=> '幻狐',
+    'return_fox'		=> '玉藻前',
     'sweet_fox'			=> '局狐',
     'purple_fox'		=> '紫狐',
     'snow_fox'			=> '雪狐',

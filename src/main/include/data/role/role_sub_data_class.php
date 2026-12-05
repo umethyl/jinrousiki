@@ -119,6 +119,7 @@ final class RoleSubData {
     'penetration'		=> '護衛貫通',
     'aspirator'			=> '吸毒者',
     'hood_return'		=> '頭巾',
+    'stone_return'		=> '殺生石',
     'jammer_ressurect'		=> '蘇生妨害',
     'levitation'		=> '空中浮遊',
     'serve_support'		=> '従者支援',
