@@ -37,6 +37,13 @@ final class RoleFilterData {
     'copied_teller'
   ];
 
+  //霊界非公開
+  public static $close_cast = [
+    'returner', 'revive_medium', 'revive_priest', 'poison_cat', 'revive_cat', 'sacrifice_cat',
+    'doom_cat', 'missfire_cat', 'fetish_cat', 'eclipse_cat', 'evoke_scanner', 'revive_doll_master',
+    'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
+  ];
+
   //発言表示
   public static $talk = ['blinder', 'earplug', 'speaker'];
 
@@ -52,19 +59,19 @@ final class RoleFilterData {
   //発言表示 (耳鳴)
   public static $talk_ringing = ['whisper_ringing', 'howl_ringing'];
 
-  //発言表示 (恋耳鳴)/メイン役職
+  //発言表示 (恋耳鳴) / メイン役職
   public static $talk_sweet_ringing = ['sweet_wolf', 'sweet_fox'];
 
-  //閲覧判定
+  //発言公開判定
   public static $mind_read = [
     'leader_common', 'whisper_scanner', 'howl_scanner', 'telepath_scanner', 'minstrel_cupid',
     'mind_read', 'mind_friend', 'mind_open'
   ];
 
-  //閲覧判定 (能動型)
+  //発言透過判定 (能動型)
   public static $mind_read_active = ['mind_receiver'];
 
-  //閲覧判定 (憑依型)
+  //発言透過判定 (憑依型)
   public static $mind_read_possessed = ['possessed_wolf', 'possessed_mad', 'possessed_fox'];
 
   //発言置換 (仮想 / 順番依存あり)

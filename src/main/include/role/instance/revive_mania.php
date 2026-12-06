@@ -2,11 +2,25 @@
 /*
   ◆五徳猫 (revive_mania)
   ○仕様
+  ・霊界非公開：生存
   ・人狼襲撃：コピー先蘇生
 */
 RoleLoader::LoadFile('unknown_mania');
 class Role_revive_mania extends Role_unknown_mania {
   public $mix_in = ['revive_pharmacist'];
+
+  public function IsCloseCast() {
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy()) {
+	continue;
+      }
+
+      if ($user->IsLive()) {
+	return true;
+      }
+    }
+    return false;
+  }
 
   public function WolfEatCounter(User $user) {
     //全体無効判定 (公開 > 天候)

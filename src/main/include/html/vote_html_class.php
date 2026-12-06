@@ -168,7 +168,7 @@ final class VoteHTML {
 
     //蘇生辞退ボタン表示判定
     if (false === DB::$SELF->IsDrop() && DB::$ROOM->IsOption('not_open_cast') &&
-	false === DB::$ROOM->IsOpenCast()) {
+	DB::$ROOM->IsCloseCast()) {
       Text::Printf(self::GetDummyBoyReviveRefuse(),
 	RQ::Fetch()->post_url, Security::GetToken(DB::$ROOM->id),
 	VoteAction::HEAVEN, VoteMessage::REVIVE_REFUSE
