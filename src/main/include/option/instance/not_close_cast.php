@@ -18,6 +18,13 @@ class Option_not_close_cast extends OptionCheckbox {
 
   //ユーザー霊界公開判定
   final protected function IsUserOpenCast() {
-    return DB::$USER->IsOpenCast();
+    foreach (RoleFilterData::$close_cast as $role) {
+      if (DB::$USER->IsAppear($role)) {
+	if (RoleLoader::Load($role)->IsCloseCast()) {
+	  return false;
+	}
+      }
+    }
+    return true;
   }
 }

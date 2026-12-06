@@ -3,6 +3,7 @@
   ◆猫又 (poison_cat)
   ○仕様
   ・能力結果：蘇生 (天啓封印あり)
+  ・霊界非公開：生存
   ・蘇生率：25% / 誤爆有り
   ・蘇生制限：なし
   ・蘇生後：なし
@@ -36,6 +37,19 @@ class Role_poison_cat extends Role {
       return;
     }
     RoleHTML::OutputResult($this->result);
+  }
+
+  public function IsCloseCast() {
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy()) {
+	continue;
+      }
+
+      if ($user->IsLive()) {
+	return true;
+      }
+    }
+    return false;
   }
 
   public function OutputAction() {
