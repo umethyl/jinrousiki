@@ -7,7 +7,7 @@
 RoleLoader::LoadFile('mind_scanner');
 class Role_evoke_scanner extends Role_mind_scanner {
   protected function IsAddVote() {
-    return false === DB::$ROOM->IsOpenCast();
+    return DB::$ROOM->IsCloseCast();
   }
 
   protected function GetMindRole() {

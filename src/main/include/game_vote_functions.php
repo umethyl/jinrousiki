@@ -835,7 +835,7 @@ final class VoteNight extends VoteBase {
       self::FilterReverseResurrect();
 
       //-- 蘇生レイヤー --//
-      if (false === DB::$ROOM->IsOpenCast()) {
+      if (DB::$ROOM->IsCloseCast()) {
 	self::LoadGrave();
 	self::FilterRevive();
 	self::FilterReviveReturn();

@@ -18,7 +18,7 @@ class Role_poison_cat extends Role {
   }
 
   protected function IsAddVote() {
-    return $this->CallParent('IsReviveVote') && false === DB::$ROOM->IsOpenCast();
+    return $this->CallParent('IsReviveVote') && DB::$ROOM->IsCloseCast();
   }
 
   //投票能力判定 (蘇生能力者専用)
