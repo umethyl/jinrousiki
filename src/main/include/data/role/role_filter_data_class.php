@@ -139,14 +139,14 @@ final class RoleFilterData {
   //処刑投票能力者 (メイン)
   public static $vote_kill_main = [
     'saint', 'executor', 'purify_medium', 'bacchus_medium', 'seal_medium', 'trap_common',
-    'spell_common', 'pharmacist', 'cure_pharmacist', 'revive_pharmacist', 'alchemy_pharmacist',
-    'centaurus_pharmacist', 'jealousy', 'divorce_jealousy', 'miasma_jealousy', 'critical_jealousy',
-    'thunder_brownie', 'harvest_brownie', 'maple_brownie', 'cursed_brownie',  'disguise_wolf',
-    'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf', 'heterologous_wolf',
-    'corpse_courier_mad', 'amaze_mad', 'agitate_mad', 'miasma_mad', 'critical_mad', 'fire_mad',
-    'follow_mad', 'purple_fox', 'snow_fox', 'critical_fox', 'fire_depraver', 'sacrifice_cupid',
-    'sweet_cupid', 'snow_cupid', 'quiz', 'step_vampire', 'cowboy_duelist', 'sea_duelist',
-    'cursed_avenger', 'critical_avenger'
+    'spell_common', 'pharmacist', 'cure_pharmacist', 'psycho_pharmacist', 'revive_pharmacist',
+    'alchemy_pharmacist', 'centaurus_pharmacist', 'jealousy', 'divorce_jealousy', 'miasma_jealousy',
+    'critical_jealousy', 'thunder_brownie', 'harvest_brownie', 'maple_brownie', 'cursed_brownie',
+    'disguise_wolf', 'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf',
+    'heterologous_wolf', 'corpse_courier_mad', 'amaze_mad', 'agitate_mad', 'miasma_mad',
+    'critical_mad', 'fire_mad', 'follow_mad', 'purple_fox', 'snow_fox', 'critical_fox',
+    'fire_depraver', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'quiz', 'step_vampire',
+    'cowboy_duelist', 'sea_duelist', 'cursed_avenger', 'critical_avenger'
   ];
 
   //処刑投票能力者 (サブ)
@@ -165,7 +165,7 @@ final class RoleFilterData {
   ];
 
   //毒能力鑑定
-  public static $distinguish_poison = ['pharmacist', 'alchemy_pharmacist'];
+  public static $distinguish_poison = ['pharmacist', 'psycho_pharmacist', 'alchemy_pharmacist'];
 
   //解毒判定
   public static $detox = ['pharmacist', 'cure_pharmacist', 'alchemy_pharmacist'];
@@ -217,7 +217,7 @@ final class RoleFilterData {
   ];
 
   //ショック死抑制
-  public static $cure = ['cure_pharmacist', 'revive_pharmacist'];
+  public static $cure = ['cure_pharmacist', 'psycho_pharmacist', 'revive_pharmacist'];
 
   //処刑道連れ
   public static $vote_kill_followed = ['follow_mad'];

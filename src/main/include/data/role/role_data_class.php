@@ -93,6 +93,7 @@ final class RoleData {
     'eclipse_cat'		=> '蝕仙狸',
     'pharmacist'		=> '薬師',
     'cure_pharmacist'		=> '河童',
+    'psycho_pharmacist'		=> '庭渡神',
     'revive_pharmacist'		=> '仙人',
     'alchemy_pharmacist'	=> '錬金術師',
     'centaurus_pharmacist'	=> '人馬',

@@ -92,6 +92,7 @@ final class RoleShortData {
     'eclipse_cat'		=> '蝕狸',
     'pharmacist'		=> '薬',
     'cure_pharmacist'		=> '河',
+    'psycho_pharmacist'		=> '庭',
     'revive_pharmacist'		=> '仙',
     'alchemy_pharmacist'	=> '錬',
     'centaurus_pharmacist'	=> '馬',
