@@ -36,6 +36,7 @@ final class RoleData {
     'yama_necromancer'		=> '閻魔',
     'dummy_necromancer'		=> '夢枕人',
     'medium'			=> '巫女',
+    'purify_medium'		=> '祓魔師',
     'bacchus_medium'		=> '神主',
     'seal_medium'		=> '封印師',
     'revive_medium'		=> '風祝',

@@ -35,6 +35,7 @@ final class RoleShortData {
     'yama_necromancer'		=> '閻',
     'dummy_necromancer'		=> '夢枕',
     'medium'			=> '巫',
+    'purify_medium'		=> '祓',
     'bacchus_medium'		=> '主',
     'seal_medium'		=> '封',
     'revive_medium'		=> '風',
