@@ -1131,7 +1131,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="ability.php#vote_sudden_death">処刑ショック死能力者</a>・<a href="ability.php#sudden_death">ショック死能力者</a>
+<a href="#psycho_pharmacist">庭渡神</a>・<a href="ogre.php#hariti_yaksa">鬼子母神</a>・<a href="ability.php#vote_sudden_death">処刑ショック死能力者</a>・<a href="ability.php#sudden_death">ショック死能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -2536,6 +2536,7 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 <p>
 <a href="#pharmacist">薬師</a>
 <a href="#cure_pharmacist">河童</a>
+<a href="#psycho_pharmacist">庭渡神</a>
 <a href="#revive_pharmacist">仙人</a>
 <a href="#alchemy_pharmacist">錬金術師</a>
 <a href="#centaurus_pharmacist">人馬</a>
@@ -2611,6 +2612,30 @@ A[河童] → B[村人][小心者]
 <a href="http://jbbs.livedoor.jp/bbs/read.cgi/netgame/2829/1246414115/17" target="_top">新役職考案スレ(17)</a> が原型です。
 河童の膏薬伝説をヒントに、高い治療能力をもった特殊薬師としてデザインしました。
 <a href="sub_role.php#febris">熱病</a>の性質上、<a href="wolf.php#miasma_mad">土蜘蛛</a>に対して完全なカウンターになっています。
+</pre>
+
+<h3 id="psycho_pharmacist">庭渡神 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[薬師能力] 毒能力判定：特殊 / 解毒：無し / ショック死抑制：有り</h4>
+<pre>
+処刑投票先の人をショック死抑制する特殊な薬師。
+ショック死抑制能力は<a href="#cure_pharmacist">河童</a>と同じ。
+また、処刑投票先の心理状態が分かる (処刑されたら無効)。
+</pre>
+<h4>薬師能力判定法則</h4>
+<ol>
+<li>ショック死抑制成功 (この場合は以降の判定は実行されない)。</li>
+<li>心に悪意を宿している (<a href="#psycho_mage">精神鑑定士</a>の結果が「嘘つき」・<a href="fox.php#child_fox_group">子狐系</a>)</li>
+<li>心は正常</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="#purify_medium">祓魔師</a>・<a href="ogre.php#hariti_yaksa">鬼子母神</a>・<a href="ability.php#anti_sudden_death">ショック死抑制能力者</a>・<a href="ability.php#psycho">精神能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+東方 Project の庭渡久侘歌がモチーフです。
+<a href="#purify_medium">祓魔師</a>同様、占いで捉まらない敵対陣営(特に<a href="fox.php#child_fox_group">子狐系</a>)探索に特化していますが
+こちらは性質上、騙りやすいのがポイントです。
 </pre>
 
 <h3 id="revive_pharmacist">仙人 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β15]</h3>

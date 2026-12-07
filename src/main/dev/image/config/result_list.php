@@ -89,6 +89,7 @@ class ResultList extends RoleMessageList {
   public $result_eclipse_cat = ['message' => "さんは|蝕仙狸|でした", 'type' => 'result_poison_cat'];
   public $result_pharmacist = ['message' => "さんは|薬師|でした", 'type' => 'result_poison'];
   public $result_cure_pharmacist = ['message' => "さんは|河童|でした", 'type' => 'result_pharmacist'];
+  public $result_psycho_pharmacist = ['message' => "さんは|庭渡神|でした", 'type' => 'result_pharmacist'];
   public $result_revive_pharmacist = ['message' => "さんは|仙人|でした", 'type' => 'result_pharmacist'];
   public $result_alchemy_pharmacist = ['message' => "さんは|錬金術師|でした", 'type' => 'result_pharmacist'];
   public $result_centaurus_pharmacist = ['message' => "さんは|人馬|でした", 'type' => 'result_pharmacist'];
@@ -501,6 +502,8 @@ class ResultList extends RoleMessageList {
   public $pharmacist_poison = ['message' => "さんは|毒|を持っています", 'type' => 'result_pharmacist'];
   public $pharmacist_strong = ['message' => "さんは|強い毒|を持っています", 'type' => 'result_pharmacist'];
   public $pharmacist_limited = ['message' => "さんは|限定的な毒|を持っています", 'type' => 'result_pharmacist'];
+  public $pharmacist_psycho_normal = ['message' => "さんの心は|正常|です", 'type' => 'result_human'];
+  public $pharmacist_psycho_malice = ['message' => "さんは心に|悪意|を宿しています", 'type' => 'result_wolf'];
   public $pharmacist_success = ['message' => "さんの|解毒|に成功しました", 'type' => 'result_pharmacist'];
   public $pharmacist_cured = ['message' => "さんの|治療|に成功しました", 'type' => 'result_pharmacist'];
   public $assassin_result = ['message' => "|暗殺|結果： ", 'type' => 'result_assassin'];
