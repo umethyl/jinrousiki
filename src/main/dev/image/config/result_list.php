@@ -32,6 +32,7 @@ class ResultList extends RoleMessageList {
   public $result_yama_necromancer = ['message' => "さんは|閻魔|でした", 'type' => 'result_necromancer'];
   public $result_dummy_necromancer = ['message' => "さんは|夢枕人|でした", 'type' => 'result_necromancer'];
   public $result_medium = ['message' => "さんは|巫女|でした", 'delimiter' => ['|' => 'medium']];
+  public $result_purify_medium = ['message' => "さんは|祓魔師|でした", 'type' => 'result_medium'];
   public $result_bacchus_medium = ['message' => "さんは|神主|でした", 'type' => 'result_medium'];
   public $result_seal_medium = ['message' => "さんは|封印師|でした", 'type' => 'result_medium'];
   public $result_revive_medium = ['message' => "さんは|風祝|でした", 'type' => 'result_medium'];

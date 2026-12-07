@@ -138,8 +138,8 @@ final class RoleFilterData {
 
   //処刑投票能力者 (メイン)
   public static $vote_kill_main = [
-    'saint', 'executor', 'bacchus_medium', 'seal_medium', 'trap_common', 'spell_common',
-    'pharmacist', 'cure_pharmacist', 'revive_pharmacist', 'alchemy_pharmacist',
+    'saint', 'executor', 'purify_medium', 'bacchus_medium', 'seal_medium', 'trap_common',
+    'spell_common', 'pharmacist', 'cure_pharmacist', 'revive_pharmacist', 'alchemy_pharmacist',
     'centaurus_pharmacist', 'jealousy', 'divorce_jealousy', 'miasma_jealousy', 'critical_jealousy',
     'thunder_brownie', 'harvest_brownie', 'maple_brownie', 'cursed_brownie',  'disguise_wolf',
     'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf', 'heterologous_wolf',
@@ -184,11 +184,11 @@ final class RoleFilterData {
 
   //処刑投票能力 (順番依存あり)
   public static $vote_kill_action = [
-    'seal_medium', 'bacchus_medium', 'cowboy_duelist', 'sea_duelist', 'centaurus_pharmacist',
-    'spell_common', 'miasma_jealousy', 'critical_jealousy', 'corpse_courier_mad', 'amaze_mad',
-    'miasma_mad', 'fire_mad', 'fire_depraver', 'critical_mad', 'critical_fox', 'critical_avenger',
-    'purple_wolf', 'purple_fox', 'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid',
-    'step_vampire', 'serve_support', 'disguise_wolf'
+    'seal_medium', 'purify_medium', 'bacchus_medium', 'cowboy_duelist', 'sea_duelist',
+    'centaurus_pharmacist', 'spell_common', 'miasma_jealousy', 'critical_jealousy',
+    'corpse_courier_mad', 'amaze_mad', 'miasma_mad', 'fire_mad', 'fire_depraver', 'critical_mad',
+    'critical_fox', 'critical_avenger', 'purple_wolf', 'purple_fox', 'cursed_avenger',
+    'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'step_vampire', 'serve_support', 'disguise_wolf'
   ];
 
   //霊能

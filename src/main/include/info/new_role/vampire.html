@@ -1,6 +1,7 @@
 <p>
 <a href="#rule">基本ルール</a>
 <a href="#vampire_do">吸血の仕様</a>
+<a href="#vampire_killed">吸血死の仕様</a>
 <a href="#infected">感染者の仕様</a>
 </p>
 <p>
@@ -22,7 +23,7 @@
 
 <h3 id="rule_win">勝利条件</h3>
 <ol>
-<li>生存者が自分と自分の<a href="#infected">感染者</a>のみになっていることで、本人だけが勝利扱いになる。</li>
+<li>生存者が自分と自分の<a href="sub_role.php#infected">感染者</a>のみになっていることで、本人だけが勝利扱いになる。</li>
 <li>生存者が自分一人だけになった場合も勝利となる。</li>
 <li>勝利条件を満たした時に恋人が生存していた場合は<a href="lovers.php">恋人陣営</a>勝利になる。</li>
 <li>
@@ -66,19 +67,29 @@
 <li><a href="human.php#hunter_guard">猟師</a>が護衛成功しても死亡しません。</li>
 <li><a href="human.php#blind_guard">夜雀</a>・<a href="ability.php#trap">罠能力者</a>の能力は有効です。</li>
 <li><a href="human.php#escaper_group">逃亡者系</a>との関係は<a href="human.php#escaper_rule">基本ルール [逃亡者] </a>を参照してください。</li>
-<li>一定の条件で襲撃先が死亡します (吸血死)。<br>
-  死亡メッセージは人狼の襲撃と同じで、死因は「血を吸い尽くされた」です。
-</li>
-<li>吸血鬼が吸血鬼を襲撃すると吸血死が発生します。相互襲撃の場合は相討ちとなります。</li>
-<li><a href="#incubus_vampire">青髭公</a>・<a href="#succubus_vampire">飛縁魔</a>は一定の条件で襲撃先を吸血死させます。
-</li>
+<li>一定の条件で襲撃先が死亡します (吸血死)。</li>
 <li><a href="#doom_vampire">冥血鬼</a>は吸血鬼の襲撃を無効化します。</li>
-<li><a href="#soul_vampire">吸血姫</a>は吸血鬼の襲撃を反射し、襲撃した吸血鬼が吸血死します。<br>
-  <a href="#soul_vampire">吸血姫</a>が相互襲撃した場合は互いに反射して相討ちとなります。
-</li>
+<li><a href="mania.php#unknown_mania_group">鵺系</a>はコピー先に関係なく吸血できます。</li>
+</ol>
+<h5>Ver. 1.5.0 β12</h5>
+<pre>
+コピー能力者に関する仕様を変更。
+<a href="mania.php#unknown_mania_group">鵺系</a>：吸血無効→吸血有効
+</pre>
+<h5>Ver. 1.4.0 β20</h5>
+<pre>
+<a href="human.php#escaper">逃亡者</a>との関係の仕様を変更。
+</pre>
+
+<h2 id="vampire_killed">吸血死の仕様</h2>
+<ol>
+<li>死亡メッセージは人狼の襲撃と同じで、死因は「血を吸い尽くされた」です。</li>
+<li>吸血鬼が吸血鬼を襲撃すると吸血死が発生します。相互襲撃の場合は相討ちとなります。</li>
+<li><a href="#incubus_vampire">青髭公</a>・<a href="#succubus_vampire">飛縁魔</a>は一定の条件で襲撃先を吸血死させます。</li>
+<li><a href="#soul_vampire">吸血姫</a>は吸血鬼の襲撃を反射し、襲撃した吸血鬼が吸血死します。</li>
+<li><a href="#soul_vampire">吸血姫</a>が相互襲撃した場合は互いに反射して相討ちとなります。</li>
 <li>吸血鬼をコピーした変化前の<a href="ability.php#copy_delay">コピー能力者 (時間差型)</a> が襲撃された場合は吸血死します。</li>
 <li><a href="ability.php#special_resist">特殊耐性能力者</a>はあらゆる吸血死を無効化します。</li>
-<li><a href="mania.php#unknown_mania_group">鵺系</a>はコピー先に関係なく吸血できます。</li>
 </ol>
 <h5>Ver. 3.1.0 α8</h5>
 <pre>
@@ -92,15 +103,10 @@
 <pre>
 コピー能力者に関する仕様を変更。
 <a href="mania.php#soul_mania">覚醒者</a>・<a href="mania.php#dummy_mania">夢語部</a>：吸血無効→吸血死
-<a href="mania.php#unknown_mania_group">鵺系</a>：吸血無効→吸血有効
 </pre>
 <h5>Ver. 1.5.0 β6</h5>
 <pre>
 吸血鬼同士の襲撃に関する仕様を変更。
-</pre>
-<h5>Ver. 1.4.0 β20</h5>
-<pre>
-<a href="human.php#escaper">逃亡者</a>との関係の仕様を変更。
 </pre>
 
 <h2 id="infected">感染者の仕様</h2>
@@ -284,7 +290,7 @@
 <pre>
 夜の投票時に自分と投票先の間で足音が鳴る特殊な吸血鬼。
 足音システムの基本は<a href="human.php#step_mage">審神者</a>参照。
-また、処刑投票先を一定確率 (30%) 自分の<a href="sub_role.php#infected">感染者</a>にすることができる。
+また、処刑投票先を一定確率 (30%) で自分の<a href="sub_role.php#infected">感染者</a>にすることができる。
 </pre>
 <h4>処刑投票吸血能力</h4>
 <ol>

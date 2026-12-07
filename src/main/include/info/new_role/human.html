@@ -1067,6 +1067,7 @@ PP ラインの計算を複雑にするために作成してみました。
 <p><a href="#medium_rule">所属陣営判定法則</a></p>
 <p>
 <a href="#medium">巫女</a>
+<a href="#purify_medium">祓魔師</a>
 <a href="#bacchus_medium">神主</a>
 <a href="#seal_medium">封印師</a>
 <a href="#revive_medium">風祝</a>
@@ -1113,6 +1114,29 @@ PP ラインの計算を複雑にするために作成してみました。
 人狼式のオリジナル役職です。
 <a href="../chaos.php">闇鍋モード</a>で大量の突然死が出ることになったので作ってみましたが
 霊能者より地味な存在ですね。騙るのも容易なのでなかなか報われないかもしれません。
+</pre>
+
+<h3 id="purify_medium">祓魔師 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<pre>
+処刑投票先が<a href="fox.php#child_fox_group">子狐系</a>だった場合にショック死させることができる上位巫女。
+</pre>
+<h4>処刑投票能力</h4>
+<ol>
+<li><a href="../spec.php#vote_day">判定</a>は処刑者決定後で、自分が毒やショック死で死亡した場合でも有効。</li>
+<li>ショック死させた場合の死因は「祓われた」で、<a href="ability.php#anti_sudden_death">ショック死抑制能力者</a>の能力は無効。</li>
+<li>対象が死亡していた場合は無効 (例：処刑・毒死)。</li>
+<li>自分が処刑された場合は無効。</li>
+<li><a href="sub_role.php#vega_lovers">織姫</a>には無効。</li>
+<li><a href="mania.php#unknown_mania_group">鵺系</a>・変化前の<a href="ability.php#copy_delay">コピー能力者 (時間差型)</a> は対象外。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#vote_sudden_death">処刑ショック死能力者</a>・<a href="ability.php#sudden_death">ショック死能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#bacchus_medium">神主</a>の対<a href="fox.php#child_fox_group">子狐系</a>バージョンです。
+占いで捉まらない<a href="fox.php#child_fox_group">子狐系</a>対策が難しいようなので、対抗先を用意してみました。
 </pre>
 
 <h3 id="bacchus_medium">神主 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β21]</h3>
