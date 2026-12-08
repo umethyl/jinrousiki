@@ -30,14 +30,14 @@ class Role_servant extends RoleAbility_servant {
 class RoleAbility_servant extends Role {
   protected function GetAction(string $name) {
     switch ($name) {
-    case 'action':
+    case RoleActionType::ACTION:
       if (DateBorder::One()) {
 	return VoteAction::SERVE;
       } else {
 	return VoteAction::SERVE_END;
       }
 
-    case 'not_action':
+    case RoleActionType::NOT:
       if (DateBorder::One()) {
 	return null;
       } else {
@@ -47,7 +47,7 @@ class RoleAbility_servant extends Role {
   }
 
   protected function SetAction() {
-    foreach (['action', 'not_action'] as $name) {
+    foreach (RoleActionType::GetList() as $name) {
       $this->$name = $this->GetAction($name);
     }
   }

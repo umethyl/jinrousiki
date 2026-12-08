@@ -8,7 +8,18 @@ final class RoleStackVoteKill {
   const ETC	= 'etc';
 }
 
-//-- 定数リスト (Role/ActionDate) --//
+//-- 定数リスト (Role/Action/Type) --//
+final class RoleActionType {
+  const ACTION = 'action';
+  const NOT    = 'not_action';
+  const ADD    = 'add_action';
+
+  public static function GetList() {
+    return [self::ACTION, self::NOT];
+  }
+}
+
+//-- 定数リスト (Role/Action/Date) --//
 final class RoleActionDate {
   const FIRST = 'first';
   const AFTER = 'after';

@@ -415,6 +415,7 @@ final class LoaderData {
     'VoteForceSuddenDeathElement'	=> 'vote_data_class',
     'VoteCSS'				=> 'vote_data_class',
     'VoteActionGroup'			=> 'vote_group_data_class',
+    'RoleActionType'			=> 'role_vote_data_class',
     'RoleActionDate'			=> 'role_vote_data_class',
     'RoleAbility'			=> 'role_vote_data_class',
     'RoleStackVoteKill'			=> 'role_vote_data_class',
