@@ -25,7 +25,7 @@ class RoleMessageList {
     'type' => 'human', 'delimiter' => ['#' => 'wolf', '_' => 'chicken']];
 
   public $returner = [
-    'message' => "[役割] [|村人|陣営] [|村人|系]\n　あなたは|赤ずきん|です。あなたを噛み殺した#人狼#が死亡したら_蘇生_できます。",
+    'message' => "[役割] [|村人|陣営] [|村人|系]\n　あなたは|赤ずきん|です。あなたを噛み殺した#人狼#が死亡したら_蘇生_できます。\n　|人|と#狼#のおとぎ話。食べられちゃったで終わりじゃないの、知ってるでしょ？",
     'type' => 'human', 'delimiter' => ['#' => 'wolf', '_' => 'revive']];
 
   public $mage = [

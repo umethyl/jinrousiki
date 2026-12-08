@@ -19,7 +19,6 @@ $font = 'azuki.ttf';
 //$role = 'result_seal_fox';
 //$role = 'servant_target';
 //$role = 'prediction_weather_no_escape';
-//$role = 'returner';
 //$role = 'purify_medium';
 $role = 'psycho_pharmacist';
 //$role = 'barrier_servant';
