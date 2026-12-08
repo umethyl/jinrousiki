@@ -1506,6 +1506,10 @@ final class VoteNight extends VoteBase {
 
   //生還能力者の処理
   private static function FilterReviveReturn() {
+    if (DB::$ROOM->IsEvent('no_revive')) { //快晴なら無効
+      return;
+    }
+
     foreach (RoleFilterData::$revive_return as $role) {
       foreach (DB::$USER->GetRoleUser($role) as $user) {
 	RoleLoader::Load($role)->ReviveReturn($user);
