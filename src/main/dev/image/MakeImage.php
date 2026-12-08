@@ -21,7 +21,6 @@ $font = 'azuki.ttf';
 //$role = 'prediction_weather_no_escape';
 //$role = 'purify_medium';
 $role = 'psycho_pharmacist';
-//$role = 'barrier_servant';
 //$role = 'return_fox';
 
 $calib_list = [0,0,0,0];
