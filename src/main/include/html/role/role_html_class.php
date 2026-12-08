@@ -247,6 +247,11 @@ final class RoleHTML {
       $uniq   = true;
       break;
 
+    case RoleAbility::SERVANT:
+      $type   = RoleAbility::MAGE;
+      $limit  = true;
+      break;
+
     case RoleAbility::SERVE_NECROMANCER:
       $type   = RoleAbility::NECROMANCER;
       $header = 'necromancer';

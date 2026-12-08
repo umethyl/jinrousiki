@@ -453,6 +453,8 @@ class ResultList extends RoleMessageList {
   public $result_embalm_reposeful = ['message' => "さんの死顔は安らかな表情でした"];
   public $result_embalm_agony = ['message' => "さんの死顔は|苦悶|の表情でした", 'type' => 'result_wolf'];
   public $result_attempt = ['message' => "さんは命を狙われたようです"];
+  public $result_serve_failed = ['message' => "さんへの|支援|を辞退しました", 'type' => 'result_servant'];
+
   public $result_wolf_avoid = ['message' => "さんへの|襲撃|を回避しました", 'type' => 'result_wolf'];
   public $result_tengu_camp_human = ['message' => "あなたは|村人陣営|に味方することにしました", 'type' => 'result_human'];
   public $result_tengu_camp_wolf = ['message' => "あなたは|人狼陣営|に味方することにしました", 'type' => 'result_wolf'];
