@@ -28,16 +28,18 @@ class Role_servant extends RoleAbility_servant {
 
 //-- 従者の基礎クラス --//
 class RoleAbility_servant extends Role {
+  public $result = RoleAbility::SERVANT;
+
   protected function GetAction(string $name) {
     switch ($name) {
-    case 'action':
+    case RoleActionType::ACTION:
       if (DateBorder::One()) {
 	return VoteAction::SERVE;
       } else {
 	return VoteAction::SERVE_END;
       }
 
-    case 'not_action':
+    case RoleActionType::NOT:
       if (DateBorder::One()) {
 	return null;
       } else {
@@ -47,7 +49,7 @@ class RoleAbility_servant extends Role {
   }
 
   protected function SetAction() {
-    foreach (['action', 'not_action'] as $name) {
+    foreach (RoleActionType::GetList() as $name) {
       $this->$name = $this->GetAction($name);
     }
   }
@@ -80,6 +82,10 @@ class RoleAbility_servant extends Role {
     $user  = DB::$USER->ByID($id);
     $stack = [$user->handle_name]; //憑依追跡なし
     return ['servant_target' => $stack];
+  }
+
+  protected function IgnoreResult() {
+    return false === DateBorder::Two();
   }
 
   public function OutputAction() {
@@ -156,6 +162,12 @@ class RoleAbility_servant extends Role {
   final public function ServantSelect(User $user) {
     //選択した主を登録
     $actor = $this->GetActor();
+
+    //従者同士は支援できない
+    if ($user->IsMainGroup(CampGroup::SERVANT)) {
+      DB::$ROOM->StoreAbility($this->result, 'serve_failed', $user->GetName(), $this->GetID());
+      return;
+    }
     $actor->AddMainRole($user->id);
 
     //主に支援役職を付与

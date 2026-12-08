@@ -622,18 +622,18 @@
 </pre>
 <h4>Ver. 3.0.0 α4</h4>
 <pre>
-上海人形系1 (人形遣い以外) → 上海人形系2 (人形遣い系1・それ以外1)
-人形遣い枠2 → 人形遣い系1 (人形遣い系以外)
+<a href="new_role/human.php#doll_group">上海人形系</a>1 (人形遣い以外) → <a href="new_role/human.php#doll_group">上海人形系</a>2 (<a href="new_role/human.php#doll_rule_doll_master">人形遣い系</a>1・それ以外1)
+<a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>2 → <a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>1 (<a href="new_role/human.php#doll_rule_doll_master">人形遣い系</a>以外)
 </pre>
 
 <h4>Ver. 1.5.0 β8</h4>
 <pre>
-人形遣い1 → 人形遣い枠2 (人形遣い1・それ以外1)
+<a href="new_role/human.php#doll_master">人形遣い</a>1 → <a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>2 (人形遣い1・それ以外1)
 </pre>
 
 <h4>Ver. 1.4.0 RC1</h4>
 <pre>
-上海人形1 → 上海人形系1 (人形遣い以外)
+<a href="new_role/human.php#doll">上海人形</a>1 → <a href="new_role/human.php#doll_group">上海人形系</a>1 (人形遣い以外)
 </pre>
 
 <?php InfoHTML::OutputOption('topping', 'b', 'Ver. 1.4.0 β19'); ?>
@@ -651,7 +651,7 @@
 </pre>
 <h4>Ver. 1.4.0 RC1</h4>
 <pre>
-吸血鬼1 → 吸血鬼陣営1
+<a href="new_role/vampire.php#vampire">吸血鬼</a>1 → <a href="new_role/vampire.php">吸血鬼陣営</a>1
 </pre>
 
 <?php InfoHTML::OutputOption('topping', 'd', 'Ver. 1.4.0 β19'); ?>
@@ -662,15 +662,15 @@
 </pre>
 <h4>Ver. 5.1.0 β5</h4>
 <pre>
-墓荒らし1 → 蘇生妨害狂人1
+<a href="new_role/wolf.php#grave_mad">墓荒らし</a>1 → 蘇生妨害狂人1
 </pre>
 <h4>Ver. 3.1.0 α2</h4>
 <pre>
-抗毒狼1 → 墓荒らし1
+<a href="new_role/wolf.php#resist_wolf">抗毒狼</a>1 → <a href="new_role/wolf.php#grave_mad">墓荒らし</a>1
 </pre>
 <h4>Ver. 1.4.0 RC1</h4>
 <pre>
-猫又1 → 猫又系1
+<a href="new_role/human.php#poison_cat">猫又</a>1 → <a href="new_role/human.php#poison_cat_group">猫又系</a>1
 </pre>
 
 <?php InfoHTML::OutputOption('topping', 'e', 'Ver. 1.4.0 β19'); ?>
@@ -688,7 +688,11 @@
 <a href="new_role/wolf.php#mad_group">狂人系</a>1　夢系1　精神系1
 
 夢系：(<a href="new_role/human.php#suspect">不審者</a>・<a href="new_role/human.php#unconscious">無意識</a>・<a href="new_role/ability.php#dummy">夢能力者</a>)
-精神系：(<a href="new_role/human.php#psycho_mage">精神鑑定士</a>・<a href="new_role/human.php#psycho_necromancer">精神感応者</a>・<a href="new_role/human.php#psycho_escaper">迷い人</a>・<a href="new_role/wolf.php#dream_eater_mad">獏</a>・<a href="new_role/ogre.php#revive_ogre">茨木童子</a>)
+精神系：(<a href="new_role/human.php#psycho_mage">精神鑑定士</a>・<a href="new_role/human.php#psycho_necromancer">精神感応者</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/human.php#psycho_escaper">迷い人</a>・<a href="new_role/wolf.php#dream_eater_mad">獏</a>・<a href="new_role/ogre.php#revive_ogre">茨木童子</a>)
+</pre>
+<h4>Ver. 5.2.0 α6</h4>
+<pre>
+精神系：<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>追加
 </pre>
 
 <?php InfoHTML::OutputOption('topping', 'h', 'Ver. 1.5.0 α7'); ?>
@@ -780,7 +784,7 @@
 </pre>
 <h4>Ver. 2.3.0 α7</h4>
 <pre>
-掃除屋2 → 暗殺枠2
+<a href="new_role/human.php#sweep_assassin">掃除屋</a>2 → 暗殺枠2
 </pre>
 
 <?php InfoHTML::OutputOption('topping', 'n', 'Ver. 2.1.0 β3'); ?>
@@ -863,7 +867,12 @@
 
 <?php InfoHTML::OutputOption('boost_rate', 'd', 'Ver. 1.5.0 β9'); ?>
 <pre>
-<a href="new_role/ability.php#revive_other">蘇生能力者 (他者蘇生型)</a>・<a href="new_role/ability.php#psuedo_revive">擬似蘇生能力者</a>・<a href="new_role/ability.php#anti_revive">蘇生妨害能力者</a>の出現率が 0 になります。
+<a href="new_role/ability.php#revive_other">蘇生能力者 (他者蘇生型)</a>・<a href="new_role/ability.php#revive_return">蘇生能力者 (生還型)</a>・<a href="new_role/ability.php#psuedo_revive">擬似蘇生能力者</a>
+<a href="new_role/ability.php#anti_revive">蘇生妨害能力者</a>の出現率が 0 になります。
+</pre>
+<h4>Ver. 5.2.0 α6</h4>
+<pre>
+<a href="new_role/ability.php#revive_return">蘇生能力者 (生還型)</a>追加
 </pre>
 <h4>Ver. 3.1.0 α2</h4>
 <pre>
@@ -1942,6 +1951,14 @@
   <td><a href="new_role/summary.php#ver520a5">Ver. 5.2.0 α5</a></td>
   <td>Ver. 5.2.0 α5</td>
 </tr>
+<tr id="museum_topping_k5">
+  <td>K5</td>
+  <td></td>
+  <td><a href="new_role/human.php#returner">赤ずきん</a>・<a href="new_role/human.php#purify_medium">祓魔師</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/fox.php#return_fox">玉藻前</a></td>
+  <td>2</td>
+  <td><a href="new_role/summary.php#ver520a6">Ver. 5.2.0 α6</a></td>
+  <td>Ver. 5.2.0 α6</td>
+</tr>
 </table>
 
 
@@ -2604,6 +2621,12 @@
   <td><a href="new_role/human.php#corpse_servant">死人遣い</a>・<a href="new_role/human.php#miasma_servant">崇拝者</a>・<a href="new_role/human.php#jammer_servant">参謀</a>・<a href="new_role/human.php#dummy_servant">夢従者</a></td>
   <td><a href="new_role/summary.php#ver520a5">Ver. 5.2.0 α5</a></td>
   <td>Ver. 5.2.0 α5</td>
+</tr>
+<tr id="museum_boost_k5">
+  <td>K5</td>
+  <td><a href="new_role/human.php#returner">赤ずきん</a>・<a href="new_role/human.php#purify_medium">祓魔師</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/fox.php#return_fox">玉藻前</a></td>
+  <td><a href="new_role/summary.php#ver520a6">Ver. 5.2.0 α6</a></td>
+  <td>Ver. 5.2.0 α6</td>
 </tr>
 </table>
 

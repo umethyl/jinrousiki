@@ -84,7 +84,7 @@ final class VoteHTML {
     $filter = VoteNight::GetFilter();
     if (false === DB::$ROOM->IsTest()) {
       $action     = RoleManager::Stack()->Get('action');
-      $not_action = RoleManager::Stack()->Get('not_action');
+      $not_action = RoleManager::Stack()->Get(RoleActionType::NOT);
       VoteNight::ValidateVoted($action, $not_action);
     }
 
@@ -107,20 +107,21 @@ final class VoteHTML {
 
     Text::Printf(self::GetNightFooter(),
       VoteMessage::CAUTION, RQ::Fetch()->back_url,
-      RoleManager::Stack()->Get('action'), self::GetSubmit('submit', 'action')
+      RoleManager::Stack()->Get(RoleActionType::ACTION),
+      self::GetSubmit('submit', RoleActionType::ACTION)
     );
 
-    if (RoleManager::Stack()->Exists('add_action')) {
-      Text::Printf(self::GetNightAddAction(), self::GetSubmit('add_submit', 'add_action'));
+    if (RoleManager::Stack()->Exists(RoleActionType::ADD)) {
+      Text::Printf(self::GetNightAddAction(), self::GetSubmit('add_submit', RoleActionType::ADD));
     } else {
       FormHTML::OutputFooter();
     }
 
-    if (RoleManager::Stack()->Exists('not_action')) {
+    if (RoleManager::Stack()->Exists(RoleActionType::NOT)) {
       Text::Printf(self::GetNightNotAction(),
 	RQ::Fetch()->post_url, Security::GetToken(DB::$ROOM->id),
-	RoleManager::Stack()->Get('not_action'), DB::$SELF->id,
-	self::GetSubmit('not_submit', 'not_action')
+	RoleManager::Stack()->Get(RoleActionType::NOT), DB::$SELF->id,
+	self::GetSubmit('not_submit', RoleActionType::NOT)
       );
     }
 

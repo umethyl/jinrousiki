@@ -665,13 +665,13 @@ final class VoteNight extends VoteBase {
 
   protected static function Load() {
     self::Stack()->Set('filter', self::GetFilter());
-    self::Stack()->Set('not_action', false);
+    self::Stack()->Set(RoleActionType::NOT, false);
     self::ValidateTarget();
     //self::Stack()->p('filter', '◆Filter');
   }
 
   protected static function Vote() {
-    if (self::Stack()->Get('not_action')) { //投票キャンセルタイプは何もしない
+    if (self::Stack()->Get(RoleActionType::NOT)) { //投票キャンセルタイプは何もしない
       if (false === DB::$SELF->Vote(RQ::Fetch()->situation)) {
 	VoteHTML::OutputResult(VoteMessage::DB_ERROR);
       }
@@ -904,12 +904,12 @@ final class VoteNight extends VoteBase {
       HTML::OutputUnusableError();
     } elseif (empty(RQ::Fetch()->situation)) {
       VoteHTML::OutputResult(VoteMessage::VOTE_NIGHT_EMPTY);
-    } elseif (RQ::Fetch()->situation == RoleManager::Stack()->Get('not_action')) {
-      self::Stack()->Set('not_action', true);
-    } elseif (RQ::Fetch()->situation != RoleManager::Stack()->Get('action')) {
+    } elseif (RQ::Fetch()->situation == RoleManager::Stack()->Get(RoleActionType::NOT)) {
+      self::Stack()->Set(RoleActionType::NOT, true);
+    } elseif (RQ::Fetch()->situation != RoleManager::Stack()->Get(RoleActionType::ACTION)) {
       VoteHTML::OutputResult(VoteMessage::INVALID_VOTE_NIGHT);
     } else {
-      $add_action = RoleManager::Stack()->Get('add_action');
+      $add_action = RoleManager::Stack()->Get(RoleActionType::ADD);
       if (RQ::Fetch()->add_action && isset($add_action)) {
 	RQ::Set(RequestDataVote::SITUATION, $add_action);
       }
@@ -1506,6 +1506,10 @@ final class VoteNight extends VoteBase {
 
   //生還能力者の処理
   private static function FilterReviveReturn() {
+    if (DB::$ROOM->IsEvent('no_revive')) { //快晴なら無効
+      return;
+    }
+
     foreach (RoleFilterData::$revive_return as $role) {
       foreach (DB::$USER->GetRoleUser($role) as $user) {
 	RoleLoader::Load($role)->ReviveReturn($user);
