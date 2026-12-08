@@ -22,7 +22,6 @@ $font = 'azuki.ttf';
 //$role = 'returner';
 //$role = 'purify_medium';
 $role = 'psycho_pharmacist';
-//$role = 'sweet_servant';
 //$role = 'barrier_servant';
 //$role = 'return_fox';
 

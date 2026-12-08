@@ -503,7 +503,7 @@ class RoleMessageList {
    'type' => 'servant', 'delimiter' => ['_' => 'mage', '^' => 'necromancer', '=' => 'wolf']];
 
   public $sweet_servant = [
-    'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#仲人#です。初日の夜に主となる人を選び、_恋耳鳴_を付与します。二日目以降は^臆病者^を付与することもできます。",
+    'message' => "[役割] [|村人|陣営] [#従者#系]\n　あなたは#仲人#です。初日の夜に主となる人を選び、_恋耳鳴_を付与します。二日目以降は^臆病者^を付与することもできます。\n　あなたの為ならえんやこら♪睦まじい二人に倣えばきっと素敵なご縁を結べましょう。あら、何をそんなに恐れているの？",
    'type' => 'servant', 'delimiter' => ['_' => 'no_last_words', '^' => 'voice']];
 
   public $barrier_servant = [
