@@ -1331,6 +1331,7 @@ final class ChaosConfig {
 		       'plumage_patron']],
     'i' => ['zero' => ['tough',
 		       'medium',
+		       'purify_medium',
 		       'bacchus_medium',
 		       'seal_medium',
 		       'revive_medium',
