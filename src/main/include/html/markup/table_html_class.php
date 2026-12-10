@@ -103,7 +103,7 @@ final class TableHTML {
     echo self::Tr($str, $list, $line);
   }
 
-  //tr ヘッダ生成
+  //tr ヘッダ出力
   public static function OutputTrHeader(array $list = [], bool $line = false) {
     echo self::TrHeader($list, $line);
   }

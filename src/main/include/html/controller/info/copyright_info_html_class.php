@@ -16,43 +16,26 @@ final class CopyrightInfoHTML {
     }
 
     foreach ($stack as $class => $list) {
-      $str = '';
+      HeaderHTML::Output(2, $class);
+      ListHTML::OutputHeader(line: true);
       foreach ($list as $name => $url) {
-	$str .= Text::Format(self::GetLink(), $url, $name);
+	$link = sprintf('<a target="_blank" href="%s">%s</a>', $url, $name);
+	ListHTML::OutputLi($link, line: true);
       }
-      Text::Printf(self::GetList(), $class, $str);
+      ListHTML::OutputFooter();
     }
 
-    Text::Printf(self::GetCopyright(),
-      CopyrightInfoMessage::PACKAGE, PHP_VERSION,
-      ScriptInfo::PACKAGE, ScriptInfo::VERSION, ScriptInfo::REVISION,
-      ScriptInfo::LAST_UPDATE
+    $php     = 'PHP Ver. ' . PHP_VERSION;
+    $version = sprintf('%s %s (Rev. %s)',
+      ScriptInfo::PACKAGE, ScriptInfo::VERSION, ScriptInfo::REVISION
     );
-  }
+    $update  = 'LastUpdate: ' . ScriptInfo::LAST_UPDATE;
 
-  //リストタグ
-  private static function GetList() {
-    return <<<EOF
-<h2>%s</h2>
-<ul>
-%s</ul>
-EOF;
-  }
-
-  //リンクタグ
-  private static function GetLink() {
-    return '<li><a target="_blank" href="%s">%s</a></li>';
-  }
-
-  //バージョン情報タグ
-  private static function GetCopyright() {
-    return <<<EOF
-<h2>%s</h2>
-<ul>
-<li>PHP Ver. %s</li>
-<li>%s %s (Rev. %s)</li>
-<li>LastUpdate: %s</li>
-</ul>
-EOF;
+    HeaderHTML::Output(2, CopyrightInfoMessage::PACKAGE);
+    ListHTML::OutputHeader(line: true);
+    foreach ([$php, $version, $update] as $str) {
+      ListHTML::OutputLi($str, line: true);
+    }
+    ListHTML::OutputFooter();
   }
 }
