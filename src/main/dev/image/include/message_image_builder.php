@@ -12,6 +12,7 @@ class MessageImageBuilder {
     'common'		=> ['R' => 204, 'G' => 102, 'B' =>  51],
     'poison'		=> ['R' =>   0, 'G' => 153, 'B' => 102],
     'revive'		=> ['R' =>   0, 'G' => 153, 'B' => 102],
+    'returner'		=> ['R' =>   0, 'G' => 160, 'B' => 160],
     'assassin'		=> ['R' => 144, 'G' =>  64, 'B' =>  64],
     'mind'		=> ['R' => 160, 'G' => 160, 'B' =>   0],
     'jealousy'		=> ['R' =>   0, 'G' => 204, 'B' =>   0],

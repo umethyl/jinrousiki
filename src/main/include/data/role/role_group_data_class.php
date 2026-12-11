@@ -54,6 +54,9 @@ final class RoleGroupData {
     //-- 村人陣営 --//
     'necromancer'	=> CampGroup::NECROMANCER,	//霊能者系
     'medium'		=> CampGroup::MEDIUM,		//巫女系
+    //帰還者系
+    'revive_priest'	=> CampGroup::RETURNER,
+    'returner'		=> CampGroup::RETURNER,
     'jealousy'		=> CampGroup::JEALOUSY,		//橋姫系
     'priest'		=> CampGroup::PRIEST,		//司祭系
     //狩人系

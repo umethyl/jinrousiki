@@ -29,6 +29,7 @@ final class CampGroup extends Camp {
   const COMMON		= 'common';
   const POISON		= 'poison';
   const POISON_CAT	= 'poison_cat';
+  const RETURNER	= 'returner';
   const PHARMACIST	= 'pharmacist';
   const ASSASSIN	= 'assassin';
   const MIND_SCANNER	= 'mind_scanner';

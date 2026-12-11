@@ -22,6 +22,7 @@ $font = 'azuki.ttf';
 //$role = 'purify_medium';
 $role = 'psycho_pharmacist';
 //$role = 'return_fox';
+$role = 'revive_priest';
 
 $calib_list = [0,0,0,0];
 //$calib_list = [0.5,0,0,0]; //wolf, vampire
