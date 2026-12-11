@@ -89,6 +89,7 @@ final class RoleData {
     'missfire_cat'		=> '常世神',
     'fetish_cat'		=> '呪物遣い',
     'eclipse_cat'		=> '蝕仙狸',
+    'returner'			=> '帰還者',
     'hood_returner'		=> '赤ずきん',
     'revive_priest'		=> '天人',
     'pharmacist'		=> '薬師',

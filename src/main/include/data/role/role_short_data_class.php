@@ -88,6 +88,7 @@ final class RoleShortData {
     'missfire_cat'		=> '常',
     'fetish_cat'		=> '呪遣',
     'eclipse_cat'		=> '蝕狸',
+    'returner'			=> '帰',
     'hood_returner'		=> '赤',
     'revive_priest'		=> '天',
     'pharmacist'		=> '薬',

@@ -429,6 +429,12 @@ final class RoleUser {
     }
   }
 
+  //生還無効化 (生存 / 能力喪失 / 恋人陣営 / 蘇生妨害)
+  public static function DisableReviveReturn(User $user) {
+    return $user->IsLive(true) || false === $user->IsActive() ||
+      self::IsContainLovers($user) || $user->IsRole('jammer_ressurect');
+  }
+
   //行動判定
   private static function IsExecute(User $user, Role $filter) {
     $vote_data = RoleManager::GetVoteData();

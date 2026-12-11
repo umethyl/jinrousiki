@@ -1,51 +1,64 @@
 <?php
 /*
-  ◆赤ずきん (returner)
+  ◆帰還者 (returner)
   ○仕様
   ・霊界非公開：能力有効
-  ・人狼襲撃：頭巾
+  ・処刑投票：帰還
+  ・生還：能力有効
 */
-class Role_returner extends Role {
-  //霊界非公開 (未発動 + 生存 / 未発動 + 死亡 + 頭巾所持者あり)
+class Role_returner extends RoleAbility_returner {
+  public function VoteKillAction() {
+    //2日目限定
+    if (false === DateBorder::Two()) {
+      return;
+    }
+
+    //身代わり君 (無効) > 恋人 (能力喪失) > 生存 (帰還)
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy() || false === $user->IsActive()) {
+	continue;
+      }
+
+      if (RoleUser::IsContainLovers($user)) {
+	$user->LostAbility();
+      } elseif ($user->IsLive(true)) {
+	DB::$USER->Kill($user->id, DeadReason::TENGU_KILLED);
+      }
+    }
+  }
+}
+
+//-- 帰還者の基礎クラス --//
+class RoleAbility_returner extends Role {
   public function IsCloseCast() {
-    $main_list = [];
-    $sub_list  = [];
     foreach (DB::$USER->GetRoleUser($this->role) as $user) {
       if ($user->IsDummyBoy()) {
 	continue;
       }
 
       if ($user->IsActive()) {
-	if ($user->IsLive()) {
-	  return true;
-	} else {
-	  $main_list[] = $user->id;
-	}
+	return true;
       }
     }
-
-    if (count($main_list) < 1) {
-      return false;
-    }
-
-    //非公開判定役職所持者の情報収集
-    $sub_role = $this->GetReturnRole();
-    foreach (DB::$USER->GetRoleUser($sub_role) as $user) {
-      ArrayFilter::AddMerge($sub_list, $user->GetPartner($sub_role));
-    }
-
-    return count(array_intersect($main_list, $sub_list)) > 0;
+    return false;
   }
 
-  public function WolfEatCounter(User $user) {
-    $actor = $this->GetActor();
-    if ($actor->IsActive() && false === RoleUser::IsContainLovers($actor)) {
-      $user->AddRole($this->GetActor()->GetID($this->GetReturnRole()));
+  //生還処理
+  public function ReviveReturn(User $user) {
+    //4日目以降に有効 + 身代わり君は対象外
+    if (DateBorder::PreFour() || $user->IsDummyBoy()) {
+      return;
     }
-  }
 
-  //生還判定役職取得
-  private function GetReturnRole() {
-    return 'hood_return';
+    //生還無効判定 > 生還処理
+    if (RoleUser::DisableReviveReturn($user)) {
+      //この時点で無効判定を受けて、能力有効だった場合は能力消失処理を行う
+      if ($user->IsActive()) {
+	$user->LostAbility();
+      }
+    } else {
+      $user->Revive();
+      $user->LostAbility();
+    }
   }
 }

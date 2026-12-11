@@ -2,6 +2,7 @@
 /*
   ◆頭巾 (hood_return)
   ○仕様
+  ・生還：付与者能力有効 + 所持者死亡
 */
 class Role_hood_return extends RoleAbility_revive_return {
 }
@@ -17,7 +18,7 @@ abstract class RoleAbility_revive_return extends Role {
 
     foreach ($user->GetPartner($this->role) as $id) {
       $target = DB::$USER->ByID($id);
-      if ($this->DisableReviveReturnTarget($target)) {
+      if (RoleUser::DisableReviveReturn($target)) {
 	continue;
       }
       $target->Revive();
@@ -29,11 +30,5 @@ abstract class RoleAbility_revive_return extends Role {
   private function DisableReviveReturnActor(User $user) {
     //夜投票実施時点で死亡している(例：前日に処刑)場合は有効
     return false === $user->IsDead() && $user->IsLive(true);
-  }
-
-  //対象者無効判定 (生存 / 能力喪失 / 恋人陣営 / 蘇生妨害)
-  private function DisableReviveReturnTarget(User $user) {
-    return $user->IsLive(true) || false === $user->IsActive() ||
-      RoleUser::IsContainLovers($user) || $user->IsRole('jammer_ressurect');
   }
 }

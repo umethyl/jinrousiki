@@ -20,9 +20,9 @@ $font = 'azuki.ttf';
 //$role = 'servant_target';
 //$role = 'prediction_weather_no_escape';
 //$role = 'purify_medium';
-$role = 'psycho_pharmacist';
+$role = 'returner';
+//$role = 'psycho_pharmacist';
 //$role = 'return_fox';
-$role = 'revive_priest';
 
 $calib_list = [0,0,0,0];
 //$calib_list = [0.5,0,0,0]; //wolf, vampire

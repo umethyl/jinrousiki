@@ -85,7 +85,7 @@ class ResultList extends RoleMessageList {
   public $result_missfire_cat = ['message' => "さんは|常世神|でした", 'type' => 'result_poison_cat'];
   public $result_fetish_cat = ['message' => "さんは|呪物遣い|でした", 'type' => 'result_poison_cat'];
   public $result_eclipse_cat = ['message' => "さんは|蝕仙狸|でした", 'type' => 'result_poison_cat'];
-  public $result_returner = ['message' => "さんは|赤ずきん|でした", 'delimiter' => ['|' => 'returner']];
+  public $result_returner = ['message' => "さんは|帰還者|でした", 'delimiter' => ['|' => 'returner']];
   public $result_hood_returner = ['message' => "さんは|赤ずきん|でした", 'type' => 'result_returner'];
   public $result_revive_priest = ['message' => "さんは|天人|でした", 'type' => 'result_returner'];
   public $result_pharmacist = ['message' => "さんは|薬師|でした", 'type' => 'result_poison'];
