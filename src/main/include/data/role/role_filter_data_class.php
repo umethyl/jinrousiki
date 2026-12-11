@@ -39,7 +39,7 @@ final class RoleFilterData {
 
   //霊界非公開
   public static $close_cast = [
-    'returner', 'revive_medium', 'revive_priest', 'poison_cat', 'revive_cat', 'sacrifice_cat',
+    'hood_returner', 'revive_priest', 'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat',
     'doom_cat', 'missfire_cat', 'fetish_cat', 'eclipse_cat', 'evoke_scanner', 'revive_doll_master',
     'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
   ];
@@ -259,7 +259,7 @@ final class RoleFilterData {
 
   //人狼襲撃カウンター
   public static $wolf_eat_counter = [
-    'returner', 'scarlet_peach', 'ghost_common', 'presage_scanner',
+    'scarlet_peach', 'ghost_common', 'hood_returner', 'presage_scanner',
     'cursed_brownie', 'sun_brownie', 'history_brownie',
     'miasma_fox', 'follow_vampire', 'involve_tengu', 'revive_mania', 'mind_sheep'
   ];
@@ -322,7 +322,7 @@ final class RoleFilterData {
 
   //蘇生制限判定
   public static $limited_revive = [
-    'returner', 'detective_common', 'return_fox', 'scarlet_vampire', 'resurrect_mania',
+    'detective_common', 'hood_returner', 'return_fox', 'scarlet_vampire', 'resurrect_mania',
     'jammer_ressurect'
   ];
 
@@ -361,7 +361,7 @@ final class RoleFilterData {
 
   //憑依制限判定
   public static $limited_possessed = [
-    'returner', 'detective_common', 'revive_priest', 'revive_pharmacist', 'revive_brownie',
+    'detective_common', 'hood_returner', 'revive_priest', 'revive_pharmacist', 'revive_brownie',
     'revive_doll', 'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid', 'scarlet_vampire',
     'revive_ogre', 'revive_avenger', 'resurrect_mania', 'revive_mania'
   ];

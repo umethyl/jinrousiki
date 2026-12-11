@@ -8,7 +8,6 @@ class ResultList extends RoleMessageList {
   public $result_eccentricer = ['message' => "さんは|傾奇者|でした", 'type' => 'result_human'];
   public $result_prince = ['message' => "さんは|ろくろ首|でした", 'type' => 'result_human'];
   public $result_tough = ['message' => "さんは|益荒男|でした", 'type' => 'result_human'];
-  public $result_returner = ['message' => "さんは|赤ずきん|でした", 'type' => 'result_human'];
   public $result_scarlet_peach = ['message' => "さんは|桃娘|でした", 'type' => 'result_human'];
   public $result_suspect = ['message' => "さんは|不審者|でした", 'type' => 'result_human'];
   public $result_unconscious = ['message' => "さんは|無意識|でした", 'type' => 'result_human'];
@@ -45,7 +44,6 @@ class ResultList extends RoleMessageList {
   public $result_crisis_priest = ['message' => "さんは|預言者|でした", 'type' => 'result_priest'];
   public $result_widow_priest = ['message' => "さんは|未亡人|でした", 'type' => 'result_priest'];
   public $result_holy_priest = ['message' => "さんは|聖徳道士|でした", 'type' => 'result_priest'];
-  public $result_revive_priest = ['message' => "さんは|天人|でした", 'type' => 'result_priest'];
   public $result_border_priest = ['message' => "さんは|境界師|でした", 'type' => 'result_priest'];
   public $result_dummy_priest = ['message' => "さんは|夢司祭|でした", 'type' => 'result_priest'];
   public $result_guard = ['message' => "さんは|狩人|でした", 'delimiter' => ['|' => 'guard']];
@@ -87,6 +85,9 @@ class ResultList extends RoleMessageList {
   public $result_missfire_cat = ['message' => "さんは|常世神|でした", 'type' => 'result_poison_cat'];
   public $result_fetish_cat = ['message' => "さんは|呪物遣い|でした", 'type' => 'result_poison_cat'];
   public $result_eclipse_cat = ['message' => "さんは|蝕仙狸|でした", 'type' => 'result_poison_cat'];
+  public $result_returner = ['message' => "さんは|赤ずきん|でした", 'delimiter' => ['|' => 'returner']];
+  public $result_hood_returner = ['message' => "さんは|赤ずきん|でした", 'type' => 'result_returner'];
+  public $result_revive_priest = ['message' => "さんは|天人|でした", 'type' => 'result_returner'];
   public $result_pharmacist = ['message' => "さんは|薬師|でした", 'type' => 'result_poison'];
   public $result_cure_pharmacist = ['message' => "さんは|河童|でした", 'type' => 'result_pharmacist'];
   public $result_psycho_pharmacist = ['message' => "さんは|庭渡神|でした", 'type' => 'result_pharmacist'];
