@@ -12,9 +12,10 @@
 <a href="#common_group">共有者系</a>
 <a href="#poison_group">埋毒者系</a>
 <a href="#poison_cat_group">猫又系</a>
-<a href="#pharmacist_group">薬師系</a>
+<a href="#returner_group">帰還者系</a>
 </p>
 <p>
+<a href="#pharmacist_group">薬師系</a>
 <a href="#assassin_group">暗殺者系</a>
 <a href="#mind_scanner_group">さとり系</a>
 <a href="#jealousy_group">橋姫系</a>
@@ -65,6 +66,10 @@
 </table>
 
 <h2 id="change_group">所属変更</h2>
+<h3>Ver. 5.2.0 α6</h3>
+<pre>
+<a href="#revive_priest">天人</a>：<a href="#priest_group">司祭系</a>→<a href="#returner_group">帰還者系</a>
+</pre>
 <h3>Ver. 1.4.0 β22</h3>
 <pre>
 <a href="#escaper">逃亡者</a>：<a href="#human_group">村人系</a>→<a href="#escaper_group">逃亡者系</a>
@@ -94,11 +99,10 @@
 <a href="#eccentricer">傾奇者</a>
 <a href="#prince">ろくろ首</a>
 <a href="#tough">益荒男</a>
-<a href="#returner">赤ずきん</a>
 <a href="#scarlet_peach">桃娘</a>
+<a href="#suspect">不審者</a>
 </p>
 <p>
-<a href="#suspect">不審者</a>
 <a href="#unconscious">無意識</a>
 </p>
 
@@ -278,31 +282,6 @@ PP ラインの計算を複雑にするために作成してみました。
 <pre>
 他国の王子様に相当します。東方 Project の赤蛮奇がモチーフです。
 上手くタイミングを合わせるとショック死などを回避することが出来ます。
-</pre>
-
-<h3 id="returner">赤ずきん (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
-<h4>[耐性] 人狼襲撃：死亡 + 頭巾 / 蘇生：特殊 / 憑依：無効</h4>
-<pre>
-自分を噛み殺した人狼が死亡したら蘇生する村人。
-<a href="sub_role.php#hood_return">頭巾</a>以外の能力では蘇生不可。
-</pre>
-<h4>人狼襲撃カウンター能力</h4>
-<ol>
-<li>発動すると<a href="sub_role.php#hood_return">頭巾</a>を付加する。</li>
-<li><a href="sub_role.php#hood_return">頭巾</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
-<li>身代わり君への襲撃時は無効。</li>
-<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃時は無効。</li>
-<li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
-</ol>
-<h4>関連役職</h4>
-<pre>
-<a href="sub_role.php#hood_return">頭巾</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>・<a href="ability.php#revive">蘇生能力者</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-他国に実在する役職です。
-人狼に噛み殺されたと思ったら実は仮死状態・または死を偽装していて
-人狼が死亡したタイミングで生還してくる、といった解釈になります。
 </pre>
 
 <h3 id="scarlet_peach">桃娘 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α3]</h3>
@@ -1247,7 +1226,6 @@ PP ラインの計算を複雑にするために作成してみました。
 <a href="#crisis_priest">預言者</a>
 <a href="#widow_priest">未亡人</a>
 <a href="#holy_priest">聖徳道士</a>
-<a href="#revive_priest">天人</a>
 <a href="#border_priest">境界師</a>
 <a href="#dummy_priest">夢司祭</a>
 </p>
@@ -1459,44 +1437,6 @@ PP ラインの計算を複雑にするために作成してみました。
 <pre>
 東方 Project の豊聡耳 神子がモチーフです。
 最大で 10 人の陣営情報を取得できることになります。
-</pre>
-
-<h3 id="revive_priest">天人 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β2]</h3>
-<h4>[耐性] 蘇生：不可 / 憑依：無効</h4>
-<pre>
-2 日目の朝にいきなり死亡して、特定の条件を満たすと生き返る特殊な司祭。
-</pre>
-<h4>蘇生条件 (どれか一つを満たせば蘇生する)</h4>
-<ol>
-<li>「<a href="#crisis_priest_rule">人外勝利前日</a>」である。</li>
-<li>5 日目である。</li>
-<li>村の人口が半分以下になった。</li>
-<li>生存している人狼が一人になった。</li>
-</ol>
-<h4>司祭能力</h4>
-<ol>
-<li>「<a href="../game_option.php#not_open_cast">霊界で配役を公開しない</a>」オプションが有効になっていないと死亡も蘇生もしない。</li>
-<li>2 日目の朝の死亡メッセージは「～は無惨な～」で、死因は「天に帰った」。</li>
-<li>一度蘇生すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
-<li><a href="sub_role.php#lovers">恋人</a>・<a href="sub_role.php#fake_lovers">愛人</a>になると能力を失う (2 日目朝の死亡も起こらない)。</li>
-<li><a href="mania.php#mania_group">神話マニア</a>がコピーした場合は 2 日目朝の死亡処理は起こらない。</li>
-<li>2 日目朝以降に死んでも蘇生判定を満たせば蘇生する。</li>
-<li>5 日目になると能力を失う。</li>
-<li><a href="ability.php#revive_limit">蘇生対象外</a> (選ばれた場合は失敗する)。</li>
-<li><a href="ability.php#possessed_direct">憑依能力者(直接型)</a> の憑依対象外。</li>
-</ol>
-<h5>Ver. 1.4.0 β12</h5>
-<pre>
-<a href="wolf.php#possessed_mad">犬神</a>・<a href="fox.php#possessed_fox">憑狐</a>の憑依対象外 (<a href="wolf.php#possessed_wolf">憑狼</a>の仕様準拠)。
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#camp">陣営判定能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-<a href="http://jbbs.livedoor.jp/bbs/read.cgi/netgame/2829/1246414115/54" target="_top">新役職考案スレ(54)</a> が原型です。
-復活した天人は恋人でない事が保証されるので非常に頼りになります。
 </pre>
 
 <h3 id="border_priest">境界師 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β12]</h3>
@@ -2529,6 +2469,118 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 <a href="#poison_cat">猫又</a>の劣化種として、夢系ではなく蝕系を採用してみました。
 <a href="#revive_rule">ルール</a>通りなら 40% の 1/5 は 8% なので、誤爆率が 2.5倍になっています。
 実質、誤爆率だけが上がった<a href="#poison_cat">猫又</a>相当になります。
+</pre>
+
+
+<h2 id="returner_group">帰還者系</h2>
+<p>
+<a href="#returner">帰還者</a>
+<a href="#hood_returner">赤ずきん</a>
+<a href="#revive_priest">天人</a>
+</p>
+
+<h3 id="returner">帰還者 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 処刑：特殊 / 蘇生：特殊 / 憑依：無効</h4>
+<pre>
+帰還者系の<a href="mania.php#basic_mania">基本種</a>。
+2 日目の昼に死亡して、一定日数後の夜に条件を満たすと蘇生する。
+自身以外の能力では蘇生不可。
+</pre>
+<h4>処刑時能力</h4>
+<ol>
+<li>2 日目の処刑者決定後に生存している場合は死亡する。</li>
+<li>死亡メッセージは「～は無惨な～」で、死因は「神隠しに遭った」。</li>
+<li><a href="lovers.php">恋人陣営</a>になったら無効で、能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+</ol>
+<h4>蘇生判定発動条件</h4>
+<ol>
+<li>4 日目以降である。</li>
+<li>当日に死亡した場合でも有効。</li>
+<li><a href="../spec.php#vote_night">判定</a>は蘇生レイヤーの生還能力判定。</li>
+<li>判定実施時に対象が蘇生条件を満たしていなかった場合は能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+<li>蘇生実行時、蘇生対象に<a href="sub_role.php#lost_ability">能力喪失</a>を付加する。</li>
+<li><a href="../weather.php#weather_no_revive">天候「快晴」</a>時は判定無効。</li>
+</ol>
+<h4>蘇生発動条件</h4>
+<ol>
+<li>蘇生対象が生存している場合は無効。</li>
+<li>蘇生対象が<a href="sub_role.php#lost_ability">能力喪失</a>している場合は無効。</li>
+<li>蘇生対象が<a href="lovers.php">恋人陣営</a>の場合は無効。</li>
+<li>蘇生対象が<a href="sub_role.php#jammer_ressurect">蘇生妨害</a>の場合は無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#vote_action">処刑投票能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#hood_returner">赤ずきん</a>の実装にあたり、似た能力(<a href="#revive_priest">天人</a>)が存在し、
+他にも亜種を思いついたので、新設することにしました。
+何かの都合で行方不明、または仮死状態となり、
+時間の経過で帰還する、といった解釈になります。
+</pre>
+
+<h3 id="hood_returner">赤ずきん (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 人狼襲撃：死亡 + 頭巾 / 蘇生：特殊 / 憑依：無効</h4>
+<pre>
+自分を噛み殺した人狼が死亡したら蘇生する帰還者。
+<a href="sub_role.php#hood_return">頭巾</a>以外の能力では蘇生不可。
+</pre>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>発動すると<a href="sub_role.php#hood_return">頭巾</a>を付加する。</li>
+<li><a href="sub_role.php#hood_return">頭巾</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+<li>身代わり君への襲撃時は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃時は無効。</li>
+<li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#hood_return">頭巾</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+他国に実在する役職です。
+人狼に噛み殺されたと思ったら実は仮死状態・または死を偽装していて
+人狼が死亡したタイミングで生還してくる、といった解釈になります。
+</pre>
+
+<h3 id="revive_priest">天人 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β2]</h3>
+<h4>[耐性] 蘇生：不可 / 憑依：無効</h4>
+<pre>
+2 日目の朝にいきなり死亡して、特定の条件を満たすと生き返る特殊な司祭。
+</pre>
+<h4>蘇生条件 (どれか一つを満たせば蘇生する)</h4>
+<ol>
+<li>「<a href="#crisis_priest_rule">人外勝利前日</a>」である。</li>
+<li>5 日目である。</li>
+<li>村の人口が半分以下になった。</li>
+<li>生存している人狼が一人になった。</li>
+</ol>
+<h4>司祭能力</h4>
+<ol>
+<li>「<a href="../game_option.php#not_open_cast">霊界で配役を公開しない</a>」オプションが有効になっていないと死亡も蘇生もしない。</li>
+<li>2 日目の朝の死亡メッセージは「～は無惨な～」で、死因は「天に帰った」。</li>
+<li>一度蘇生すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+<li><a href="sub_role.php#lovers">恋人</a>・<a href="sub_role.php#fake_lovers">愛人</a>になると能力を失う (2 日目朝の死亡も起こらない)。</li>
+<li><a href="mania.php#mania_group">神話マニア</a>がコピーした場合は 2 日目朝の死亡処理は起こらない。</li>
+<li>2 日目朝以降に死んでも蘇生判定を満たせば蘇生する。</li>
+<li>5 日目になると能力を失う。</li>
+<li><a href="ability.php#revive_limit">蘇生対象外</a> (選ばれた場合は失敗する)。</li>
+<li><a href="ability.php#possessed_direct">憑依能力者(直接型)</a> の憑依対象外。</li>
+</ol>
+<h5>Ver. 1.4.0 β12</h5>
+<pre>
+<a href="wolf.php#possessed_mad">犬神</a>・<a href="fox.php#possessed_fox">憑狐</a>の憑依対象外 (<a href="wolf.php#possessed_wolf">憑狼</a>の仕様準拠)。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#camp">陣営判定能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="http://jbbs.livedoor.jp/bbs/read.cgi/netgame/2829/1246414115/54" target="_top">新役職考案スレ(54)</a> が原型です。
+復活した天人は恋人でない事が保証されるので非常に頼りになります。
 </pre>
 
 

@@ -39,9 +39,9 @@ final class RoleFilterData {
 
   //霊界非公開
   public static $close_cast = [
-    'hood_returner', 'revive_priest', 'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat',
-    'doom_cat', 'missfire_cat', 'fetish_cat', 'eclipse_cat', 'evoke_scanner', 'revive_doll_master',
-    'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
+    'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat', 'doom_cat', 'missfire_cat',
+    'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'revive_priest', 'evoke_scanner',
+    'revive_doll_master', 'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
   ];
 
   //発言表示
@@ -185,7 +185,7 @@ final class RoleFilterData {
   //処刑投票能力 (順番依存あり)
   public static $vote_kill_action = [
     'seal_medium', 'purify_medium', 'bacchus_medium', 'cowboy_duelist', 'sea_duelist',
-    'centaurus_pharmacist', 'spell_common', 'miasma_jealousy', 'critical_jealousy',
+    'returner', 'centaurus_pharmacist', 'spell_common', 'miasma_jealousy', 'critical_jealousy',
     'corpse_courier_mad', 'amaze_mad', 'miasma_mad', 'fire_mad', 'fire_depraver', 'critical_mad',
     'critical_fox', 'critical_avenger', 'purple_wolf', 'purple_fox', 'cursed_avenger',
     'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'step_vampire', 'serve_support', 'disguise_wolf'
@@ -322,8 +322,8 @@ final class RoleFilterData {
 
   //蘇生制限判定
   public static $limited_revive = [
-    'detective_common', 'hood_returner', 'return_fox', 'scarlet_vampire', 'resurrect_mania',
-    'jammer_ressurect'
+    'detective_common', 'returner', 'hood_returner', 'return_fox', 'scarlet_vampire',
+    'resurrect_mania', 'jammer_ressurect'
   ];
 
   //復活
@@ -336,7 +336,7 @@ final class RoleFilterData {
   public static $disable_resurrect = ['seal_wolf'];
 
   //生還
-  public static $revive_return = ['hood_return', 'stone_return'];
+  public static $revive_return = ['returner', 'hood_return', 'stone_return'];
 
   //天人帰還
   public static $priest_return = ['revive_priest'];
@@ -361,9 +361,9 @@ final class RoleFilterData {
 
   //憑依制限判定
   public static $limited_possessed = [
-    'detective_common', 'hood_returner', 'revive_priest', 'revive_pharmacist', 'revive_brownie',
-    'revive_doll', 'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid', 'scarlet_vampire',
-    'revive_ogre', 'revive_avenger', 'resurrect_mania', 'revive_mania'
+    'detective_common', 'returner', 'hood_returner', 'revive_priest', 'revive_pharmacist',
+    'revive_brownie', 'revive_doll', 'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid',
+    'scarlet_vampire', 'revive_ogre', 'revive_avenger', 'resurrect_mania', 'revive_mania'
   ];
 
   //暗殺反射判定 (常時反射)
@@ -402,6 +402,7 @@ final class RoleFilterData {
     CampGroup::COMMON		=> 'ghost_common',
     CampGroup::POISON		=> 'strong_poison',
     CampGroup::POISON_CAT	=> 'revive_cat',
+    CampGroup::RETURNER		=> 'revive_priest',
     CampGroup::PHARMACIST	=> 'alchemy_pharmacist',
     CampGroup::ASSASSIN		=> 'soul_assassin',
     CampGroup::MIND_SCANNER	=> 'clairvoyance_scanner',

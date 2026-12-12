@@ -5,7 +5,8 @@
   ・霊界非公開：能力有効
   ・人狼襲撃：頭巾
 */
-class Role_hood_returner extends Role {
+RoleLoader::LoadFile('returner');
+class Role_hood_returner extends RoleAbility_returner {
   //霊界非公開 (未発動 + 生存 / 未発動 + 死亡 + 頭巾所持者あり)
   public function IsCloseCast() {
     $main_list = [];

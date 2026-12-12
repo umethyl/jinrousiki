@@ -622,18 +622,18 @@
 </pre>
 <h4>Ver. 3.0.0 α4</h4>
 <pre>
-<a href="new_role/human.php#doll_group">上海人形系</a>1 (人形遣い以外) → <a href="new_role/human.php#doll_group">上海人形系</a>2 (<a href="new_role/human.php#doll_rule_doll_master">人形遣い系</a>1・それ以外1)
+<a href="new_role/human.php#doll_group">上海人形系</a>1 (<a href="new_role/human.php#doll_master">人形遣い</a>以外) → <a href="new_role/human.php#doll_group">上海人形系</a>2 (<a href="new_role/human.php#doll_rule_doll_master">人形遣い系</a>1・それ以外1)
 <a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>2 → <a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>1 (<a href="new_role/human.php#doll_rule_doll_master">人形遣い系</a>以外)
 </pre>
 
 <h4>Ver. 1.5.0 β8</h4>
 <pre>
-<a href="new_role/human.php#doll_master">人形遣い</a>1 → <a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>2 (人形遣い1・それ以外1)
+<a href="new_role/human.php#doll_master">人形遣い</a>1 → <a href="new_role/human.php#doll_rule_partner">人形遣い枠</a>2 (<a href="new_role/human.php#doll_master">人形遣い</a>1・それ以外1)
 </pre>
 
 <h4>Ver. 1.4.0 RC1</h4>
 <pre>
-<a href="new_role/human.php#doll">上海人形</a>1 → <a href="new_role/human.php#doll_group">上海人形系</a>1 (人形遣い以外)
+<a href="new_role/human.php#doll">上海人形</a>1 → <a href="new_role/human.php#doll_group">上海人形系</a>1 (<a href="new_role/human.php#doll_master">人形遣い</a>以外)
 </pre>
 
 <?php InfoHTML::OutputOption('topping', 'b', 'Ver. 1.4.0 β19'); ?>
@@ -714,7 +714,7 @@
 <pre>
 上位種3 (村人陣営1・人狼陣営1・他陣営1)
 
-村人：<a href="new_role/human.php#executor">執行者</a>・<a href="new_role/human.php#soul_mage">魂の占い師</a>・<a href="new_role/human.php#soul_necromancer">雲外鏡</a>・<a href="new_role/human.php#revive_medium">風祝</a>・<a href="new_role/human.php#high_priest">大司祭</a>・<a href="new_role/human.php#poison_guard">騎士</a>・<a href="new_role/human.php#ghost_common">亡霊嬢</a>・<a href="new_role/human.php#strong_poison">強毒者</a>・<a href="new_role/human.php#revive_cat">仙狸</a>
+村人：<a href="new_role/human.php#executor">執行者</a>・<a href="new_role/human.php#soul_mage">魂の占い師</a>・<a href="new_role/human.php#soul_necromancer">雲外鏡</a>・<a href="new_role/human.php#revive_medium">風祝</a>・<a href="new_role/human.php#high_priest">大司祭</a>・<a href="new_role/human.php#poison_guard">騎士</a>・<a href="new_role/human.php#ghost_common">亡霊嬢</a>・<a href="new_role/human.php#strong_poison">強毒者</a>・<a href="new_role/human.php#revive_cat">仙狸</a>・<a href="new_role/human.php#revive_priest">天人</a>
 　　　<a href="new_role/human.php#alchemy_pharmacist">錬金術師</a>・<a href="new_role/human.php#soul_assassin">辻斬り</a>・<a href="new_role/human.php#clairvoyance_scanner">猩々</a>・<a href="new_role/human.php#flower_jealousy">花占い師</a>・<a href="new_role/human.php#barrier_brownie">産土神</a>・<a href="new_role/human.php#soul_wizard">八卦見</a>・<a href="new_role/human.php#barrier_servant">番犬</a>・<a href="new_role/human.php#serve_doll_master">奉公童女</a>・<a href="new_role/human.php#divine_escaper">麒麟</a>
 
 人狼：<a href="new_role/wolf.php#boss_wolf">白狼</a>・<a href="new_role/wolf.php#eye_wolf">瞳狼</a>・<a href="new_role/wolf.php#thorn_wolf">荊狼</a>・<a href="new_role/wolf.php#sharp_wolf">鋭狼</a>・<a href="new_role/wolf.php#tongue_wolf">舌禍狼</a>・<a href="new_role/wolf.php#possessed_wolf">憑狼</a>・<a href="new_role/wolf.php#sirius_wolf">天狼</a>・<a href="new_role/wolf.php#whisper_mad">囁き狂人</a>
@@ -722,6 +722,10 @@
 他：<a href="new_role/fox.php#cursed_fox">天狐</a>・<a href="new_role/fox.php#jammer_fox">月狐</a>・<a href="new_role/fox.php#sacrifice_depraver">伊呂具秦公</a>・<a href="new_role/lovers.php#minstrel_cupid">吟遊詩人</a>・<a href="new_role/lovers.php#sacrifice_angel">守護天使</a>・<a href="new_role/quiz.php#quiz">出題者</a>・<a href="new_role/vampire.php#soul_vampire">吸血姫</a>
 　　<a href="new_role/chiroptera.php#boss_chiroptera">大蝙蝠</a>・<a href="new_role/chiroptera.php#ice_fairy">氷妖精</a>・<a href="new_role/ogre.php#sacrifice_ogre">酒呑童子</a>・<a href="new_role/ogre.php#dowser_yaksa">毘沙門天</a>・<a href="new_role/duelist.php#critical_duelist">剣闘士</a>・<a href="new_role/duelist.php#revive_avenger">夜刀神</a>・<a href="new_role/duelist.php#sacrifice_patron">身代わり地蔵</a>・<a href="new_role/tengu.php#soul_tengu">大天狗</a>
 　　<a href="new_role/mania.php#soul_mania">覚醒者</a>・<a href="new_role/mania.php#sacrifice_mania">影武者</a>
+</pre>
+<h4>Ver. 5.2.0 α6</h4>
+<pre>
+村人：<a href="new_role/human.php#revive_priest">天人</a>追加
 </pre>
 <h4>Ver. 5.2.0 α2</h4>
 <pre>
@@ -900,7 +904,7 @@
 
 <?php InfoHTML::OutputOption('boost_rate', 'h', 'Ver. 2.1.0 α5'); ?>
 <pre>
-<a href="new_role/wolf.php#resist_wolf">抗毒狼</a>・<a href="new_role/ogre.php#horse_ogre">馬頭鬼</a>・<a href="new_role/duelist.php#plumage_patron">鬼車鳥</a>・<a href="new_role/human.php#pharmacist">薬師系</a>・<a href="new_role/ability.php#poison">毒能力者</a>の出現率が 0 になります。
+<a href="new_role/wolf.php#resist_wolf">抗毒狼</a>・<a href="new_role/ogre.php#horse_ogre">馬頭鬼</a>・<a href="new_role/duelist.php#plumage_patron">鬼車鳥</a>・<a href="new_role/human.php#pharmacist_group">薬師系</a>・<a href="new_role/ability.php#poison">毒能力者</a>の出現率が 0 になります。
 </pre>
 
 <?php InfoHTML::OutputOption('boost_rate', 'i', 'Ver. 2.3.0 β2'); ?>
@@ -1954,7 +1958,7 @@
 <tr id="museum_topping_k5">
   <td>K5</td>
   <td></td>
-  <td><a href="new_role/human.php#returner">赤ずきん</a>・<a href="new_role/human.php#purify_medium">祓魔師</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/fox.php#return_fox">玉藻前</a></td>
+  <td><a href="new_role/human.php#purify_medium">祓魔師</a>・<a href="new_role/human.php#returner">帰還者</a>・<a href="new_role/human.php#returner">赤ずきん</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/fox.php#return_fox">玉藻前</a></td>
   <td>2</td>
   <td><a href="new_role/summary.php#ver520a6">Ver. 5.2.0 α6</a></td>
   <td>Ver. 5.2.0 α6</td>
@@ -2624,7 +2628,7 @@
 </tr>
 <tr id="museum_boost_k5">
   <td>K5</td>
-  <td><a href="new_role/human.php#returner">赤ずきん</a>・<a href="new_role/human.php#purify_medium">祓魔師</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/fox.php#return_fox">玉藻前</a></td>
+  <td><a href="new_role/human.php#purify_medium">祓魔師</a>・<a href="new_role/human.php#returner">帰還者</a>・<a href="new_role/human.php#hood_returner">赤ずきん</a>・<a href="new_role/human.php#psycho_pharmacist">庭渡神</a>・<a href="new_role/fox.php#return_fox">玉藻前</a></td>
   <td><a href="new_role/summary.php#ver520a6">Ver. 5.2.0 α6</a></td>
   <td>Ver. 5.2.0 α6</td>
 </tr>
