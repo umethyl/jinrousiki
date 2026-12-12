@@ -9,7 +9,7 @@
 class Role_returner extends RoleAbility_returner {
   public function VoteKillAction() {
     //2日目限定
-    if (false === DateBorder::Two()) {
+    if (DB::$ROOM->IsOpenCast() || false === DateBorder::Two()) {
       return;
     }
 

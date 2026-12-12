@@ -91,6 +91,7 @@ final class RoleShortData {
     'returner'			=> '帰',
     'hood_returner'		=> '赤',
     'revive_priest'		=> '天',
+    'dummy_returner'		=> '夢還',
     'pharmacist'		=> '薬',
     'cure_pharmacist'		=> '河',
     'psycho_pharmacist'		=> '庭',
