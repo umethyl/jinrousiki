@@ -92,6 +92,7 @@ final class RoleData {
     'returner'			=> '帰還者',
     'hood_returner'		=> '赤ずきん',
     'revive_priest'		=> '天人',
+    'dummy_returner'		=> '夢還人',
     'pharmacist'		=> '薬師',
     'cure_pharmacist'		=> '河童',
     'psycho_pharmacist'		=> '庭渡神',

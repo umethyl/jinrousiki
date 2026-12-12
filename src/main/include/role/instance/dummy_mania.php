@@ -25,7 +25,7 @@ class Role_dummy_mania extends Role_soul_mania {
       CampGroup::COMMON		=> 'dummy_common',
       CampGroup::POISON		=> 'dummy_poison',
       CampGroup::POISON_CAT	=> 'eclipse_cat',
-      CampGroup::RETURNER	=> 'returner',
+      CampGroup::RETURNER	=> 'dummy_returner',
       CampGroup::PHARMACIST	=> 'centaurus_pharmacist',
       CampGroup::ASSASSIN	=> 'eclipse_assassin',
       CampGroup::MIND_SCANNER	=> 'dummy_scanner',
