@@ -1557,10 +1557,11 @@ PP 圏内まで持ち込んだ時に真価を発揮します。
 <a href="#snow_trap_mad">雪女</a>
 <a href="#corpse_courier_mad">火車</a>
 <a href="#amaze_mad">傘化け</a>
+<a href="#decieve_mad">鉄鼠</a>
 <a href="#agitate_mad">扇動者</a>
-<a href="#miasma_mad">土蜘蛛</a>
 </p>
 <p>
+<a href="#miasma_mad">土蜘蛛</a>
 <a href="#critical_mad">釣瓶落とし</a>
 <a href="#fire_mad">煙々羅</a>
 <a href="#follow_mad">舟幽霊</a>
@@ -1995,7 +1996,7 @@ PP 圏内まで持ち込んだ時に真価を発揮します。
 </pre>
 <h4>霊能妨害能力</h4>
 <ol>
-  <li>投票先が処刑された時点で能力が発動する。</li>
+  <li>処刑投票先が処刑された時点で能力が発動する。</li>
   <li>発動すると<a href="human.php#dummy_necromancer">夢枕人</a>以外の霊能結果が「～さんの死体が盗まれた」という趣旨のメッセージになる。</li>
 </ol>
 <h4>関連役職</h4>
@@ -2041,6 +2042,29 @@ PP 圏内まで持ち込んだ時に真価を発揮します。
 <pre>
 <a href="#corpse_courier_mad">火車</a>の処刑投票結果妨害バージョンで、<a href="http://jbbs.livedoor.jp/bbs/read.cgi/netgame/2829/1246414115/168" target="_top">新役職考案スレ(168)</a> が原型です。
 <a href="#elder_wolf">古狼</a>・<a href="#miasma_mad">土蜘蛛</a>・<a href="#agitate_mad">扇動者</a>などがいると真価を発揮します。
+</pre>
+
+<h3 id="decieve_mad">鉄鼠 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 狩り：有効</h4>
+<pre>
+処刑投票先が処刑されたら、処刑された人の名前で自分の遺言を残すことができる
+特殊な狂人。
+</pre>
+<h4>処刑投票能力</h4>
+<ol>
+  <li>処刑投票先が処刑された時点で能力が発動する。</li>
+  <li>発動すると処刑された人の名前で自分の遺言を追加で発行する。</li>
+  <li>追加で遺言を残すたびに自分の遺言がリセットされる。</li>
+  <li>対象が<a href="sub_role.php#possessed_target">憑依</a>中でも有効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#vote_action">処刑投票能力者</a>・<a href="ability.php#last_words_decieve">遺言偽装能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#decieve_wolf">欺狼</a>の狂人・処刑投票トリガーバージョンです。
+味方(人狼)に存在を示しながら情報攪乱を行うことができます。
 </pre>
 
 <h3 id="agitate_mad">扇動者 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β7]</h3>

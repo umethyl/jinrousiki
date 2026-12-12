@@ -8,7 +8,7 @@ RoleLoader::LoadFile('jealousy');
 class Role_critical_jealousy extends Role_jealousy {
   public function VoteKillAction() {
     $role = 'critical_luck';
-    foreach ($this->GetStack() as $uname => $target_uname) {
+    foreach ($this->GetStack(fill: true) as $uname => $target_uname) {
       if ($this->IsVoteKill($uname)) {
 	continue;
       }

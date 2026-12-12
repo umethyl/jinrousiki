@@ -239,6 +239,7 @@ final class RoleShortData {
     'snow_trap_mad'		=> '雪',
     'corpse_courier_mad'	=> '火',
     'amaze_mad'			=> '傘',
+    'decieve_mad'		=> '鼠',
     'agitate_mad'		=> '扇',
     'miasma_mad'		=> '蜘',
     'critical_mad'		=> '釣',

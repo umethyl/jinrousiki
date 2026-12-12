@@ -15,7 +15,7 @@ class Role_step_vampire extends Role_vampire {
   }
 
   public function VoteKillAction() {
-    foreach ($this->GetStack() as $uname => $target_uname) {
+    foreach ($this->GetStack(fill: true) as $uname => $target_uname) {
       if ($this->IsVoteKill($uname) || false === Lottery::Percent(30)) {
 	continue;
       }

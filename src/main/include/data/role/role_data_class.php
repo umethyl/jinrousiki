@@ -240,6 +240,7 @@ final class RoleData {
     'snow_trap_mad'		=> '雪女',
     'corpse_courier_mad'	=> '火車',
     'amaze_mad'			=> '傘化け',
+    'decieve_mad'		=> '鉄鼠',
     'agitate_mad'		=> '扇動者',
     'miasma_mad'		=> '土蜘蛛',
     'critical_mad'		=> '釣瓶落とし',

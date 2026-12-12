@@ -236,6 +236,7 @@ class ResultList extends RoleMessageList {
   public $result_snow_trap_mad = ['message' => "さんは|雪女|でした", 'type' => 'result_mad'];
   public $result_corpse_courier_mad = ['message' => "さんは|火車|でした", 'type' => 'result_mad'];
   public $result_amaze_mad = ['message' => "さんは|傘化け|でした", 'type' => 'result_mad'];
+  public $result_decieve_mad = ['message' => "さんは|鉄鼠|でした", 'type' => 'result_mad'];
   public $result_agitate_mad = ['message' => "さんは|扇動者|でした", 'type' => 'result_mad'];
   public $result_miasma_mad = ['message' => "さんは|土蜘蛛|でした", 'type' => 'result_mad'];
   public $result_critical_mad = ['message' => "さんは|釣瓶落とし|でした", 'type' => 'result_mad'];
