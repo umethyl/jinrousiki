@@ -76,14 +76,14 @@ final class EventManager {
     self::Filter('step', __FUNCTION__);
   }
 
-  //罠能力有効判定
-  public static function EnableTrap() {
+  //罠能力無効判定
+  public static function DisableTrap() {
     foreach (EventFilterData::$disable_trap as $event) {
       if (DB::$ROOM->IsEvent($event)) {
-	return false;
+	return true;
       }
     }
-    return true;
+    return false;
   }
 
   //神隠し

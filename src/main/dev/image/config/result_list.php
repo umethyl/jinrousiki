@@ -395,6 +395,7 @@ class ResultList extends RoleMessageList {
   public $result_trick_avenger = ['message' => "さんは|窮奇|でした", 'type' => 'result_avenger'];
   public $result_foughten_avenger = ['message' => "さんは|落ち武者|でした", 'type' => 'result_avenger'];
   public $result_revive_avenger = ['message' => "さんは|夜刀神|でした", 'type' => 'result_avenger'];
+  public $result_trap_avenger = ['message' => "さんは|猪笹王|でした", 'type' => 'result_avenger'];
   public $result_cute_avenger = ['message' => "さんは|草履大将|でした", 'type' => 'result_avenger'];
   public $result_patron = ['message' => "さんは|後援者|でした", 'type' => 'duelist'];
   public $result_soul_patron = ['message' => "さんは|家神|でした", 'type' => 'result_patron'];
