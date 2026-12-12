@@ -397,6 +397,7 @@ final class RoleShortData {
     'trick_avenger'		=> '窮',
     'foughten_avenger'		=> '落',
     'revive_avenger'		=> '夜刀',
+    'trap_avenger'		=> '猪',
     'cute_avenger'		=> '草履',
     'patron'			=> '後援',
     'soul_patron'		=> '家',

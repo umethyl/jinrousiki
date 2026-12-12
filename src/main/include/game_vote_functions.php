@@ -1076,15 +1076,7 @@ final class VoteNight extends VoteBase {
   private static function LoadTrap() {
     $vote_data = RoleManager::GetVoteData();
     RoleVote::FilterNightSet($vote_data[VoteAction::TRAP], 'SetTrap'); //設置処理
-
-    $role = 'trap_wolf'; //狡狼の自動設置処理 (無効天候あり)
-    if (DateBorder::Third() && EventManager::EnableTrap() && DB::$USER->IsAppear($role)) {
-      foreach (DB::$USER->GetRoleUser($role) as $user) {
-	if ($user->IsLive()) {
-	  RoleLoader::LoadMain($user)->SetAutoTrap();
-	}
-      }
-    }
+    self::LoadAutoTrap();
 
     if (RoleManager::Stack()->Exists(RoleVoteTarget::TRAP)) {
       RoleLoader::Load('trap_mad');
@@ -1096,6 +1088,23 @@ final class VoteNight extends VoteBase {
     //RoleManager::Stack()->p(RoleVoteTarget::SNOW_TRAP,  '◆Target [snow_trap]');
     //RoleManager::Stack()->p(RoleVoteSuccess::TRAPPED,   '◆Trap [trap]');
     //RoleManager::Stack()->p(RoleVoteSuccess::FROSTBITE, '◆Trap [frostbite]');
+  }
+
+  //罠能力者(自動設置型)の情報収集
+  private static function LoadAutoTrap() {
+    if (DateBorder::PreThree() || EventManager::DisableTrap()) { //天候判定
+      return;
+    }
+
+    foreach (RoleFilterData::$auto_trap as $role) {
+      if (DB::$USER->IsAppear($role)) {
+	foreach (DB::$USER->GetRoleUser($role) as $user) {
+	  if ($user->IsLive()) {
+	    RoleLoader::LoadMain($user)->SetAutoTrap();
+	  }
+	}
+      }
+    }
   }
 
   //護衛能力者の情報収集

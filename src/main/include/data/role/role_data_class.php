@@ -398,6 +398,7 @@ final class RoleData {
     'trick_avenger'		=> '窮奇',
     'foughten_avenger'		=> '落ち武者',
     'revive_avenger'		=> '夜刀神',
+    'trap_avenger'		=> '猪笹王',
     'cute_avenger'		=> '草履大将',
     'patron'			=> '後援者',
     'soul_patron'		=> '家神',

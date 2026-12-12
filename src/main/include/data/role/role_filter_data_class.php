@@ -274,6 +274,9 @@ final class RoleFilterData {
   //罠
   public static $trap = ['trap_mad', 'snow_trap_mad'];
 
+  //罠 (自動設置型)
+  public static $auto_trap = ['trap_wolf', 'trap_avenger'];
+
   //護衛
   public static $guard = ['guard', 'barrier_wizard', 'barrier_brownie'];
 
@@ -427,7 +430,7 @@ final class RoleFilterData {
     CampGroup::OGRE		=> 'sacrifice_ogre',
     CampGroup::YAKSA		=> 'dowser_yaksa',
     CampGroup::DUELIST		=> 'critical_duelist',
-    CampGroup::AVENGER		=> 'revive_avenger',
+    CampGroup::AVENGER		=> 'trap_avenger',
     CampGroup::PATRON		=> 'sacrifice_patron',
     CampGroup::TENGU		=> 'soul_tengu'
   ];
