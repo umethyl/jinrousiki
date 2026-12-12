@@ -402,6 +402,7 @@ final class RoleFilterData {
     CampGroup::COMMON		=> 'ghost_common',
     CampGroup::POISON		=> 'strong_poison',
     CampGroup::POISON_CAT	=> 'revive_cat',
+    CampGroup::RETURNER		=> 'revive_priest',
     CampGroup::PHARMACIST	=> 'alchemy_pharmacist',
     CampGroup::ASSASSIN		=> 'soul_assassin',
     CampGroup::MIND_SCANNER	=> 'clairvoyance_scanner',
