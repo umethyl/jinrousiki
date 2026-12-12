@@ -15,7 +15,7 @@ class Role_sea_duelist extends Role_valkyrja_duelist {
 
   public function VoteKillAction() {
     $stack = []; //ショック死対象者リスト
-    foreach ($this->GetStack() as $uname => $target_uname) {
+    foreach ($this->GetStack(fill: true) as $uname => $target_uname) {
       if ($this->IsVoteKill($uname) || $this->IsVoteKill($target_uname)) {
 	continue;
       }

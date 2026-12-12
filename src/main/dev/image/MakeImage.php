@@ -20,13 +20,14 @@ $font = 'azuki.ttf';
 //$role = 'servant_target';
 //$role = 'prediction_weather_no_escape';
 //$role = 'purify_medium';
-$role = 'involve_common';
+//$role = 'involve_common';
 //$role = 'returner';
 //$role = 'psycho_pharmacist';
+$role = 'decieve_mad';
 //$role = 'return_fox';
 
-$calib_list = [0,0,0,0];
-//$calib_list = [0.5,0,0,0]; //wolf, vampire
+//$calib_list = [0,0,0,0];
+$calib_list = [0.5,0,0,0]; //wolf, vampire
 //$calib_list = [0.8,0,0.7]; //collector_ogre
 //$calib_list = [0.3,0,0,0]; //duelist
 
