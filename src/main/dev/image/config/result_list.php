@@ -67,6 +67,7 @@ class ResultList extends RoleMessageList {
   public $result_trap_common = ['message' => "さんは|策士|でした", 'type' => 'result_common'];
   public $result_sacrifice_common = ['message' => "さんは|首領|でした", 'type' => 'result_common'];
   public $result_ghost_common = ['message' => "さんは|亡霊嬢|でした", 'type' => 'result_common'];
+  public $result_involve_common = ['message' => "さんは|龍神|でした", 'type' => 'result_common'];
   public $result_spell_common = ['message' => "さんは|葛の葉|でした", 'type' => 'result_common'];
   public $result_critical_common = ['message' => "さんは|暴君|でした", 'type' => 'result_common'];
   public $result_hermit_common = ['message' => "さんは|隠者|でした", 'type' => 'result_common'];

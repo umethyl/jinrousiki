@@ -289,11 +289,15 @@ PP ラインの計算を複雑にするために作成してみました。
 <h4>[耐性] 処刑：特殊 / 人狼襲撃：特殊</h4>
 <pre>
 処刑、または人狼の襲撃で死亡したら死亡メッセージ欄に専用メッセージが出力される村人。
-人狼の襲撃は身代わり君か、<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。
 メッセージは「村に芳しい香りが漂っています」と表示される。
 <a href="wolf.php#partner">人狼</a>から<a href="#unconscious">無意識</a>に、<a href="fox.php#partner">妖狐陣営</a>から<a href="fox.php#child_fox_group">子狐</a>に、<a href="#doll_rule">人形</a>から<a href="#doll_rule_doll_master">人形遣い系</a>に見える。
 本人表記は「<a href="#human">村人</a>」。
 </pre>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
+</ol>
 <h4>関連役職</h4>
 <pre>
 <a href="#bell_brownie">住職</a>・<a href="#sun_brownie">八咫烏</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>・<a href="ability.php#partner_jammer_scarlet">仲間情報妨害能力者</a>
@@ -1923,9 +1927,12 @@ PP ラインの計算を複雑にするために作成してみました。
 <a href="#trap_common">策士</a>
 <a href="#sacrifice_common">首領</a>
 <a href="#ghost_common">亡霊嬢</a>
+<a href="#involve_common">龍神</a>
 <a href="#spell_common">葛の葉</a>
 <a href="#critical_common">暴君</a>
 <a href="#hermit_common">隠者</a>
+</p>
+<p>
 <a href="#dummy_common">夢共有者</a>
 </p>
 
@@ -2048,9 +2055,13 @@ PP ラインの計算を複雑にするために作成してみました。
 <h4>[耐性] 人狼襲撃：死亡 + 小心者</h4>
 <pre>
 自分を襲撃した<a href="wolf.php#wolf_group">人狼</a>に<a href="sub_role.php#chicken">小心者</a>を付加する上位共有者。
-<a href="wolf.php#possessed_wolf_sub_role">憑狼</a>は本体に付加される。
-身代わり君か、<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。
 </pre>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
+<li><a href="wolf.php#possessed_wolf_sub_role">憑狼</a>による襲撃の場合は本体に付加される。</li>
+</ol>
 <h4>関連役職</h4>
 <pre>
 <a href="mania.php#soul_mania">覚醒者</a>・<a href="ability.php#sudden_death">ショック死能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>
@@ -2060,6 +2071,37 @@ PP ラインの計算を複雑にするために作成してみました。
 東方ウミガメ人狼のプレイヤーさんがモデルです。
 即死こそしませんが、<a href="wolf.php#resist_wolf">抗毒狼</a>でも無効化できないので非常に強力です。
 <a href="#trap_common">策士</a>同様、人狼陣営にとっては役職の存在自体が脅威になるでしょう。
+</pre>
+
+<h3 id="involve_common">龍神 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 処刑：神隠し / 人狼襲撃：神隠し</h4>
+<pre>
+処刑されるか、人狼に襲撃されたら<a href="tengu.php#tengu_do_tengu_kill">神隠し</a>を行う特殊な共有者。
+</pre>
+<h4>処刑カウンター能力</h4>
+<ol>
+<li>対象は投票者からランダムで二人。</li>
+<li><a href="ability.php#special_resist">特殊耐性能力者</a>は対象外。</li>
+<li>対象者が一人の場合は、二人目は不発。</li>
+<li>対象者が不在だった場合は不発。</li>
+</ol>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合でも有効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
+<li>対象は生存者からランダムで一人。</li>
+<li><a href="sub_role.php#lovers">恋人</a>・<a href="ability.php#special_resist">特殊耐性能力者</a>は対象外。</li>
+<li>対象者が不在だった場合は不発。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="#cursed_brownie">祟神</a>・<a href="tengu.php#involve_tengu">大魔縁</a>・<a href="ability.php#vote_kill_counter">処刑カウンター能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="tengu.php#involve_tengu">大魔縁</a>の共有者バージョンです。
+<a href="#cursed_brownie">祟神</a>ほど荒ぶりはしませんが、危険なことに変わりはないので
+いっそ暗殺してしまった方が良いかもしれません。
 </pre>
 
 <h3 id="spell_common">葛の葉 (占い結果：村人(呪殺) / 霊能結果：村人) [Ver. 1.5.0 β14]</h3>
@@ -3160,8 +3202,12 @@ Ver. 1.4.0 α23 からは常時遠吠えを見えなくしました。
 <ol>
 <li>投票結果が出るのは 2 日目以降。</li>
 <li>自分が人狼に襲撃されて死亡したら<a href="sub_role.php#mind_presage">受託者</a>に自分が誰に襲撃されたかメッセージが送られる。</li>
-<li>襲撃者が<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) だった場合は無効。</li>
 <li>身代わり君を対象に選ぶことはできない。</li>
+</ol>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
 </ol>
 <h4>関連役職</h4>
 <pre>
@@ -3623,10 +3669,13 @@ Ver. 1.4.0 α23 からは常時遠吠えを見えなくしました。
 <pre>
 役職「<a href="#human">村人</a>」の処刑投票数を +1 する、座敷童子系の<a href="mania.php#basic_mania">基本種</a>。
 生きている間のみ有効で、複数生存していても効果は重複しない。
-処刑されたら投票者からランダムで一人に<a href="sub_role.php#febris">熱病</a>を付加する。
-<a href="ability.php#special_resist">特殊耐性能力者</a>は能力の対象外となり、
-対象者が誰もいなかった場合は不発となる。
 </pre>
+<h4>処刑カウンター能力</h4>
+<ol>
+<li>投票者からランダムで一人に<a href="sub_role.php#febris">熱病</a>を付加する。</li>
+<li><a href="ability.php#special_resist">特殊耐性能力者</a>は対象外。</li>
+<li>対象者が誰もいなかった場合は不発。</li>
+</ol>
 <h4>関連役職</h4>
 <pre>
 <a href="ability.php#vote_kill_counter">処刑カウンター能力者</a>・<a href="ability.php#authority">投票数変化能力者</a>・<a href="ability.php#febris">熱病能力者</a>
@@ -3774,13 +3823,17 @@ Ver. 1.4.0 α23 からは常時遠吠えを見えなくしました。
 <li><a href="../spec.php#vote_day">判定</a>は処刑対象が決定された後で、付加率は 30%。</li>
 <li>付加判定は個々で行う (例：5人投票してきたら5回、個々で判定)。</li>
 <li>自分が処刑対象になった場合でも有効。</li>
-<li>人狼に襲撃された場合は襲撃した人狼のみに、確定で付加される。</li>
 <li><a href="ability.php#special_resist">特殊耐性能力者</a>には無効。</li>
-<li>身代わり君の場合は無効。</li>
+</ol>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
+<li>襲撃した人狼に付加される。</li>
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="ability.php#anti_assassin">暗殺耐性能力者</a>・<a href="ability.php#doom">死の宣告能力者</a>・<a href="ability.php#vote_reaction">処刑得票能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>・<a href="ability.php#cursed_group">呪い能力者</a>
+<a href="#involve_common">龍神</a>・<a href="ability.php#anti_assassin">暗殺耐性能力者</a>・<a href="ability.php#doom">死の宣告能力者</a>・<a href="ability.php#vote_reaction">処刑得票能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>・<a href="ability.php#cursed_group">呪い能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -3793,8 +3846,12 @@ Ver. 1.4.0 α23 からは常時遠吠えを見えなくしました。
 <pre>
 座敷童子の亜種で、人狼に襲撃されたら次の日を全員<a href="sub_role.php#mind_open">公開者</a> (白夜) に、
 処刑されたら次の日の昼を全員<a href="sub_role.php#blinder">目隠し</a> (宵闇) にする。
-身代わり君か、<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。
 </pre>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
+</ol>
 <h5>Ver. 2.0.0 α3</h5>
 <pre>
 襲撃者が<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) だった場合は無効。
@@ -3815,8 +3872,12 @@ Ver. 1.4.0 α23 からは常時遠吠えを見えなくしました。
 <pre>
 人狼に襲撃されたら次の日の夜を飛ばしてしまう、座敷童子の亜種。
 能力が発動した場合は、専用のメッセージが表示される。
-身代わり君か、<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。
 </pre>
+<h4>人狼襲撃カウンター能力</h4>
+<ol>
+<li>身代わり君への襲撃の場合は無効。</li>
+<li><a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) による襲撃の場合は無効。</li>
+</ol>
 <h5>Ver. 2.0.0 α3</h5>
 <pre>
 襲撃者が<a href="wolf.php#sirius_wolf">天狼</a> (完全覚醒状態) だった場合は無効。

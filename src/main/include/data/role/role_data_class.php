@@ -71,6 +71,7 @@ final class RoleData {
     'trap_common'		=> '策士',
     'sacrifice_common'		=> '首領',
     'ghost_common'		=> '亡霊嬢',
+    'involve_common'		=> '龍神',
     'spell_common'		=> '葛の葉',
     'critical_common'		=> '暴君',
     'hermit_common'		=> '隠者',

@@ -20,7 +20,8 @@ $font = 'azuki.ttf';
 //$role = 'servant_target';
 //$role = 'prediction_weather_no_escape';
 //$role = 'purify_medium';
-$role = 'returner';
+$role = 'involve_common';
+//$role = 'returner';
 //$role = 'psycho_pharmacist';
 //$role = 'return_fox';
 
