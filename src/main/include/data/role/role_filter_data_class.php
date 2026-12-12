@@ -178,7 +178,7 @@ final class RoleFilterData {
 
   //処刑者カウンター
   public static $vote_kill_counter = [
-    'serve_support', 'scarlet_peach', 'brownie', 'sun_brownie', 'doom_doll',
+    'serve_support', 'scarlet_peach', 'involve_common', 'brownie', 'sun_brownie', 'doom_doll',
     'miasma_fox', 'follow_vampire', 'follow_chiroptera', 'mirror_fairy'
   ];
 
@@ -235,7 +235,7 @@ final class RoleFilterData {
   public static $step_copy = ['lute_mania', 'harp_mania'];
 
   //身代わり君人狼襲撃カウンター
-  public static $wolf_eat_dummy_boy = ['involve_tengu'];
+  public static $wolf_eat_dummy_boy = ['involve_common', 'involve_tengu'];
 
   //人狼襲撃耐性 (順番依存あり)
   public static $wolf_eat_resist = [
@@ -259,7 +259,7 @@ final class RoleFilterData {
 
   //人狼襲撃カウンター
   public static $wolf_eat_counter = [
-    'scarlet_peach', 'ghost_common', 'hood_returner', 'presage_scanner',
+    'scarlet_peach', 'ghost_common', 'involve_common', 'hood_returner', 'presage_scanner',
     'cursed_brownie', 'sun_brownie', 'history_brownie',
     'miasma_fox', 'follow_vampire', 'involve_tengu', 'revive_mania', 'mind_sheep'
   ];

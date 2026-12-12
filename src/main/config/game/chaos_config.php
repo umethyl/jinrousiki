@@ -312,16 +312,17 @@ final class ChaosConfig {
     'anti_voodoo'           => 1400,
     'elder_guard'           =>  550,
     'dummy_guard'           =>  750,
-    'common'                => 2300,
+    'common'                => 2200,
     'leader_common'         =>  300,
-    'detective_common'      =>  350,
+    'detective_common'      =>  300,
     'trap_common'           =>  550,
     'sacrifice_common'      =>  450,
     'ghost_common'          =>  250,
+    'involve_common'        =>  350,
     'spell_common'          =>  300,
     'critical_common'       =>  400,
-    'hermit_common'         =>  700,
-    'dummy_common'          => 1400,
+    'hermit_common'         =>  600,
+    'dummy_common'          => 1300,
     'poison'                => 1200,
     'strong_poison'         =>  300,
     'incubate_poison'       =>  800,
@@ -1104,6 +1105,7 @@ final class ChaosConfig {
   public static $boost_rate_fix_rate = 20;
   public static $boost_rate_list = [
     'a' => ['fix' => ['purify_medium' => 20,
+		      'involve_common' => 20,
 		      'returner' => 20,
 		      'hood_returner' => 20,
 		      'dummy_returner' => 20,
@@ -1805,8 +1807,8 @@ final class ChaosConfig {
     'k4' => ['pick' => [['list' => ['corpse_servant', 'miasma_servant', 'jammer_servant',
 				    'dummy_servant'],
 			 'count' => 2]]],
-    'k5' => ['pick' => [['list' => ['purify_medium', 'returner', 'hood_returner', 'dummy_returner',
-				    'psycho_pharmacist', 'return_fox'],
+    'k5' => ['pick' => [['list' => ['purify_medium', 'involve_common', 'returner', 'hood_returner',
+				    'dummy_returner', 'psycho_pharmacist', 'return_fox'],
 			 'count' => 2]]],
   ];
 
@@ -1967,8 +1969,8 @@ final class ChaosConfig {
     'k2' => ['boost' => ['scarlet_peach', 'bell_brownie']],
     'k3' => ['boost' => ['seal_wolf', 'seal_fox']],
     'k4' => ['boost' => ['corpse_servant', 'miasma_servant', 'jammer_servant','dummy_servant']],
-    'k5' => ['boost' => ['purify_medium', 'returner', 'hood_returner', 'psycho_pharmacist',
-			 'return_fox']],
+    'k5' => ['boost' => ['purify_medium', 'involve_common', 'returner', 'hood_returner',
+			 'psycho_pharmacist', 'return_fox']],
   ];
 
   //サブ役職制限：EASYモード

@@ -70,6 +70,7 @@ final class RoleShortData {
     'trap_common'		=> '策',
     'sacrifice_common'		=> '領',
     'ghost_common'		=> '亡',
+    'involve_common'		=> '龍',
     'spell_common'		=> '葛',
     'critical_common'		=> '暴',
     'hermit_common'		=> '隠',
