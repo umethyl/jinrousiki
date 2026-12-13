@@ -25,7 +25,8 @@ $font = 'azuki.ttf';
 //$role = 'psycho_pharmacist';
 //$role = 'decieve_mad';
 //$role = 'return_fox';
-$role = 'elder_ogre';
+//$role = 'elder_ogre';
+$role = 'mountain_ogre';
 
 //$calib_list = [0,0,0,0];
 //$calib_list = [0.5,0,0,0]; //wolf, vampire

@@ -71,16 +71,17 @@
 <a href="#indigo_ogre">後鬼</a>
 <a href="#cow_ogre">牛頭鬼</a>
 <a href="#horse_ogre">馬頭鬼</a>
-<a href="#poison_ogre">榊鬼</a>
 <a href="#west_ogre">金鬼</a>
 <a href="#east_ogre">風鬼</a>
 <a href="#north_ogre">水鬼</a>
 <a href="#south_ogre">隠行鬼</a>
+<a href="#incubus_ogre">般若</a>
 </p>
 <p>
-<a href="#incubus_ogre">般若</a>
+<a href="#mountain_ogre">山姥</a>
 <a href="#wise_ogre">夜行鬼</a>
 <a href="#elder_ogre">元興寺</a>
+<a href="#poison_ogre">榊鬼</a>
 <a href="#collector_ogre">蒐集鬼</a>
 <a href="#power_ogre">星熊童子</a>
 <a href="#revive_ogre">茨木童子</a>
@@ -173,31 +174,6 @@
 全滅対象の関係で毒耐性を獲得しています。
 </pre>
 
-<h3 id="poison_ogre">榊鬼 (占い結果：鬼 / 霊能結果：鬼) [Ver. 1.4.0 β19]</h3>
-<h4>[耐性] 人狼襲撃：無効 (30%) / 暗殺：反射 (30%)</h4>
-<h4>[人攫い能力] タイプ： <a href="sub_role.php#panelist">解答者</a>付加 / 成功率低下：1/3</h4>
-<h4>[毒能力] 処刑：人狼系 + 妖狐カウント + 鬼陣営 / 襲撃：有り / 薬師判定：有り</h4>
-<pre>
-鬼系の一種で、勝利条件は「<a href="quiz.php">出題者陣営</a>の勝利、または自分自身の生存」。
-<a href="quiz.php">出題者陣営</a>が出現して敗北しても自分が生存していれば勝利となる。
-逆に、<a href="quiz.php">出題者陣営</a>が勝利していれば死亡していても勝利となる。
-毒能力は劣化<a href="human.php#strong_poison">強毒者</a>相当。
-<a href="#ogre_do">人攫い</a>の効果は<a href="sub_role.php#panelist">解答者</a>の付加で、対象が<a href="quiz.php#quiz">出題者</a>だった場合は無効。
-</pre>
-<h5>Ver. 2.3.0 α5</h5>
-<pre>
-毒能力：処刑時「妖狐陣営」→「妖狐カウント」(表記のみの変更、対象は変化なし)
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="ability.php#sudden_death">ショック死能力者</a>・<a href="ability.php#authority">投票数変化能力者</a>・<a href="ability.php#poison">毒能力者</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-花祭りの花太夫と問答する鬼がモチーフです。「さかきおに」と読みます。
-毒能力は<a href="chiroptera.php#poison_chiroptera">毒蝙蝠</a>と同タイプなので気をつけましょう。
-</pre>
-
 <h3 id="west_ogre">金鬼 (占い結果：鬼 / 霊能結果：鬼) [Ver. 1.4.0 β19]</h3>
 <h4>[耐性] 人狼襲撃：無効 (40%) / 暗殺：反射 (40%)</h4>
 <h4>[人攫い能力] タイプ：暗殺 / 成功率低下：1/2</h4>
@@ -285,6 +261,20 @@
 仮に、村人が全員女性だった場合は単独生存を達成しないと勝てないことになります。
 </pre>
 
+<h3 id="mountain_ogre">山姥 (占い結果：鬼 / 霊能結果：鬼) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 人狼襲撃：無効 (30%) / 暗殺：反射 (30%)</h4>
+<h4>[人攫い能力] タイプ：暗殺 / 成功率低下：1/3</h4>
+<pre>
+鬼系の一種で、勝利条件は「自分自身の生存 + <a href="human.php#servant_group">従者系</a>・<a href="lovers.php">恋人陣営</a>・<a href="mania.php#unknown_mania_group">鵺系</a>の全滅」。
+<a href="lovers.php">恋人陣営</a>はメイン役職のみが対象で、<a href="sub_role.php#lovers">恋人</a>は含まない。
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+「仲間を選んで味方を増やす」タイプは露出しても比較的無害で
+手を出しにくいので、それに対する脅威をデザインしました。
+パワーバランスの都合で<a href="duelist.php">決闘者陣営</a>は除外しています。
+</pre>
+
 <h3 id="wise_ogre">夜行鬼 (占い結果：鬼 / 霊能結果：鬼) [Ver. 1.5.0 β9]</h3>
 <h4>[耐性] 人狼襲撃：無効 (40%) / 暗殺：反射 (40%)</h4>
 <h4>[人攫い能力] タイプ：暗殺 / 成功率低下：1/2</h4>
@@ -304,7 +294,7 @@
 
 <h3 id="elder_ogre">元興寺 (占い結果：鬼 / 霊能結果：鬼) [Ver. 5.2.0 α6]</h3>
 <h4>[耐性] 人狼襲撃：無効 (30%) / 暗殺：反射 (30%)</h4>
-<h4>[人攫い能力] タイプ：暗殺 / 成功率低下：1/2</h4>
+<h4>[人攫い能力] タイプ：暗殺 / 成功率低下：1/5</h4>
 <pre>
 鬼系の一種で、勝利条件は「自分自身の生存 + <a href="ability.php#authority_direct">投票数変化能力者(直接型)</a>の全滅」。
 全滅対象はメイン役職のみで、自分自身は含まない。
@@ -315,6 +305,31 @@
 <a href="human.php#elder">長老</a>の鬼バージョンで、<a href="http://jbbs.shitaraba.net/bbs/read.cgi/netgame/2829/1305122951/500" target="_top">新役職考案スレ(500)</a> が原型です。
 殺傷能力を持つ<a href="chiroptera.php#elder_chiroptera">大蝙蝠</a>相当であり、どの陣営から見ても敵に回ると
 非常に危険な存在となっています。
+</pre>
+
+<h3 id="poison_ogre">榊鬼 (占い結果：鬼 / 霊能結果：鬼) [Ver. 1.4.0 β19]</h3>
+<h4>[耐性] 人狼襲撃：無効 (30%) / 暗殺：反射 (30%)</h4>
+<h4>[人攫い能力] タイプ： <a href="sub_role.php#panelist">解答者</a>付加 / 成功率低下：1/3</h4>
+<h4>[毒能力] 処刑：人狼系 + 妖狐カウント + 鬼陣営 / 襲撃：有り / 薬師判定：有り</h4>
+<pre>
+鬼系の一種で、勝利条件は「<a href="quiz.php">出題者陣営</a>の勝利、または自分自身の生存」。
+<a href="quiz.php">出題者陣営</a>が出現して敗北しても自分が生存していれば勝利となる。
+逆に、<a href="quiz.php">出題者陣営</a>が勝利していれば死亡していても勝利となる。
+毒能力は劣化<a href="human.php#strong_poison">強毒者</a>相当。
+<a href="#ogre_do">人攫い</a>の効果は<a href="sub_role.php#panelist">解答者</a>の付加で、対象が<a href="quiz.php#quiz">出題者</a>だった場合は無効。
+</pre>
+<h5>Ver. 2.3.0 α5</h5>
+<pre>
+毒能力：処刑時「妖狐陣営」→「妖狐カウント」(表記のみの変更、対象は変化なし)
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#sudden_death">ショック死能力者</a>・<a href="ability.php#authority">投票数変化能力者</a>・<a href="ability.php#poison">毒能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+花祭りの花太夫と問答する鬼がモチーフです。「さかきおに」と読みます。
+毒能力は<a href="chiroptera.php#poison_chiroptera">毒蝙蝠</a>と同タイプなので気をつけましょう。
 </pre>
 
 <h3 id="collector_ogre">蒐集鬼 (占い結果：鬼 / 霊能結果：鬼) [Ver. 3.1.0 α6]</h3>

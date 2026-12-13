@@ -360,14 +360,15 @@ class ResultList extends RoleMessageList {
   public $result_indigo_ogre = ['message' => "さんは|後鬼|でした", 'type' => 'result_ogre'];
   public $result_cow_ogre = ['message' => "さんは|牛頭鬼|でした", 'type' => 'result_ogre'];
   public $result_horse_ogre = ['message' => "さんは|馬頭鬼|でした", 'type' => 'result_ogre'];
-  public $result_poison_ogre = ['message' => "さんは|榊鬼|でした", 'type' => 'result_ogre'];
   public $result_west_ogre = ['message' => "さんは|金鬼|でした", 'type' => 'result_ogre'];
   public $result_east_ogre = ['message' => "さんは|風鬼|でした", 'type' => 'result_ogre'];
   public $result_north_ogre = ['message' => "さんは|水鬼|でした", 'type' => 'result_ogre'];
   public $result_south_ogre = ['message' => "さんは|隠行鬼|でした", 'type' => 'result_ogre'];
   public $result_incubus_ogre = ['message' => "さんは|般若|でした", 'type' => 'result_ogre'];
+  public $result_mountain_ogre = ['message' => "さんは|山姥|でした", 'type' => 'result_ogre'];
   public $result_wise_ogre = ['message' => "さんは|夜行鬼|でした", 'type' => 'result_ogre'];
   public $result_elder_ogre = ['message' => "さんは|元興寺|でした", 'type' => 'result_ogre'];
+  public $result_poison_ogre = ['message' => "さんは|榊鬼|でした", 'type' => 'result_ogre'];
   public $result_collector_ogre = ['message' => "さんは|蒐集鬼|でした", 'type' => 'result_ogre'];
   public $result_power_ogre = ['message' => "さんは|星熊童子|でした", 'type' => 'result_ogre'];
   public $result_revive_ogre = ['message' => "さんは|茨木童子|でした", 'type' => 'result_ogre'];
