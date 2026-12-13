@@ -367,6 +367,7 @@ final class RoleShortData {
     'north_ogre'		=> '水鬼',
     'south_ogre'		=> '隠鬼',
     'incubus_ogre'		=> '般',
+    'mountain_ogre'		=> '姥',
     'wise_ogre'			=> '夜行',
     'elder_ogre'		=> '興',
     'poison_ogre'		=> '榊',

@@ -368,6 +368,7 @@ final class RoleData {
     'north_ogre'		=> '水鬼',
     'south_ogre'		=> '隠行鬼',
     'incubus_ogre'		=> '般若',
+    'mountain_ogre'		=> '山姥',
     'wise_ogre'			=> '夜行鬼',
     'elder_ogre'		=> '元興寺',
     'poison_ogre'		=> '榊鬼',

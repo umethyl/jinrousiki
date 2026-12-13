@@ -365,6 +365,7 @@ class ResultList extends RoleMessageList {
   public $result_north_ogre = ['message' => "さんは|水鬼|でした", 'type' => 'result_ogre'];
   public $result_south_ogre = ['message' => "さんは|隠行鬼|でした", 'type' => 'result_ogre'];
   public $result_incubus_ogre = ['message' => "さんは|般若|でした", 'type' => 'result_ogre'];
+  public $result_mountain_ogre = ['message' => "さんは|山姥|でした", 'type' => 'result_ogre'];
   public $result_wise_ogre = ['message' => "さんは|夜行鬼|でした", 'type' => 'result_ogre'];
   public $result_elder_ogre = ['message' => "さんは|元興寺|でした", 'type' => 'result_ogre'];
   public $result_poison_ogre = ['message' => "さんは|榊鬼|でした", 'type' => 'result_ogre'];
