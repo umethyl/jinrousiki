@@ -8,7 +8,7 @@
   ・暗殺反射確率：40%
 */
 RoleLoader::LoadFile('ogre');
-class Role_revive_ogre extends Role_ogre {
+class Role_revive_ogre extends RoleAbility_ogre {
   public $mix_in = ['psycho_mage', 'revive_pharmacist'];
 
   protected function GetOgreResistWolfEatRate() {
@@ -37,9 +37,5 @@ class Role_revive_ogre extends Role_ogre {
 
   protected function RequireOgreWinDead(User $user) {
     return $this->IsLiar($user);
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 }

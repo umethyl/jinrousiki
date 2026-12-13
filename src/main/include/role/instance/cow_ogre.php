@@ -6,7 +6,7 @@
   ・暗殺反射確率：45%
 */
 RoleLoader::LoadFile('ogre');
-class Role_cow_ogre extends Role_ogre {
+class Role_cow_ogre extends RoleAbility_ogre {
   public function GetReflectAssassinRate() {
     return 45;
   }
@@ -21,9 +21,5 @@ class Role_cow_ogre extends Role_ogre {
 
   protected function RequireOgreWinDead(User $user) {
     return $user->IsMainGroup(CampGroup::ASSASSIN);
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 }

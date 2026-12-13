@@ -370,6 +370,7 @@ final class RoleData {
     'south_ogre'		=> '隠行鬼',
     'incubus_ogre'		=> '般若',
     'wise_ogre'			=> '夜行鬼',
+    'elder_ogre'		=> '元興寺',
     'collector_ogre'		=> '蒐集鬼',
     'power_ogre'		=> '星熊童子',
     'revive_ogre'		=> '茨木童子',

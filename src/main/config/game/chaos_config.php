@@ -1979,7 +1979,8 @@ final class ChaosConfig {
     'k3' => ['boost' => ['seal_wolf', 'seal_fox']],
     'k4' => ['boost' => ['corpse_servant', 'miasma_servant', 'jammer_servant','dummy_servant']],
     'k5' => ['boost' => ['purify_medium', 'involve_common', 'returner', 'hood_returner',
-			 'psycho_pharmacist', 'decieve_mad', 'return_fox', 'trap_avenger']],
+			 'dummy_returner', 'psycho_pharmacist', 'decieve_mad', 'return_fox',
+			 'trap_avenger']],
   ];
 
   //サブ役職制限：EASYモード

@@ -7,13 +7,9 @@
   ・人攫い無効：占い師系・魔法使い系以外
 */
 RoleLoader::LoadFile('yaksa');
-class Role_cursed_yaksa extends Role_yaksa {
+class Role_cursed_yaksa extends RoleAbility_yaksa {
   protected function GetOgreReduceDenominator() {
     return 3;
-  }
-
-  protected function IsOgreLoseCamp($winner) {
-    return false;
   }
 
   protected function RequireOgreWinDead(User $user) {

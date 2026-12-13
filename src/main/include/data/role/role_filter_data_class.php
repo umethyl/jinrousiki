@@ -114,7 +114,7 @@ final class RoleFilterData {
   //処刑投票 (メイン)
   public static $vote_do_main = [
     'human', 'elder', 'scripter', 'eccentricer', 'elder_guard', 'critical_common', 'corpse_servant',
-    'ascetic_wolf', 'elder_wolf', 'possessed_mad', 'elder_fox', 'elder_chiroptera',
+    'ascetic_wolf', 'elder_wolf', 'possessed_mad', 'elder_fox', 'elder_chiroptera', 'elder_ogre',
     'critical_duelist', 'cowboy_duelist'
   ];
 

@@ -369,6 +369,7 @@ final class RoleShortData {
     'south_ogre'		=> '隠鬼',
     'incubus_ogre'		=> '般',
     'wise_ogre'			=> '夜行',
+    'elder_ogre'		=> '興',
     'power_ogre'		=> '熊',
     'collector_ogre'		=> '蒐',
     'revive_ogre'		=> '茨',
