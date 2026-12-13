@@ -8,7 +8,8 @@
   ・暗殺反射確率：40%
 */
 RoleLoader::LoadFile('ogre');
-class Role_west_ogre extends Role_ogre {
+//-- 方角鬼の基礎クラス --//
+abstract class RoleAbility_direction_ogre extends RoleAbility_ogre {
   protected function GetOgreResistWolfEatRate() {
     return 40;
   }
@@ -25,16 +26,21 @@ class Role_west_ogre extends Role_ogre {
     return $winner != WinCamp::HUMAN;
   }
 
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
-  }
-
   protected function OgreWin() {
-    foreach (Position::GetWest($this->GetID()) as $id) {
+    foreach ($this->GetDirectionOgreWinTarget() as $id) {
       if (DB::$USER->ById($id)->IsLive()) {
 	return false;
       }
     }
     return true;
+  }
+
+  //方角鬼の殲滅対象者取得
+  abstract protected function GetDirectionOgreWinTarget();
+}
+
+class Role_west_ogre extends RoleAbility_direction_ogre {
+  protected function GetDirectionOgreWinTarget() {
+    return Position::GetWest($this->GetID());
   }
 }

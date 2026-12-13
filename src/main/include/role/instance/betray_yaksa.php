@@ -6,7 +6,7 @@
   ・人攫い無効：蝙蝠陣営以外
 */
 RoleLoader::LoadFile('yaksa');
-class Role_betray_yaksa extends Role_yaksa {
+class Role_betray_yaksa extends RoleAbility_yaksa {
   protected function IsOgreLoseCamp($winner) {
     return $winner != WinCamp::HUMAN;
   }

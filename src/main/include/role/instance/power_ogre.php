@@ -8,7 +8,7 @@
   ・暗殺反射確率：40%
 */
 RoleLoader::LoadFile('ogre');
-class Role_power_ogre extends Role_ogre {
+class Role_power_ogre extends RoleAbility_ogre {
   protected function GetOgreResistWolfEatRate() {
     return 40;
   }
@@ -23,10 +23,6 @@ class Role_power_ogre extends Role_ogre {
 
   protected function GetOgreReduceDenominator() {
     return 10;
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 
   protected function OgreWin() {

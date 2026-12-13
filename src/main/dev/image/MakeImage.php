@@ -23,12 +23,13 @@ $font = 'azuki.ttf';
 //$role = 'involve_common';
 //$role = 'returner';
 //$role = 'psycho_pharmacist';
-$role = 'decieve_mad';
+//$role = 'decieve_mad';
 //$role = 'return_fox';
+$role = 'elder_ogre';
 
 //$calib_list = [0,0,0,0];
-$calib_list = [0.5,0,0,0]; //wolf, vampire
-//$calib_list = [0.8,0,0.7]; //collector_ogre
+//$calib_list = [0.5,0,0,0]; //wolf, vampire
+$calib_list = [0.8,0,0.7]; //collector_ogre
 //$calib_list = [0.3,0,0,0]; //duelist
 
 $test_mode   = false;
