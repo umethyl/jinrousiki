@@ -88,6 +88,7 @@ class ResultList extends RoleMessageList {
   public $result_eclipse_cat = ['message' => "さんは|蝕仙狸|でした", 'type' => 'result_poison_cat'];
   public $result_returner = ['message' => "さんは|帰還者|でした", 'delimiter' => ['|' => 'returner']];
   public $result_hood_returner = ['message' => "さんは|赤ずきん|でした", 'type' => 'result_returner'];
+  public $result_aspirate_returner = ['message' => "さんは|白雪姫|でした", 'type' => 'result_returner'];
   public $result_revive_priest = ['message' => "さんは|天人|でした", 'type' => 'result_returner'];
   public $result_dummy_returner = ['message' => "さんは|夢還人|でした", 'type' => 'result_returner'];
   public $result_pharmacist = ['message' => "さんは|薬師|でした", 'type' => 'result_poison'];

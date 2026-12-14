@@ -92,6 +92,7 @@ final class RoleData {
     'eclipse_cat'		=> '蝕仙狸',
     'returner'			=> '帰還者',
     'hood_returner'		=> '赤ずきん',
+    'aspirate_returner'		=> '白雪姫',
     'revive_priest'		=> '天人',
     'dummy_returner'		=> '夢還人',
     'pharmacist'		=> '薬師',

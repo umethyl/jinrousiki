@@ -19,7 +19,7 @@ final class RoleFilterData {
   ];
 
   //死亡時強制表示サブ役職
-  public static $display_dead = ['mind_evoke', 'jammer_ressurect'];
+  public static $display_dead = ['mind_evoke', 'suspend_return', 'jammer_ressurect'];
 
   //初期配役抑制役職
   public static $disable_cast = [
@@ -31,8 +31,8 @@ final class RoleFilterData {
     'death_note', 'death_selected', 'possessed_target', 'possessed', 'lost_fang', 'infected',
     'psycho_infected', 'bad_status', 'face_status', 'sweet_status', 'male_status', 'female_status',
     'gender_status', 'protected', 'penetration', 'aspirator', 'hood_return', 'stone_return',
-    'jammer_ressurect', 'levitation', 'serve_support', 'serve_protect', 'lost_ability',
-    'muster_ability', 'changed_disguise', 'changed_therian', 'changed_vindictive',
+    'suspend_return', 'jammer_ressurect', 'levitation', 'serve_support', 'serve_protect',
+    'lost_ability', 'muster_ability', 'changed_disguise', 'changed_therian', 'changed_vindictive',
     'changed_tailtip', 'copied', 'copied_trick', 'copied_basic', 'copied_nymph', 'copied_soul',
     'copied_teller'
   ];
@@ -40,8 +40,9 @@ final class RoleFilterData {
   //霊界非公開
   public static $close_cast = [
     'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat', 'doom_cat', 'missfire_cat',
-    'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'revive_priest', 'evoke_scanner',
-    'revive_doll_master', 'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
+    'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'aspirate_returner', 'revive_priest',
+    'evoke_scanner', 'revive_doll_master', 'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania',
+    'revive_mania'
   ];
 
   //発言表示
@@ -170,11 +171,17 @@ final class RoleFilterData {
   //解毒判定
   public static $detox = ['pharmacist', 'cure_pharmacist', 'alchemy_pharmacist'];
 
+  //吸毒
+  public static $aspirate_poison = ['aspirate_returner', 'aspirator'];
+
   //処刑抗毒
   public static $resist_vote_kill_poison = ['resist_wolf'];
 
   //連毒
   public static $chain_poison = ['chain_poison'];
+
+  //処刑毒死カウンター
+  public static $vote_kill_poison_dead_counter = ['aspirate_returner'];
 
   //処刑者カウンター
   public static $vote_kill_counter = [
@@ -326,8 +333,8 @@ final class RoleFilterData {
 
   //蘇生制限判定
   public static $limited_revive = [
-    'detective_common', 'returner', 'hood_returner', 'return_fox', 'scarlet_vampire',
-    'resurrect_mania', 'jammer_ressurect'
+    'detective_common', 'returner', 'hood_returner', 'aspirate_returner', 'return_fox',
+    'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
   ];
 
   //復活
@@ -340,7 +347,7 @@ final class RoleFilterData {
   public static $disable_resurrect = ['seal_wolf'];
 
   //生還
-  public static $revive_return = ['returner', 'hood_return', 'stone_return'];
+  public static $revive_return = ['returner', 'hood_return', 'stone_return', 'suspend_return'];
 
   //天人帰還
   public static $priest_return = ['revive_priest'];
@@ -365,9 +372,10 @@ final class RoleFilterData {
 
   //憑依制限判定
   public static $limited_possessed = [
-    'detective_common', 'returner', 'hood_returner', 'revive_priest', 'revive_pharmacist',
-    'revive_brownie', 'revive_doll', 'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid',
-    'scarlet_vampire', 'revive_ogre', 'revive_avenger', 'resurrect_mania', 'revive_mania'
+    'detective_common', 'returner', 'hood_returner', 'aspirate_returner', 'revive_priest',
+    'revive_pharmacist', 'revive_brownie', 'revive_doll', 'revive_wolf', 'revive_mad',
+    'return_fox', 'revive_cupid', 'scarlet_vampire', 'revive_ogre', 'revive_avenger',
+    'resurrect_mania', 'revive_mania'
   ];
 
   //暗殺反射判定 (常時反射)

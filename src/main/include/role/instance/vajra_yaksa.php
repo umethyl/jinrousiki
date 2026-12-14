@@ -17,7 +17,7 @@ class Role_vajra_yaksa extends RoleAbility_yaksa {
 
   protected function RequireOgreWinDead(User $user) {
     return $user->IsMainGroup(CampGroup::POISON_CAT) || $user->IsRoleGroup('revive') ||
-      $user->IsRole('returner', 'hood_returner', 'return_fox', 'scarlet_vampire',
-		    'resurrect_mania');
+      $user->IsRole('returner', 'hood_returner', 'aspirate_returner', 'return_fox',
+		    'scarlet_vampire', 'resurrect_mania');
   }
 }

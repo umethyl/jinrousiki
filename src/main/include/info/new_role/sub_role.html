@@ -2294,11 +2294,12 @@ B：「恋人陣営の勝利」
 <a href="#penetration">護衛貫通</a>
 <a href="#aspirator">吸毒者</a>
 <a href="#hood_return">頭巾</a>
+<a href="#suspend_return">仮死</a>
 <a href="#stone_return">殺生石</a>
 <a href="#jammer_ressurect">蘇生妨害</a>
-<a href="#levitation">空中浮遊</a>
 </p>
 <p>
+<a href="#levitation">空中浮遊</a>
 <a href="#lost_ability">能力喪失</a>
 <a href="#muster_ability">能力発現</a>
 </p>
@@ -2410,6 +2411,7 @@ B：「恋人陣営の勝利」
 <h3 id="aspirator">吸毒者 [Ver. 2.2.0 α7]</h3>
 <h4>[役職表示] 常時表示</h4>
 <h4>[配役制限] 役職付加専用</h4>
+<h4>[耐性] 処刑毒：誘引</h4>
 <pre>
 処刑時の毒中り候補になった場合、優先的に中る。
 </pre>
@@ -2419,7 +2421,7 @@ B：「恋人陣営の勝利」
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="duelist.php#plumage_patron">鬼車鳥</a>・<a href="ability.php#resist_poison">毒耐性能力者</a>
+<a href="duelist.php#plumage_patron">鬼車鳥</a>・<a href="ability.php#resist_poison">毒耐性能力者</a>・<a href="ability.php#aspirate_poison">毒誘引能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -2455,6 +2457,23 @@ B：「恋人陣営の勝利」
 <a href="human.php#returner">赤ずきん</a>用に実装されたサブ役職です。
 襲撃した人狼側に表示されるので、工夫次第では
 蘇生した<a href="human.php#returner">赤ずきん</a>に疑惑を与えることができるかも。
+</pre>
+
+<h3 id="suspend_return">仮死 [Ver. 5.2.0 α6]</h3>
+<h4>[役職表示] 特殊</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+所持者が死亡時に、所持者本人が蘇生する。
+発動条件・蘇生能力は<a href="#hood_return">頭巾</a>と同じ。
+所持者が死亡中で<a href="sub_role.php#lost_ability">能力喪失</a>・<a href="#jammer_ressurect">蘇生妨害</a>が付加されていない時のみ表示される。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="human.php#aspirate_returner">白雪姫</a>・<a href="ability.php#revive">蘇生能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="human.php#aspirate_returner">白雪姫</a>用に実装されたサブ役職です。
 </pre>
 
 <h3 id="stone_return">殺生石 [Ver. 5.2.0 α6]</h3>

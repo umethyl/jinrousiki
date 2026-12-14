@@ -83,6 +83,7 @@ final class VoteDayElement {
   const VOTED_USER	= 'vote_kill_user';
   const VOTE_POSSIBLE	= 'vote_possible_list';
   const POLL_LIST	= 'poll_count_list';
+  const POISON_DEAD	= 'poison_dead_list';
   const SUDDEN_DEATH	= 'sudden_death';
 }
 

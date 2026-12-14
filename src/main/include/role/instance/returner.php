@@ -6,28 +6,6 @@
   ・処刑投票：帰還
   ・生還：能力有効
 */
-class Role_returner extends RoleAbility_returner {
-  public function VoteKillAction() {
-    //2日目限定
-    if (DB::$ROOM->IsOpenCast() || false === DateBorder::Two()) {
-      return;
-    }
-
-    //身代わり君 (無効) > 恋人 (能力喪失) > 生存 (帰還)
-    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
-      if ($user->IsDummyBoy() || false === $user->IsActive()) {
-	continue;
-      }
-
-      if (RoleUser::IsContainLovers($user)) {
-	$user->LostAbility();
-      } elseif ($user->IsLive(true)) {
-	DB::$USER->Kill($user->id, DeadReason::TENGU_KILLED);
-      }
-    }
-  }
-}
-
 //-- 帰還者の基礎クラス --//
 class RoleAbility_returner extends Role {
   public function IsCloseCast() {
@@ -36,7 +14,7 @@ class RoleAbility_returner extends Role {
 	continue;
       }
 
-      if ($user->IsActive()) {
+      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
 	return true;
       }
     }
@@ -59,6 +37,28 @@ class RoleAbility_returner extends Role {
     } else {
       $user->Revive();
       $user->LostAbility();
+    }
+  }
+}
+
+class Role_returner extends RoleAbility_returner {
+  public function VoteKillAction() {
+    //2日目限定
+    if (DB::$ROOM->IsOpenCast() || false === DateBorder::Two()) {
+      return;
+    }
+
+    //身代わり君 (無効) > 恋人 (能力喪失) > 生存 (帰還)
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy() || false === $user->IsActive()) {
+	continue;
+      }
+
+      if (RoleUser::IsContainLovers($user)) {
+	$user->LostAbility();
+      } elseif ($user->IsLive(true)) {
+	DB::$USER->Kill($user->id, DeadReason::TENGU_KILLED);
+      }
     }
   }
 }

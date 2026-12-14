@@ -280,6 +280,10 @@ class RoleMessageList {
     'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#赤ずきん#です。あなたを噛み殺した^人狼^が死亡したら_蘇生_できます。\n　|人|と^狼^のおとぎ話。食べられちゃったで終わりじゃないの、知ってるでしょ？",
     'type' => 'returner', 'delimiter' => ['^' => 'wolf']];
 
+  public $aspirate_returner = [
+    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#白雪姫#です。_処刑_時に発動する^毒^に優先的に中ってしまいますが、中ったら:蘇生:できます。",
+    'type' => 'returner', 'delimiter' => ['_' => 'vote', '^' => 'poison', ':' => 'revive']];
+
   public $revive_priest = [
     'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#天人#です。初日に一度天に帰って下界の様子を眺める事になります。後で颯爽と降臨して華麗に村を勝利に導きましょう！",
     'type' => 'returner'];
@@ -916,7 +920,7 @@ class RoleMessageList {
     'type' => 'fox', 'delimiter' => ['_' => 'mage']];
 
   public $return_fox = [
-    'message' => "[役割] [|妖狐|陣営] [|妖狐|系]\n　あなたは|玉藻前|です。あなたを_呪殺_した_占い師_が死亡したら^蘇生^できます。",
+    'message' => "[役割] [|妖狐|陣営] [|妖狐|系]\n　あなたは|玉藻前|です。あなたを_呪殺_した_占い師_が死亡したら^蘇生^できます。時よ、満ちよ。滅びたと思うてか？死の羽衣を脱ぎ災いを齎さん。",
     'type' => 'fox', 'delimiter' => ['_' => 'mage', '^' => 'revive']];
 
   public $sweet_fox = [
@@ -1975,8 +1979,12 @@ class RoleMessageList {
     'delimiter' => ['|' => 'poison', '#' => 'vote']];
 
   public $hood_return = [
-    'message' => "　あなたは|頭巾|を所持しています。あなたが死亡したら|頭巾|の元の持ち主が|蘇生|します。",
-    'delimiter' => ['|' => 'poison', '#' => 'vote']];
+    'message' => "　あなたは|頭巾|を所持しています。あなたが死亡したら|頭巾|の元の持ち主が#蘇生#します。",
+    'delimiter' => ['|' => 'returner', '#' => 'revive']];
+
+  public $suspend_return = [
+    'message' => "　あなたは|仮死|状態です。一度だけ、翌朝に#蘇生#できます。",
+    'type' => 'hood_return'];
 
   public $jammer_ressurect = [
     'message' => "　あなたは|蘇生妨害|を受けています。あなたの#蘇生#が成功することはありません。",
