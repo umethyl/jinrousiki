@@ -16,7 +16,7 @@ class Role_return_fox extends Role_fox {
 	continue;
       }
 
-      if ($user->IsActive()) {
+      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
 	if ($user->IsLive()) {
 	  return true;
 	} else {

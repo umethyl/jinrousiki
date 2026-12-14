@@ -1237,7 +1237,7 @@ PP ラインの計算を複雑にするために作成してみました。
 <h3 id="priest_rule">基本ルール [司祭]</h3>
 <ol>
 <li>判定結果は夜も表示されたままだが、昼の処刑結果は反映されていない。</li>
-<li><a href="#crisis_priest">預言者</a>・<a href="#widow_priest">未亡人</a>・<a href="#revive_priest">天人</a>以外は狩人の<a href="#guard_limit">護衛制限</a>対象。</li>
+<li><a href="#crisis_priest">預言者</a>・<a href="#widow_priest">未亡人</a>以外は狩人の<a href="#guard_limit">護衛制限</a>対象。</li>
 </ol>
 
 <h3 id="crisis_priest_rule">人外勝利前日判定</h3>
@@ -1519,7 +1519,7 @@ PP ラインの計算を複雑にするために作成してみました。
 
 <h3 id="guard_limit">護衛制限</h3>
 <ol>
-<li>制限対象は、<a href="#prince">ろくろ首</a>・<a href="#step_mage">審神者</a>・<a href="#emissary_necromancer">密偵</a>・<a href="#priest_group">司祭系</a> (<a href="#crisis_priest">預言者</a>・<a href="#widow_priest">未亡人</a>・<a href="#revive_priest">天人</a>を除く)・<a href="#reporter">ブン屋</a>・<a href="#detective_common">探偵</a>・<a href="#sacrifice_common">首領</a>・<a href="#spell_common">葛の葉</a><br>
+<li>制限対象は、<a href="#prince">ろくろ首</a>・<a href="#step_mage">審神者</a>・<a href="#emissary_necromancer">密偵</a>・<a href="#priest_group">司祭系</a> (<a href="#crisis_priest">預言者</a>・<a href="#widow_priest">未亡人</a>を除く)・<a href="#reporter">ブン屋</a>・<a href="#detective_common">探偵</a>・<a href="#sacrifice_common">首領</a>・<a href="#spell_common">葛の葉</a><br>
   <a href="#assassin_group">暗殺者系</a>・<a href="#clairvoyance_scanner">猩々</a>・<a href="#priest_jealousy">恋司祭</a>・<a href="#bell_brownie">住職</a>・<a href="#barrier_brownie">産土神</a>・<a href="#soul_wizard">八卦見</a>・<a href="human.php#esper_wizard">超能力者</a>・<a href="#pierrot_wizard">道化師</a>・<a href="#spark_wizard">魔砲使い</a>・<a href="#barrier_wizard">結界師</a>・<a href="#barrier_servant">番犬</a>・<a href="#doll_rule_doll_master">人形遣い系</a>・<a href="tengu.php#priest_tengu">鼻高天狗</a>。</li>
 <li>対象を護衛して襲撃された場合、狩人に「護衛成功」のメッセージは出るが、護衛先は死亡する。</li>
 <li>影響を受けるのは<a href="ability.php#guard">護衛能力者</a>のみで、<a href="#blind_guard">夜雀</a>・<a href="#finder_guard">狛犬</a>・<a href="#step_guard">山立</a>・<a href="#poison_guard">騎士</a>・<a href="#elder_guard">老兵</a>には適用されない。</li>
@@ -2276,8 +2276,12 @@ PP ラインの計算を複雑にするために作成してみました。
 <li><a href="ability.php#detox">解毒能力者</a>に投票されていたら解毒される (連鎖が発生しない)。</li>
 <li>連鎖で連毒者に中ると中った人数分だけさらに連鎖する。</li>
 <li>耐性持ちの<a href="wolf.php#resist_wolf">抗毒狼</a>は一人と数える (一度の連鎖内で二回中らない)。</li>
-<li><a href="sub_role.php#aspirator">吸毒者</a>の能力が適用される。</li>
+<li><a href="ability.php#resist_poison">毒耐性能力者</a>・<a href="ability.php#aspirate_poison">毒誘引能力者</a>の能力が適用される。</li>
 </ol>
+<h5>Ver. 5.2.0 α6</h5>
+<pre>
+<a href="vampire.php#poison_vampire">百々爺</a>・<a href="ogre.php#horse_ogre">馬頭鬼</a>・<a href="duelist.php#plumage_patron">鬼車鳥</a>の毒耐性能力が適用される。
+</pre>
 <h5>Ver. 3.1.0 α7</h5>
 <pre>
 <a href="sub_role.php#aspirator">吸毒者</a>の能力が適用される。
@@ -2515,12 +2519,26 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 
 
 <h2 id="returner_group">帰還者系</h2>
+<p><a href="#return_rule">基本ルール</a></p>
 <p>
 <a href="#returner">帰還者</a>
 <a href="#hood_returner">赤ずきん</a>
+<a href="#aspirate_returner">白雪姫</a>
 <a href="#revive_priest">天人</a>
 <a href="#dummy_returner">夢還人</a>
 </p>
+
+<h3 id="return_rule">基本ルール [帰還]</h3>
+<ol>
+<li>一定の条件で死亡した際に、一定の条件で自己蘇生(帰還)する。以下の種類に大別される。</li>
+<ul>
+  <li>一定の条件で強制的に死亡し、一定の条件で自己蘇生する。</li>
+  <li>特定の条件で死亡した際に対象にサブ役職を付加し、サブ役職所持者が死亡したら自己蘇生する。</li>
+</ul>
+<li><a href="../game_option.php#not_open_cast">霊界で配役を公開しない</a>オプションが有効になっていないと強制的な死亡や蘇生は発生しない。</li>
+<li>本人の能力以外では蘇生不可。</li>
+<li>憑依無効。</li>
+</ol>
 
 <h3 id="returner">帰還者 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
 <h4>[耐性] 処刑：特殊 / 蘇生：特殊 / 憑依：無効</h4>
@@ -2592,6 +2610,36 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 LW だった場合など、蘇生が間に合わないケースも存在します。
 </pre>
 
+<h3 id="aspirate_returner">白雪姫 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
+<h4>[耐性] 処刑毒：誘引 + 仮死 / 蘇生：特殊 / 憑依：無効</h4>
+<pre>
+処刑時の毒中り候補になった場合、優先的に中り、<a href="sub_role.php#suspend_return">仮死</a>が付加される帰還者。
+<a href="sub_role.php#suspend_return">仮死</a>以外の能力では蘇生不可。
+</pre>
+<h4>処刑毒誘引能力</h4>
+<ol>
+<li>能力は<a href="sub_role.php#aspirator">吸毒者</a>と同じ。</li>
+<li><a href="sub_role.php#aspirator">吸毒者</a>を同時に所持していても誘引の優先度に影響はない。</li>
+<li>蘇生して<a href="sub_role.php#lost_ability">能力喪失</a>となっても、誘引能力に影響はない。</li>
+</ol>
+<h4>処刑毒死カウンター能力</h4>
+<ol>
+<li>発動すると<a href="sub_role.php#suspend_return">仮死</a>を本人に付加する。</li>
+<li><a href="../spec.php#vote_day">判定</a>は処刑の毒判定実施後。</li>
+<li><a href="sub_role.php#suspend_return">仮死</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+<li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#aspirate_poison">毒誘引能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#hood_returner">赤ずきん</a>の毒死トリガーバージョンで、他国に実在する役職がベースです。
+自己証明は比較的容易だと思いますが、毒能力者が複数出現した時に
+「安全」に処理するために生贄にされてしまう可能性も。
+</pre>
+
 <h3 id="revive_priest">天人 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β2]</h3>
 <h4>[耐性] 蘇生：不可 / 憑依：無効</h4>
 <pre>
@@ -2615,6 +2663,7 @@ LW だった場合など、蘇生が間に合わないケースも存在しま�
 <li>5 日目になると能力を失う。</li>
 <li><a href="ability.php#revive_limit">蘇生対象外</a> (選ばれた場合は失敗する)。</li>
 <li><a href="ability.php#possessed_direct">憑依能力者(直接型)</a> の憑依対象外。</li>
+<li><a href="sub_role.php#jammer_ressurect">蘇生妨害</a>の影響は受けない。</li>
 </ol>
 <h5>Ver. 1.4.0 β12</h5>
 <pre>

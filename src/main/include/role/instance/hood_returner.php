@@ -16,7 +16,7 @@ class Role_hood_returner extends RoleAbility_returner {
 	continue;
       }
 
-      if ($user->IsActive()) {
+      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
 	if ($user->IsLive()) {
 	  return true;
 	} else {
@@ -39,6 +39,10 @@ class Role_hood_returner extends RoleAbility_returner {
   }
 
   public function WolfEatCounter(User $user) {
+    if (DB::$ROOM->IsOpenCast()) {
+      return;
+    }
+
     $actor = $this->GetActor();
     if ($actor->IsActive() && false === RoleUser::IsContainLovers($actor)) {
       $user->AddRole($this->GetActor()->GetID($this->GetReturnRole()));

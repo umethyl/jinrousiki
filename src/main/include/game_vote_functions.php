@@ -551,8 +551,17 @@ final class VoteDay extends VoteBase {
     if (RoleVote::ResistVoteKillPoison($user)) { //抗毒判定
       return;
     }
-    DB::$USER->Kill($user->id, DeadReason::POISON_DEAD); //死亡処理
-    RoleVote::ChainPoison($user); //連毒
+
+    //毒死処理
+    RoleManager::Stack()->Set(VoteDayElement::POISON_DEAD, [$user->id]);
+    DB::$USER->Kill($user->id, DeadReason::POISON_DEAD);
+
+    //連毒処理
+    RoleVote::ChainPoison($user);
+
+    //処刑毒死カウンター
+    RoleVote::VoteKillPoisonDeadCounter();
+    RoleManager::Stack()->Clear(VoteDayElement::POISON_DEAD);
   }
 
   //ショック死処理

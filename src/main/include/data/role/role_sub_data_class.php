@@ -120,6 +120,7 @@ final class RoleSubData {
     'aspirator'			=> '吸毒者',
     'hood_return'		=> '頭巾',
     'stone_return'		=> '殺生石',
+    'suspend_return'		=> '仮死',
     'jammer_ressurect'		=> '蘇生妨害',
     'levitation'		=> '空中浮遊',
     'serve_support'		=> '従者支援',
