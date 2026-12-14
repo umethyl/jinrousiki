@@ -11,6 +11,7 @@ class WishRoleList {
   public $role_detective_common = ['message' => '←探偵'];
   public $role_poison           = ['message' => '←埋毒者'];
   public $role_poison_cat       = ['message' => '←猫又'];
+  public $role_returner         = ['message' => '←帰還者'];
   public $role_pharmacist       = ['message' => '←薬師'];
   public $role_assassin         = ['message' => '←暗殺者'];
   public $role_mind_scanner     = ['message' => '←さとり'];
