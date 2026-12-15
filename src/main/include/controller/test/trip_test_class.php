@@ -11,8 +11,7 @@ final class TripTestController extends JinrouController {
   }
 
   protected static function OutputRunHeader() {
-    HTML::OutputHeader(TripTestMessage::TITLE, null, true);
-    TripTestHTML::OutputForm();
+    TripTestHTML::Output();
   }
 
   protected static function EnableCommand() {

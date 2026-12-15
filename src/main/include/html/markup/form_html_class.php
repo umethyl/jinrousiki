@@ -4,12 +4,14 @@ final class FormHTML {
   //-- タグ --//
   const TAG   = 'form';
   const INPUT = 'input';
+  const LABEL = 'label';
 
   //-- Attribute --//
   const METHOD = 'method';
   const ACTION = 'action';
   const TYPE   = 'type';
   const NAME   = 'name';
+  const SIZE   = 'size';
   const VALUE  = 'value';
   const SRC    = 'src';
 
@@ -38,6 +40,11 @@ final class FormHTML {
   //input 生成
   public static function Input(array $list = [], bool $line = true) {
     return HTML::TagHeader(self::INPUT, $list, $line);
+  }
+
+  //label 生成
+  public static function Label($str, $for = '', bool $line = false) {
+    return HTML::Tag(self::LABEL, $str, ['for' => $for], $line);
   }
 
   //共通実行ヘッダ生成
@@ -84,6 +91,11 @@ final class FormHTML {
       '<input type="text" name="%s" size="%d" placeholder="%s" value="%s">',
       $name, $size, $placeholder, $value
     );
+  }
+
+  //label 出力
+  public static function OutputLabel($str, $for = '', bool $line = false) {
+    echo self::Label($str, $for, $line);
   }
 
   //フッタ出力
