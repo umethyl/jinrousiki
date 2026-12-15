@@ -21,7 +21,7 @@ class Role_poison extends Role {
       }
 
       if ($this->CallParent('IsPoisonTarget', $user)) {
-	if ($user->IsRole('aspirator')) { //吸毒者判定
+	if ($user->IsRole(RoleFilterData::$aspirate_poison)) { //吸毒判定
 	  $aspirator[] = $user->id;
 	} else {
 	  $stack[]     = $user->id;
@@ -32,7 +32,7 @@ class Role_poison extends Role {
   }
 
   //毒回避判定
-  private function AvoidPoison(User $user) {
+  protected function AvoidPoison(User $user) {
     return $user->IsRole(RoleFilterData::$avoid_poison) || RoleUser::Avoid($user, true);
   }
 

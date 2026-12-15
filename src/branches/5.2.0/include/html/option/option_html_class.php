@@ -3,19 +3,19 @@
 final class OptionHTML {
   //ゲームオプション画像出力
   public static function OutputImage($image) {
-    $str = OptionMessage::GAME_OPTION . Message::COLON . $image;
+    $str = self::Generate([OptionMessage::GAME_OPTION, $image]);
     DivHTML::Output($str, [HTML::CSS => 'game-option']);
   }
 
   //村用オプション説明メッセージ生成
   public static function GenerateRoomCaption($image, $url, $caption, $explain) {
-    return Text::Format(self::GetRoomCaption(),
-      $image, Message::COLON, $url, $caption, Message::COLON, $explain
-    );
+    $link = LinkHTML::Generate('info/' . $url, $caption);
+    $str  = self::Generate([$image, $link, $explain]);
+    return DivHTML::Generate($str, line: true);
   }
 
-  //村用オプション説明メッセージタグ
-  private static function GetRoomCaption() {
-    return '<div>%s%s<a href="info/%s">%s</a>%s%s</div>';
+  //テキスト生成
+  private static function Generate(array $list) {
+    return ArrayFilter::Concat($list, Message::COLON);
   }
 }

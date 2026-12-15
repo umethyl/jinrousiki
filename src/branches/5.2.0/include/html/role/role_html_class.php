@@ -15,7 +15,7 @@ final class RoleHTML {
       }
 
       //身代わり君のみ隠蔽情報を表示
-      if (DB::$SELF->IsDummyBoy() && false === DB::$ROOM->IsOpenCast()) {
+      if (DB::$SELF->IsDummyBoy() && DB::$ROOM->IsCloseCast()) {
 	GameHTML::OutputVoteAnnounce(GameMessage::CLOSE_CAST);
       }
       return;
@@ -245,6 +245,11 @@ final class RoleHTML {
       $footer = 'clairvoyance_result_footer';
       $limit  = true;
       $uniq   = true;
+      break;
+
+    case RoleAbility::SERVANT:
+      $type   = RoleAbility::MAGE;
+      $limit  = true;
       break;
 
     case RoleAbility::SERVE_NECROMANCER:

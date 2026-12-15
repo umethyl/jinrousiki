@@ -9,7 +9,14 @@
 */
 RoleLoader::LoadFile('servant');
 class Role_jammer_servant extends RoleAbility_servant {
-  public $result = RoleAbility::SERVE_NECROMANCER;
+  protected function IgnoreResult() {
+    //厳密には3日目以降で支援者を持たない場合もスキップ対象
+    return DateBorder::One();
+  }
+
+  protected function OutputAddResult() {
+    RoleHTML::OutputResult(RoleAbility::SERVE_NECROMANCER);
+  }
 
   protected function GetServantTargetRole() {
     return $this->GetActor()->GetID('serve_support');
@@ -18,7 +25,8 @@ class Role_jammer_servant extends RoleAbility_servant {
   protected function ServantEndAction(User $user) {
     //投票実行時点で死亡してる場合のみ霊能結果を獲得する
     if ($user->IsDead()) {
-      DB::$ROOM->StoreAbility($this->result, $user->main_role, $user->GetName(), $this->GetID());
+      $result = RoleAbility::SERVE_NECROMANCER;
+      DB::$ROOM->StoreAbility($result, $user->main_role, $user->GetName(), $this->GetID());
     }
   }
 

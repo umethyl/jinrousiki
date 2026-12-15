@@ -206,53 +206,6 @@ final class UserLoader extends stdClass {
     }
   }
 
-  //霊界の配役公開判定
-  /*
-    非公開条件
-    ・身代わり君は判定対象外
-    ・天人存在 (能力発動前)
-    ・イタコ生存 (投票前)
-    ・時間差コピー能力者 (投票前 / 能力発動前)
-    ・蘇生能力者生存
-    ・イタコ/口寄せシステム発動中
-  */
-  public function IsOpenCast() {
-    $evoke_scanner = [];
-    $mind_evoke    = [];
-    foreach ($this->rows as $user) {
-      if ($user->IsDummyBoy()) {
-	continue;
-      }
-
-      if ($user->IsRole('revive_priest')) {
-	if ($user->IsActive()) {
-	  return false;
-	}
-      } elseif ($user->IsRole('evoke_scanner')) {
-	if ($user->IsLive()) {
-	  if (DateBorder::One()) {
-	    return false;
-	  }
-	  $evoke_scanner[] = $user->id;
-	}
-      } elseif (RoleUser::IsDelayCopy($user)) {
-	//厳密には1日目の投票前に死亡した場合は公開可となるがレアケースなので対応しない
-	if (DateBorder::One() || null !== $user->GetMainRoleTarget()) {
-	  return false;
-	}
-      } elseif (RoleUser::IsRevive($user) || $user->IsRole('revive_mania')) {
-	if ($user->IsLive()) {
-	  return false;
-	}
-      }
-
-      if ($user->IsRole('mind_evoke')) {
-	ArrayFilter::AddMerge($mind_evoke, $user->GetPartner('mind_evoke'));
-      }
-    }
-    return count(array_intersect($evoke_scanner, $mind_evoke)) < 1;
-  }
-
   //仮想的な生死を返す
   public function IsVirtualLive($id, $strict = false) {
     //憑依されている場合は憑依者の生死を返す

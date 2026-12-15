@@ -49,7 +49,7 @@ final class IndexHTML {
 
     self::OutputMenuLinkHeader(TopPageMessage::MENU_COMMUNICATION);
     self::OutputMenuLinkList(MenuConfig::$list);
-    Text::Output(HTML::GenerateTagFooter('ul'));
+    ListHTML::OutputFooter();
   }
 
   //メニュー外部リンク出力
@@ -62,35 +62,31 @@ final class IndexHTML {
     foreach (MenuConfig::$add_list as $group => $list) {
       self::OutputAddMenuLinkHeader($group);
       self::OutputMenuLinkList($list);
-      Text::Output(HTML::GenerateTagFooter('ul'));
+      ListHTML::OutputFooter();
     }
-    Text::Output(HTML::GenerateTagFooter('ul'));
+    ListHTML::OutputFooter();
   }
 
   //メニューリンクヘッダ出力
   private static function OutputMenuLinkHeader(string $str) {
     DivHTML::Output($str, [HTML::CSS => 'menu']);
-    Text::Output(HTML::GenerateTagHeader('ul'));
+    ListHTML::OutputHeader(line: true);
   }
 
   //メニューリンクリスト出力
   private static function OutputMenuLinkList(array $list) {
-    $tag = 'li';
-    $css = 'menu-link';
+    $attribute = [HTML::CSS => 'menu-link'];
     foreach ($list as $name => $url) {
-      Text::Output('  ' . HTML::GenerateTag($tag, LinkHTML::Generate($url, $name), $css));
+      ListHTML::OutputLi(LinkHTML::Generate($url, $name), $attribute, true, '  ');
     }
   }
 
   //メニュー外部リンクヘッダ出力
   private static function OutputAddMenuLinkHeader(string $str) {
-    $tag  = 'ul';
-    $tag .= HTML::GenerateAttribute('class', 'submenu');
-    $tag .= HTML::GenerateAttribute('onClick', 'fold_menu(this)');
-    Text::Output(HTML::GenerateTagHeader($tag));
+    ListHTML::OutputHeader([HTML::CSS => 'submenu', HTML::ON => 'fold_menu(this)'], true);
 
     $url = LinkHTML::Generate('javascript:void(0)', '▼' . $str);
-    Text::Output('  ' . HTML::GenerateTag('li', $url, 'menu-name'));
+    ListHTML::OutputLi($url, [HTML::CSS => 'menu-name'], true, '  ');
   }
 
   //メイン情報出力
@@ -168,9 +164,11 @@ final class IndexHTML {
       $str = '';
     }
 
-    Text::Printf(self::GetFooter(),
+    DivHTML::OutputHeader([HTML::ID => 'footer'], true);
+    Text::Printf('Powered by %s %s from %s%s',
       ScriptInfo::PACKAGE, ScriptInfo::VERSION, ScriptInfo::DEVELOPER, $str
     );
+    DivHTML::OutputFooter();
     HTML::OutputFooter();
   }
 
@@ -179,15 +177,6 @@ final class IndexHTML {
     return <<<EOF
 <dt>%s : <span>%s</span> : %s ID : %s</dt>
 <dd>%s</dd>
-EOF;
-  }
-
-  //フッタタグ
-  private static function GetFooter() {
-    return <<<EOF
-<div id="footer">
-Powered by %s %s from %s%s
-</div>
 EOF;
   }
 }

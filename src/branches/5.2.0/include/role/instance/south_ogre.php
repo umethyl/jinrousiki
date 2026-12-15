@@ -7,34 +7,9 @@
   ・人狼襲撃無効確率：40%
   ・暗殺反射確率：40%
 */
-RoleLoader::LoadFile('ogre');
-class Role_south_ogre extends Role_ogre {
-  protected function GetOgreResistWolfEatRate() {
-    return 40;
-  }
-
-  public function GetReflectAssassinRate() {
-    return 40;
-  }
-
-  protected function GetOgreReduceDenominator() {
-    return 2;
-  }
-
-  protected function IsOgreLoseCamp($winner) {
-    return $winner != WinCamp::HUMAN;
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
-  }
-
-  protected function OgreWin() {
-    foreach (Position::GetSouth($this->GetID()) as $id) {
-      if (DB::$USER->ById($id)->IsLive()) {
-	return false;
-      }
-    }
-    return true;
+RoleLoader::LoadFile('west_ogre');
+class Role_south_ogre extends RoleAbility_direction_ogre {
+  protected function GetDirectionOgreWinTarget() {
+    return Position::GetSouth($this->GetID());
   }
 }

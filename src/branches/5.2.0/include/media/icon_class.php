@@ -1,6 +1,6 @@
 <?php
 //-- アイコン基底クラス --//
-class Icon {
+final class Icon {
   //パス取得
   public static function GetPath() {
     static $path;

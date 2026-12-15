@@ -8,7 +8,8 @@
   ・人攫い無効：人狼系以外
 */
 RoleLoader::LoadFile('ogre');
-class Role_yaksa extends Role_ogre {
+//-- 夜叉の基礎クラス --//
+abstract class RoleAbility_yaksa extends RoleAbility_ogre {
   protected function GetOgreResistWolfEatRate() {
     return 20;
   }
@@ -21,19 +22,17 @@ class Role_yaksa extends Role_ogre {
     return false === $this->RequireOgreWinDead($user);
   }
 
+  protected function IgnoreOgreLoseSurvive() {
+    return false;
+  }
+}
+
+class Role_yaksa extends RoleAbility_yaksa {
   protected function IsOgreLoseCamp($winner) {
     return $winner == WinCamp::WOLF;
   }
 
-  protected function IgnoreOgreLoseSurvive() {
-    return false;
-  }
-
   protected function RequireOgreWinDead(User $user) {
     return $user->IsMainGroup(CampGroup::WOLF);
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 }

@@ -8,7 +8,18 @@ final class RoleStackVoteKill {
   const ETC	= 'etc';
 }
 
-//-- 定数リスト (Role/ActionDate) --//
+//-- 定数リスト (Role/Action/Type) --//
+final class RoleActionType {
+  const ACTION = 'action';
+  const NOT    = 'not_action';
+  const ADD    = 'add_action';
+
+  public static function GetList() {
+    return [self::ACTION, self::NOT];
+  }
+}
+
+//-- 定数リスト (Role/Action/Date) --//
 final class RoleActionDate {
   const FIRST = 'first';
   const AFTER = 'after';
@@ -46,6 +57,7 @@ final class RoleAbility {
   const PRIEST_JEALOUSY		= 'PRIEST_JEALOUSY_RESULT';
   const MIMIC_WIZARD		= 'MIMIC_WIZARD_RESULT';
   const SPIRITISM_WIZARD	= 'SPIRITISM_WIZARD_RESULT';
+  const SERVANT			= 'SERVANT_RESULT';
   const SERVE_NECROMANCER	= 'SERVE_NECROMANCER_RESULT';
   const SEX_WOLF		= 'SEX_WOLF_RESULT';
   const SHARP_WOLF		= 'SHARP_WOLF_RESULT';

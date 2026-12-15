@@ -8,6 +8,7 @@
 .common       { color: #CC6633; } /* 共有者 */
 .poison       { color: #009966; } /* 埋毒者 */
 .cat          { color: #009966; } /* 猫又 */
+.returner     { color: #00A0A0; } /* 帰還者 */
 .pharmacist   { color: #009966; } /* 薬師 */
 .assassin     { color: #904040; } /* 暗殺者 */
 .mind         { color: #A0A000; } /* さとり */

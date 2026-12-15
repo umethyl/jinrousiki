@@ -7,17 +7,13 @@
   ・人攫い無効：男性以外
 */
 RoleLoader::LoadFile('yaksa');
-class Role_succubus_yaksa extends Role_yaksa {
+class Role_succubus_yaksa extends RoleAbility_yaksa {
   protected function IgnoreSetOgreAssassin(User $user) {
     return false === Sex::IsMale($user);
   }
 
   protected function GetOgreReduceDenominator() {
     return 2;
-  }
-
-  protected function IsOgreLoseCamp($winner) {
-    return false;
   }
 
   protected function RequireOgreWinDead(User $user) {

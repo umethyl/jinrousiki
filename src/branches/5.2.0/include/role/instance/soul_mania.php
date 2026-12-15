@@ -3,6 +3,7 @@
   ◆覚醒者 (soul_mania)
   ○仕様
   ・能力結果：所属陣営 (天狗陣営コピー時)
+  ・霊界非公開：投票前 / コピー成立
   ・コピー：時間差覚醒
   ・変化：上位種
 */
@@ -16,6 +17,25 @@ class Role_soul_mania extends Role_mania {
     if ($this->GetActor()->IsWinCamp(Camp::TENGU)) { //天狗陣営コピー時は所属陣営を通知する
       RoleHTML::OutputResult(RoleAbility::TENGU_CAMP);
     }
+  }
+
+  public function IsCloseCast() {
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy()) {
+	continue;
+      }
+
+      //投票前判定
+      if (DateBorder::One() && $user->IsLive()) {
+	return true;
+      }
+
+      //コピー成立判定
+      if (null !== $user->GetMainRoleTarget()) {
+	return true;
+      }
+    }
+    return false;
   }
 
   protected function GetCopyRole(User $user) {

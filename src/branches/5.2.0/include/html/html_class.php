@@ -5,6 +5,7 @@ final class HTML {
   const ID    = 'id';
   const CSS   = 'class';
   const ALIGN = 'align';
+  const ON    = 'onClick';
 
   //共通タグ生成
   public static function GenerateTag($name, $str, $class = null, $id = null, $align = null) {

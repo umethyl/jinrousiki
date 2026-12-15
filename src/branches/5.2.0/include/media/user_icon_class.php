@@ -1,6 +1,6 @@
 <?php
 //-- ユーザアイコンクラス --//
-class UserIcon {
+final class UserIcon {
   //文字数制限
   public static function GetLengthLimit() {
     $length = UserIconConfig::LENGTH;
