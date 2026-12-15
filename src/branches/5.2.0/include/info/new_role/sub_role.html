@@ -9,17 +9,21 @@
 <a href="#no_last_words_group">筆不精系</a>
 <a href="#mind_read_group">サトラレ系</a>
 <a href="#wisp_group">鬼火系</a>
-<a href="#serve_group">従者支援系</a>
+<a href="#return_group">頭巾系</a>
 </p>
 <p>
+<a href="#serve_group">従者支援系</a>
 <a href="#lovers_group">恋人系</a>
 <a href="#infected_group">感染者系</a>
-<a href="#joker_group">ジョーカー系</a>
-<a href="#death_note_group">デスノート系</a>
+<a href="#possessed_group">憑依系</a>
 <a href="#bad_status_group">悪戯系</a>
 <a href="#gender_status_group">性転換系</a>
+<a href="#joker_group">ジョーカー系</a>
+<a href="#death_note_group">デスノート系</a>
 <a href="#copied_group">元神話マニア系</a>
 <a href="#changed_group">変化系</a>
+</p>
+<p>
 <a href="#other_group">その他</a>
 </p>
 
@@ -1151,6 +1155,7 @@ LW が<a href="#strong_voice">大声</a>・<a href="#strong_voice">小声</a>だ
 とっても理不尽ですね。
 </pre>
 
+
 <h2 id="mind_read_group">サトラレ系 (夜発言公開)</h2>
 <p>
 <a href="#mind_read_rule">基本ルール</a>
@@ -1465,6 +1470,77 @@ LW が<a href="#strong_voice">大声</a>・<a href="#strong_voice">小声</a>だ
 </pre>
 
 
+<h2 id="return_group">頭巾系 (帰還能力)</h2>
+<p>
+<a href="#hood_return">頭巾</a>
+<a href="#suspend_return">仮死</a>
+<a href="#stone_return">殺生石</a>
+</p>
+
+<h3 id="hood_return">頭巾 [Ver. 5.2.0 α6]</h3>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+所持者が死亡時に、付加した<a href="human.php#returner">赤ずきん</a>が蘇生する。
+</pre>
+<h4>発動条件</h4>
+<ol>
+<li>所持者が夜投票開始時点、または判定時に死亡している。</li>
+<li>獲得当日に死亡した場合は無効(翌日以降に発動する)。</li>
+<li><a href="../spec.php#vote_night">判定</a>は蘇生レイヤーの生還能力判定。</li>
+</ol>
+<h4>蘇生能力</h4>
+<ol>
+<li>蘇生実行時、蘇生対象に<a href="sub_role.php#lost_ability">能力喪失</a>を付加する。</li>
+<li>蘇生対象が<a href="sub_role.php#lost_ability">能力喪失</a>している場合は無効。</li>
+<li>蘇生対象が<a href="lovers.php">恋人陣営</a>の場合は無効。</li>
+<li>蘇生対象が<a href="#jammer_ressurect">蘇生妨害</a>の場合は無効。</li>
+<li><a href="../weather.php#weather_no_revive">天候「快晴」</a>時は無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="human.php#returner">赤ずきん</a>・<a href="ability.php#revive">蘇生能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="human.php#returner">赤ずきん</a>用に実装されたサブ役職です。
+襲撃した人狼側に表示されるので、工夫次第では
+蘇生した<a href="human.php#returner">赤ずきん</a>に疑惑を与えることができるかも。
+</pre>
+
+<h3 id="suspend_return">仮死 [Ver. 5.2.0 α6]</h3>
+<h4>[役職表示] 特殊</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+所持者が死亡時に、所持者本人が蘇生する。
+発動条件・蘇生能力は<a href="#hood_return">頭巾</a>と同じ。
+所持者が死亡中で<a href="sub_role.php#lost_ability">能力喪失</a>・<a href="#jammer_ressurect">蘇生妨害</a>が付加されていない時のみ表示される。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="human.php#aspirate_returner">白雪姫</a>・<a href="ability.php#revive">蘇生能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="human.php#aspirate_returner">白雪姫</a>用に実装されたサブ役職です。
+</pre>
+
+<h3 id="stone_return">殺生石 [Ver. 5.2.0 α6]</h3>
+<h4>[役職表示] 表示無し</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+所持者が死亡時に、付加した<a href="fox.php#return_fox">玉藻前</a>が蘇生する。
+発動条件・蘇生能力は<a href="#hood_return">頭巾</a>と同じ。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="fox.php#return_fox">玉藻前</a>・<a href="ability.php#revive">蘇生能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="fox.php#return_fox">玉藻前</a>用に実装されたサブ役職です。
+</pre>
+
+
 <h2 id="serve_group">従者支援系 (従者系専用)</h2>
 <p>
 <a href="#serve_support">従者支援</a>
@@ -1765,6 +1841,191 @@ LW が<a href="#strong_voice">大声</a>・<a href="#strong_voice">小声</a>だ
 </pre>
 
 
+<h2 id="possessed_group">憑依系 (憑依能力)</h2>
+<p>
+<a href="#possessed">憑依</a>
+<a href="#possessed_target">憑依者</a>
+</p>
+
+<h3 id="possessed">憑依 [Ver. 1.4.0 α24]</h3>
+<h4>[役職表示] 表示無し</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+<a href="ability.php#possessed_direct">憑依能力者(直接型)</a>に憑依されている人に付加される。
+</pre>
+<h5>Ver. 1.4.0 β15</h5>
+<pre>
+役職名の表示
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="#possessed_target">憑依者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+憑依システム用に実装されたサブ役職です。
+</pre>
+
+<h3 id="possessed_target">憑依者 [Ver. 1.4.0 α24]</h3>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+<a href="ability.php#possessed_direct">憑依能力者(直接型)</a>が誰かに憑依したら付加される。
+</pre>
+<h5>Ver. 1.4.0 β15</h5>
+<pre>
+役職名の表示
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="#possessed">憑依</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+憑依システム用に実装されたサブ役職です。
+恋人システムの応用で実装されています。
+</pre>
+
+
+<h2 id="bad_status_group">悪戯系 (妖精能力)</h2>
+<p>
+<a href="#bad_status">悪戯</a>
+<a href="#face_status">変装</a>
+<a href="#sweet_status">悲恋</a>
+</p>
+
+<h3 id="bad_status">悪戯 [Ver. 1.4.0 β6]</h3>
+<h4>[役職表示] 表示無し</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+主に<a href="chiroptera.php#fairy_group">妖精</a>が夜の投票時に付加する。
+</pre>
+<h5>Ver. 1.4.0 β15</h5>
+<pre>
+役職名の表示
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="wolf.php#miasma_wolf">戯狼</a>・<a href="chiroptera.php#fairy_group">妖精系</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+悪戯システム用に実装されたサブ役職です。
+主に<a href="chiroptera.php#fairy_group">妖精系</a>で使用されています。
+</pre>
+
+<h3 id="face_status">変装 [Ver. 5.1.0 β3]</h3>
+<h4>[役職表示] 特殊</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+表示された日の自分のアイコンと色が、指定された他の人と同じになる。
+「あなたは変装しています」というシステムメッセージが表示される。
+</pre>
+<h4>仕様</h4>
+<ol>
+<li>同日に複数付与されている場合は、更新するたびにランダムで入れ替わる。</li>
+<li><a href="wolf.php#enchant_mad">狢</a>の能力が発動した場合は色だけが適用される。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="chiroptera.php#shadow_fairy">影妖精</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="chiroptera.php#shadow_fairy">影妖精</a>用に実装されたサブ役職です。
+</pre>
+
+<h3 id="sweet_status">悲恋 [Ver. 1.5.0 β6]</h3>
+<h4>[役職表示] 特殊</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+一日目のみ、付加した<a href="chiroptera.php#sweet_fairy">恋妖精</a>のもう一人の悲恋と<a href="#lovers">恋人</a>であるように表示される。
+二日目以降は恋人表示が消え、二日目のみ、「あなたは恋人と別れました」という
+システムメッセージが表示される。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#lovers">恋人表示役職</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="chiroptera.php#sweet_fairy">恋妖精</a>用に実装されたサブ役職です。
+</pre>
+
+
+<h2 id="gender_status_group">性転換系 (性別変化)</h2>
+<p>
+<a href="#gender_status_rule">基本ルール</a>
+</p>
+<p>
+<a href="#gender_status">性転換</a>
+<a href="#male_status">男性転換</a>
+<a href="#female_status">女性転換</a>
+</p>
+
+<h3 id="gender_status_rule">基本ルール [性別]</h3>
+<ol>
+  <li><a href="ability.php#sex_mage">性別鑑定能力</a>は性転換系の影響を受ける</li>
+  <li>性転換系には全て発動日が設定されている。</li>
+  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>は発動日以降、その性別に変化する。</li>
+  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>の発動判定は元の性別の影響を受けない。<br>
+例) 男性に<a href="#male_status">男性転換</a>が付与されても男性となる。
+</li>
+  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>は後発の付与で上書きされる。<br>
+例) <a href="#male_status">男性転換</a>状態の後に<a href="#female_status">女性転換</a>が付与された場合は上書きされて、女性になる。</li>
+  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>は同日に付与されない。</li>
+  <li><a href="#gender_status">性転換</a>は発動日限定で有効となり、性別が男女反転する。</li>
+  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>が発動中に<a href="#gender_status">性転換</a>が発動した場合はその状態からさらに反転する。</li>
+</ol>
+
+<h3 id="gender_status">性転換 [Ver. 4.1.0 α1]</h3>
+<h4>[役職表示] 発動日限定</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+表示された日の性別が男女反転する。
+<a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>が発動中の場合はその状態からさらに反転する。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="chiroptera.php#gender_fairy">転妖精</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+性転換の天候を実装しようと思いついてベースとなる妖精用に実装しました。
+</pre>
+
+<h3 id="male_status">男性転換 [Ver. 4.1.0 α1]</h3>
+<h4>[役職表示] 発動状態限定</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+性別が男性に変化する。
+<a href="#female_status">女性転換</a>で上書きされた場合は無効化される。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#sex_exchange">性別能力者 (転換能力者)</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+性転換のシステム用に実装されたサブ役職です。
+</pre>
+
+<h3 id="female_status">女性転換 [Ver. 4.1.0 α1]</h3>
+<h4>[役職表示] 発動状態限定</h4>
+<h4>[配役制限] 役職付加専用</h4>
+<pre>
+性別が女性に変化する。
+<a href="#male_status">男性転換</a>で上書きされた場合は無効化される。
+</pre>
+<h4>関連役職</h4>
+<pre>
+<a href="ability.php#sex_exchange">性別能力者 (転換能力者)</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#male_status">男性転換</a>の女性バージョンです。
+</pre>
+
+
 <h2 id="joker_group">ジョーカー系 (特殊勝利条件)</h2>
 <p>
 <a href="#joker">ジョーカー</a>
@@ -1938,6 +2199,7 @@ B：「恋人陣営の勝利」
 <a href="lovers.php">キューピッド</a>から見た自分の<a href="#lovers">恋人</a>や、<a href="mania.php#unknown_mania_group">鵺</a>から見たコピー先に相当します。
 </pre>
 
+
 <h2 id="death_note_group">デスノート系 (特殊暗殺)</h2>
 <p>
 <a href="#death_note">デスノート</a>
@@ -1985,146 +2247,6 @@ B：「恋人陣営の勝利」
 <h4>[作成者からのコメント]</h4>
 <pre>
 <a href="human.php#select_assassin">おしら様</a>用に実装されたサブ役職です。
-</pre>
-
-
-<h2 id="bad_status_group">悪戯系 (妖精能力)</h2>
-<p>
-<a href="#bad_status">悪戯</a>
-<a href="#face_status">変装</a>
-<a href="#sweet_status">悲恋</a>
-</p>
-
-<h3 id="bad_status">悪戯 [Ver. 1.4.0 β6]</h3>
-<h4>[役職表示] 表示無し</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-主に<a href="chiroptera.php#fairy_group">妖精</a>が夜の投票時に付加する。
-</pre>
-<h5>Ver. 1.4.0 β15</h5>
-<pre>
-役職名の表示
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="wolf.php#miasma_wolf">戯狼</a>・<a href="chiroptera.php#fairy_group">妖精系</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-悪戯システム用に実装されたサブ役職です。
-主に<a href="chiroptera.php#fairy_group">妖精系</a>で使用されています。
-</pre>
-
-<h3 id="face_status">変装 [Ver. 5.1.0 β3]</h3>
-<h4>[役職表示] 特殊</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-表示された日の自分のアイコンと色が、指定された他の人と同じになる。
-「あなたは変装しています」というシステムメッセージが表示される。
-</pre>
-<h4>仕様</h4>
-<ol>
-<li>同日に複数付与されている場合は、更新するたびにランダムで入れ替わる。</li>
-<li><a href="wolf.php#enchant_mad">狢</a>の能力が発動した場合は色だけが適用される。</li>
-</ol>
-<h4>関連役職</h4>
-<pre>
-<a href="chiroptera.php#shadow_fairy">影妖精</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-<a href="chiroptera.php#shadow_fairy">影妖精</a>用に実装されたサブ役職です。
-</pre>
-
-<h3 id="sweet_status">悲恋 [Ver. 1.5.0 β6]</h3>
-<h4>[役職表示] 特殊</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-一日目のみ、付加した<a href="chiroptera.php#sweet_fairy">恋妖精</a>のもう一人の悲恋と<a href="#lovers">恋人</a>であるように表示される。
-二日目以降は恋人表示が消え、二日目のみ、「あなたは恋人と別れました」という
-システムメッセージが表示される。
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="ability.php#lovers">恋人表示役職</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-<a href="chiroptera.php#sweet_fairy">恋妖精</a>用に実装されたサブ役職です。
-</pre>
-
-
-<h2 id="gender_status_group">性転換系 (性別変化)</h2>
-<p>
-<a href="#gender_status_rule">基本ルール</a>
-</p>
-<p>
-<a href="#gender_status">性転換</a>
-<a href="#male_status">男性転換</a>
-<a href="#female_status">女性転換</a>
-</p>
-
-<h3 id="gender_status_rule">基本ルール [性別]</h3>
-<ol>
-  <li><a href="ability.php#sex_mage">性別鑑定能力</a>は性転換系の影響を受ける</li>
-  <li>性転換系には全て発動日が設定されている。</li>
-  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>は発動日以降、その性別に変化する。</li>
-  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>の発動判定は元の性別の影響を受けない。<br>
-例) 男性に<a href="#male_status">男性転換</a>が付与されても男性となる。
-</li>
-  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>は後発の付与で上書きされる。<br>
-例) <a href="#male_status">男性転換</a>状態の後に<a href="#female_status">女性転換</a>が付与された場合は上書きされて、女性になる。</li>
-  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>は同日に付与されない。</li>
-  <li><a href="#gender_status">性転換</a>は発動日限定で有効となり、性別が男女反転する。</li>
-  <li><a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>が発動中に<a href="#gender_status">性転換</a>が発動した場合はその状態からさらに反転する。</li>
-</ol>
-
-<h3 id="gender_status">性転換 [Ver. 4.1.0 α1]</h3>
-<h4>[役職表示] 発動日限定</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-表示された日の性別が男女反転する。
-<a href="#male_status">男性転換</a>・<a href="#female_status">女性転換</a>が発動中の場合はその状態からさらに反転する。
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="chiroptera.php#gender_fairy">転妖精</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-性転換の天候を実装しようと思いついてベースとなる妖精用に実装しました。
-</pre>
-
-<h3 id="male_status">男性転換 [Ver. 4.1.0 α1]</h3>
-<h4>[役職表示] 発動状態限定</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-性別が男性に変化する。
-<a href="#female_status">女性転換</a>で上書きされた場合は無効化される。
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="ability.php#sex_exchange">性別能力者 (転換能力者)</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-性転換のシステム用に実装されたサブ役職です。
-</pre>
-
-<h3 id="female_status">女性転換 [Ver. 4.1.0 α1]</h3>
-<h4>[役職表示] 発動状態限定</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-性別が女性に変化する。
-<a href="#male_status">男性転換</a>で上書きされた場合は無効化される。
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="ability.php#sex_exchange">性別能力者 (転換能力者)</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-<a href="#male_status">男性転換</a>の女性バージョンです。
 </pre>
 
 
@@ -2287,8 +2409,6 @@ B：「恋人陣営の勝利」
 
 <h2 id="other_group">その他 (未分類)</h2>
 <p>
-<a href="#possessed_target">憑依者</a>
-<a href="#possessed">憑依</a>
 <a href="#lost_fang">抜牙</a>
 <a href="#protected">庇護者</a>
 <a href="#penetration">護衛貫通</a>
@@ -2298,44 +2418,6 @@ B：「恋人陣営の勝利」
 <a href="#lost_ability">能力喪失</a>
 <a href="#muster_ability">能力発現</a>
 </p>
-
-<h3 id="possessed_target">憑依者 [Ver. 1.4.0 α24]</h3>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-<a href="ability.php#possessed_direct">憑依能力者(直接型)</a>が誰かに憑依したら付加される。
-</pre>
-<h5>Ver. 1.4.0 β15</h5>
-<pre>
-役職名の表示
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="#possessed">憑依</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-憑依システム用に実装されたサブ役職です。
-恋人システムの応用で実装されています。
-</pre>
-
-<h3 id="possessed">憑依 [Ver. 1.4.0 α24]</h3>
-<h4>[役職表示] 表示無し</h4>
-<h4>[配役制限] 役職付加専用</h4>
-<pre>
-<a href="ability.php#possessed_direct">憑依能力者(直接型)</a>に憑依されている人に付加される。
-</pre>
-<h5>Ver. 1.4.0 β15</h5>
-<pre>
-役職名の表示
-</pre>
-<h4>関連役職</h4>
-<pre>
-<a href="#possessed_target">憑依者</a>
-</pre>
-<h4>[作成者からのコメント]</h4>
-<pre>
-憑依システム用に実装されたサブ役職です。
-</pre>
 
 <h3 id="lost_fang">抜牙 [Ver. 5.2.0 α4]</h3>
 <h4>[役職表示] 常時表示</h4>
@@ -2406,6 +2488,7 @@ B：「恋人陣営の勝利」
 <h3 id="aspirator">吸毒者 [Ver. 2.2.0 α7]</h3>
 <h4>[役職表示] 常時表示</h4>
 <h4>[配役制限] 役職付加専用</h4>
+<h4>[耐性] 処刑毒：誘引</h4>
 <pre>
 処刑時の毒中り候補になった場合、優先的に中る。
 </pre>
@@ -2415,7 +2498,7 @@ B：「恋人陣営の勝利」
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="duelist.php#plumage_patron">鬼車鳥</a>・<a href="ability.php#resist_poison">毒耐性能力者</a>
+<a href="duelist.php#plumage_patron">鬼車鳥</a>・<a href="ability.php#resist_poison">毒耐性能力者</a>・<a href="ability.php#aspirate_poison">毒誘引能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>

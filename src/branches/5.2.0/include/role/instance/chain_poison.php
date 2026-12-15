@@ -23,12 +23,12 @@ class Role_chain_poison extends Role_poison {
     $aspirator = [];
     foreach (DB::$USER->SearchLive(true) as $id => $uname) { //生存者から常時対象外の役職を除く
       $target = DB::$USER->ByReal($id);
-      if (RoleUser::Avoid($target, true)) {
+      if ($this->AvoidPoison($target)) {
 	continue;
       }
 
       $stack[] = $target->id;
-      if ($target->IsRole('aspirator')) {
+      if ($target->IsRole(RoleFilterData::$aspirate_poison)) {
 	$aspirator[] = $target->id;
       }
     }
@@ -59,15 +59,17 @@ class Role_chain_poison extends Role_poison {
       //-- 毒発動処理 --//
       foreach ($target_stack as $id) {
 	$target = DB::$USER->ByReal($id);
-	if ($target->IsActive('resist_wolf')) { //抗毒判定
-	  $target->LostAbility();
+	if (RoleVote::ResistVoteKillPoison($target)) { //抗毒判定
 	  $stack[] = $id; //対象者に再登録
-	  if ($target->IsRole('aspirator')) {
+	  if ($target->IsRole(RoleFilterData::$aspirate_poison)) {
 	    $aspirator[] = $id;
 	  }
 	  continue;
 	}
-	DB::$USER->Kill($id, DeadReason::POISON_DEAD); //死亡処理
+
+	//死亡処理
+	RoleManager::Stack()->Add(VoteDayElement::POISON_DEAD, $id);
+	DB::$USER->Kill($id, DeadReason::POISON_DEAD);
 
 	if ($target->IsRole($this->role)) { //連鎖判定
 	  if (false === $this->IsDetox($target->GetVirtual())) { //解毒判定

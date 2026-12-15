@@ -117,12 +117,12 @@ abstract class Role extends stdClass {
   //プロパティ呼び出し
   public function __get($name) {
     switch ($name) {
-    case 'action':
-    case 'not_action':
+    case RoleActionType::ACTION:
+    case RoleActionType::NOT:
       $this->$name = $this->GetAction($name);
       return;
 
-    case 'add_action':
+    case RoleActionType::ADD:
     case 'submit':
     case 'not_submit':
     case 'add_submit':
@@ -593,10 +593,10 @@ abstract class Role extends stdClass {
       }
     }
     if (isset($this->not_action) && $this->DisableNotAction()) {
-      $this->SetStack(null, 'not_action');
+      $this->SetStack(null, RoleActionType::NOT);
     }
     if (isset($this->add_action) && $this->DisableAddAction()) {
-      $this->SetStack(null, 'add_action');
+      $this->SetStack(null, RoleActionType::ADD);
     }
     $this->SetVoteNightFilter();
   }

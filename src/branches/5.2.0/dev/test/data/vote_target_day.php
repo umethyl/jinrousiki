@@ -65,7 +65,7 @@ if (VoteTestRoom::DUEL) {
     //['id' => 25, RequestDataVote::TARGET =>  3],
     ['id' => 25, RequestDataVote::TARGET => 29],
     //['id' => 26, RequestDataVote::TARGET => 12],
-    ['id' => 27, RequestDataVote::TARGET =>  6],
+    ['id' => 27, RequestDataVote::TARGET => 11],
     ['id' => 28, RequestDataVote::TARGET => 32],
     ['id' => 29, RequestDataVote::TARGET => 11],
     ['id' => 30, RequestDataVote::TARGET => 32],

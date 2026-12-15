@@ -7,7 +7,7 @@
 RoleLoader::LoadFile('critical_mad');
 class Role_amaze_mad extends Role_critical_mad {
   public function VoteKillAction() {
-    foreach ($this->GetStack() as $uname => $target_uname) {
+    foreach ($this->GetStack(fill: true) as $uname => $target_uname) {
       if ($this->IsVoteKill($target_uname)) {
 	DB::$ROOM->StoreEvent(DB::$ROOM->date, DeadReason::BLIND_VOTE);
 	DB::$ROOM->StoreEvent(DB::$ROOM->date, DeadReason::BLIND_VOTE, 1);

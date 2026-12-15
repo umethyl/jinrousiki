@@ -10,7 +10,7 @@
 
 /* USER */
 //Text::p(DB::$USER->GetRole(), '◆ROOM/Role');
-//Text::v(DB::$USER->IsOpenCast(), '◆OpenCast');
+//Text::v(DB::$ROOM->IsOpenCast(), '◆OpenCast');
 //foreach (DB::$USER->Get() as $user) {
 //  Text::p($user->Stack(), "◆{$user->uname} [{$user->main_role}]");
 //}

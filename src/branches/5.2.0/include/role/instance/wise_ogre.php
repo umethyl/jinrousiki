@@ -8,7 +8,7 @@
   ・暗殺反射確率：40%
 */
 RoleLoader::LoadFile('ogre');
-class Role_wise_ogre extends Role_ogre {
+class Role_wise_ogre extends RoleAbility_ogre {
   public $mix_in = ['common'];
 
   protected function GetOgreResistWolfEatRate() {
@@ -29,9 +29,5 @@ class Role_wise_ogre extends Role_ogre {
 
   protected function RequireOgreWinDead(User $user) {
     return $user->IsMainGroup(CampGroup::COMMON, CampGroup::WOLF, CampGroup::FOX);
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 }

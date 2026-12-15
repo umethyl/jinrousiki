@@ -251,7 +251,7 @@ abstract class GamePlayView extends stdClass {
       GamePlayHTML::OutputSuddenDeathAnnounce($this->CountNoVoted());
     }
 
-    if (DB::$SELF->IsDead() && false === DB::$ROOM->IsOpenCast()) {
+    if (DB::$SELF->IsDead() && DB::$ROOM->IsCloseCast()) {
       GameHTML::OutputVoteAnnounce(GameMessage::CLOSE_CAST);
     }
     DivHTML::OutputFooter();

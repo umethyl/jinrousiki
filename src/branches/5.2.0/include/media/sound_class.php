@@ -1,6 +1,6 @@
 <?php
 //-- 音源処理クラス --//
-class Sound {
+final class Sound {
   const PATH = '%s/%s/%s.%s';
 
   //ファイルパス取得

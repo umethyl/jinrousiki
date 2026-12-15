@@ -9,7 +9,7 @@
   ・毒：人外カウント or 鬼陣営
 */
 RoleLoader::LoadFile('ogre');
-class Role_poison_ogre extends Role_ogre {
+class Role_poison_ogre extends RoleAbility_ogre {
   public $mix_in = ['poison'];
 
   protected function IsPoisonTarget(User $user) {
@@ -34,10 +34,6 @@ class Role_poison_ogre extends Role_ogre {
 
   protected function IsOgreLoseLive() {
     return false;
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 
   protected function OgreWin() {

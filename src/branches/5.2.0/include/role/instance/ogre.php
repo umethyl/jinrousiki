@@ -8,7 +8,8 @@
   ・人狼襲撃無効確率：30%
   ・暗殺反射確率：30%
 */
-class Role_ogre extends Role {
+//-- 鬼の基礎クラス --//
+abstract class RoleAbility_ogre extends Role {
   public $action     = VoteAction::OGRE;
   public $not_action = VoteAction::NOT_OGRE;
 
@@ -140,7 +141,6 @@ class Role_ogre extends Role {
   }
 
   //鬼陣営勝敗判定 (勝利確定陣営)
-  /* 鬼は人狼陣営勝利で実質勝利確定となるが、基本種であることも加味してここでは判定を入れない */
   protected function IsOgreWinCamp($winner) {
     return false;
   }
@@ -195,16 +195,26 @@ class Role_ogre extends Role {
 
   //鬼陣営勝敗判定スキップ (敗北確定全滅者)
   protected function IgnoreOgreLoseAllDead() {
-    return false;
+    return true;
   }
 
   //鬼陣営勝敗判定対象者 (敗北確定全滅者)
   protected function RequireOgreWinSurvive(User $user) {
-    return $user->IsMainGroup(CampGroup::WOLF);
+    return false;
   }
 
   //鬼陣営勝敗判定 (鬼陣営個別)
   protected function OgreWin() {
     return true;
+  }
+}
+
+class Role_ogre extends RoleAbility_ogre {
+  protected function IgnoreOgreLoseAllDead() {
+    return false;
+  }
+
+  protected function RequireOgreWinSurvive(User $user) {
+    return $user->IsMainGroup(CampGroup::WOLF);
   }
 }

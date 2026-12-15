@@ -551,8 +551,17 @@ final class VoteDay extends VoteBase {
     if (RoleVote::ResistVoteKillPoison($user)) { //抗毒判定
       return;
     }
-    DB::$USER->Kill($user->id, DeadReason::POISON_DEAD); //死亡処理
-    RoleVote::ChainPoison($user); //連毒
+
+    //毒死処理
+    RoleManager::Stack()->Set(VoteDayElement::POISON_DEAD, [$user->id]);
+    DB::$USER->Kill($user->id, DeadReason::POISON_DEAD);
+
+    //連毒処理
+    RoleVote::ChainPoison($user);
+
+    //処刑毒死カウンター
+    RoleVote::VoteKillPoisonDeadCounter();
+    RoleManager::Stack()->Clear(VoteDayElement::POISON_DEAD);
   }
 
   //ショック死処理
@@ -665,13 +674,13 @@ final class VoteNight extends VoteBase {
 
   protected static function Load() {
     self::Stack()->Set('filter', self::GetFilter());
-    self::Stack()->Set('not_action', false);
+    self::Stack()->Set(RoleActionType::NOT, false);
     self::ValidateTarget();
     //self::Stack()->p('filter', '◆Filter');
   }
 
   protected static function Vote() {
-    if (self::Stack()->Get('not_action')) { //投票キャンセルタイプは何もしない
+    if (self::Stack()->Get(RoleActionType::NOT)) { //投票キャンセルタイプは何もしない
       if (false === DB::$SELF->Vote(RQ::Fetch()->situation)) {
 	VoteHTML::OutputResult(VoteMessage::DB_ERROR);
       }
@@ -835,9 +844,10 @@ final class VoteNight extends VoteBase {
       self::FilterReverseResurrect();
 
       //-- 蘇生レイヤー --//
-      if (false === DB::$ROOM->IsOpenCast()) {
+      if (DB::$ROOM->IsCloseCast()) {
 	self::LoadGrave();
 	self::FilterRevive();
+	self::FilterReviveReturn();
       }
       self::FilterRiote();
 
@@ -903,12 +913,12 @@ final class VoteNight extends VoteBase {
       HTML::OutputUnusableError();
     } elseif (empty(RQ::Fetch()->situation)) {
       VoteHTML::OutputResult(VoteMessage::VOTE_NIGHT_EMPTY);
-    } elseif (RQ::Fetch()->situation == RoleManager::Stack()->Get('not_action')) {
-      self::Stack()->Set('not_action', true);
-    } elseif (RQ::Fetch()->situation != RoleManager::Stack()->Get('action')) {
+    } elseif (RQ::Fetch()->situation == RoleManager::Stack()->Get(RoleActionType::NOT)) {
+      self::Stack()->Set(RoleActionType::NOT, true);
+    } elseif (RQ::Fetch()->situation != RoleManager::Stack()->Get(RoleActionType::ACTION)) {
       VoteHTML::OutputResult(VoteMessage::INVALID_VOTE_NIGHT);
     } else {
-      $add_action = RoleManager::Stack()->Get('add_action');
+      $add_action = RoleManager::Stack()->Get(RoleActionType::ADD);
       if (RQ::Fetch()->add_action && isset($add_action)) {
 	RQ::Set(RequestDataVote::SITUATION, $add_action);
       }
@@ -1075,15 +1085,7 @@ final class VoteNight extends VoteBase {
   private static function LoadTrap() {
     $vote_data = RoleManager::GetVoteData();
     RoleVote::FilterNightSet($vote_data[VoteAction::TRAP], 'SetTrap'); //設置処理
-
-    $role = 'trap_wolf'; //狡狼の自動設置処理 (無効天候あり)
-    if (DateBorder::Third() && EventManager::EnableTrap() && DB::$USER->IsAppear($role)) {
-      foreach (DB::$USER->GetRoleUser($role) as $user) {
-	if ($user->IsLive()) {
-	  RoleLoader::LoadMain($user)->SetAutoTrap();
-	}
-      }
-    }
+    self::LoadAutoTrap();
 
     if (RoleManager::Stack()->Exists(RoleVoteTarget::TRAP)) {
       RoleLoader::Load('trap_mad');
@@ -1095,6 +1097,23 @@ final class VoteNight extends VoteBase {
     //RoleManager::Stack()->p(RoleVoteTarget::SNOW_TRAP,  '◆Target [snow_trap]');
     //RoleManager::Stack()->p(RoleVoteSuccess::TRAPPED,   '◆Trap [trap]');
     //RoleManager::Stack()->p(RoleVoteSuccess::FROSTBITE, '◆Trap [frostbite]');
+  }
+
+  //罠能力者(自動設置型)の情報収集
+  private static function LoadAutoTrap() {
+    if (DateBorder::PreThree() || EventManager::DisableTrap()) { //天候判定
+      return;
+    }
+
+    foreach (RoleFilterData::$auto_trap as $role) {
+      if (DB::$USER->IsAppear($role)) {
+	foreach (DB::$USER->GetRoleUser($role) as $user) {
+	  if ($user->IsLive()) {
+	    RoleLoader::LoadMain($user)->SetAutoTrap();
+	  }
+	}
+      }
+    }
   }
 
   //護衛能力者の情報収集
@@ -1499,6 +1518,19 @@ final class VoteNight extends VoteBase {
 	  continue;
 	}
 	RoleLoader::LoadMain($user)->ReviveCancelAction();
+      }
+    }
+  }
+
+  //生還能力者の処理
+  private static function FilterReviveReturn() {
+    if (DB::$ROOM->IsEvent('no_revive')) { //快晴なら無効
+      return;
+    }
+
+    foreach (RoleFilterData::$revive_return as $role) {
+      foreach (DB::$USER->GetRoleUser($role) as $user) {
+	RoleLoader::Load($role)->ReviveReturn($user);
       }
     }
   }

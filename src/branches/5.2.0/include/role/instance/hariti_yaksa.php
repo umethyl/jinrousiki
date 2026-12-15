@@ -6,7 +6,7 @@
   ・人攫い成功率低下：1/2
 */
 RoleLoader::LoadFile('yaksa');
-class Role_hariti_yaksa extends Role_yaksa {
+class Role_hariti_yaksa extends RoleAbility_yaksa {
   protected function GetOgreReduceDenominator() {
     return 2;
   }

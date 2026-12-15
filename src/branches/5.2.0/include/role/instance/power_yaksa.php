@@ -9,7 +9,7 @@
   ・暗殺反射確率：30%
 */
 RoleLoader::LoadFile('yaksa');
-class Role_power_yaksa extends Role_yaksa {
+class Role_power_yaksa extends RoleAbility_yaksa {
   protected function GetOgreResistWolfEatRate() {
     return 30;
   }
@@ -24,10 +24,6 @@ class Role_power_yaksa extends Role_yaksa {
 
   protected function GetOgreReduceNumerator() {
     return 3;
-  }
-
-  protected function IsOgreLoseCamp($winner) {
-    return false;
   }
 
   protected function IgnoreOgreLoseSurvive() {

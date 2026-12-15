@@ -2,7 +2,8 @@
 /*
   ◆薬師 (pharmacist)
   ○仕様
-  ・能力結果：毒鑑定/解毒
+  ・能力結果：鑑定/解毒
+  ・薬師鑑定能力：毒鑑定
   ・毒能力鑑定/解毒
 */
 class Role_pharmacist extends Role {
@@ -23,9 +24,14 @@ class Role_pharmacist extends Role {
 	continue;
       }
 
-      $str = $this->DistinguishPoison(DB::$USER->ByRealUname($target_uname));
+      $str = $this->DistinguishPharmacist(DB::$USER->ByRealUname($target_uname));
       $this->AddStackName($str, 'pharmacist_result', $uname);
     }
+  }
+
+  //薬師鑑定能力
+  protected function DistinguishPharmacist(User $user) {
+    return $this->DistinguishPoison($user);
   }
 
   //毒能力鑑定

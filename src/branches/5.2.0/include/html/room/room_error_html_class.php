@@ -58,10 +58,10 @@ final class RoomErrorHTML {
 
   //エラーの説明リストを生成
   private static function GenerateList(array $list) {
-    $result = Text::LineFeed('<ul>');
+    $result = ListHTML::Header(line: true);
     foreach ($list as $str) {
-      $result .= Text::Format('<li>%s</li>', $str);
+      $result .= ListHTML::Li($str, line: true);
     }
-    return Text::LineFeed($result . '</ul>');
+    return $result . ListHTML::Footer();
   }
 }

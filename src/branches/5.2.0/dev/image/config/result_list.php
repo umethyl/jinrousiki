@@ -6,8 +6,8 @@ class ResultList extends RoleMessageList {
   public $result_elder = ['message' => "さんは|長老|でした", 'type' => 'result_human'];
   public $result_scripter = ['message' => "さんは|執筆者|でした", 'type' => 'result_human'];
   public $result_eccentricer = ['message' => "さんは|傾奇者|でした", 'type' => 'result_human'];
-  public $result_tough = ['message' => "さんは|益荒男|でした", 'type' => 'result_human'];
   public $result_prince = ['message' => "さんは|ろくろ首|でした", 'type' => 'result_human'];
+  public $result_tough = ['message' => "さんは|益荒男|でした", 'type' => 'result_human'];
   public $result_scarlet_peach = ['message' => "さんは|桃娘|でした", 'type' => 'result_human'];
   public $result_suspect = ['message' => "さんは|不審者|でした", 'type' => 'result_human'];
   public $result_unconscious = ['message' => "さんは|無意識|でした", 'type' => 'result_human'];
@@ -31,6 +31,7 @@ class ResultList extends RoleMessageList {
   public $result_yama_necromancer = ['message' => "さんは|閻魔|でした", 'type' => 'result_necromancer'];
   public $result_dummy_necromancer = ['message' => "さんは|夢枕人|でした", 'type' => 'result_necromancer'];
   public $result_medium = ['message' => "さんは|巫女|でした", 'delimiter' => ['|' => 'medium']];
+  public $result_purify_medium = ['message' => "さんは|祓魔師|でした", 'type' => 'result_medium'];
   public $result_bacchus_medium = ['message' => "さんは|神主|でした", 'type' => 'result_medium'];
   public $result_seal_medium = ['message' => "さんは|封印師|でした", 'type' => 'result_medium'];
   public $result_revive_medium = ['message' => "さんは|風祝|でした", 'type' => 'result_medium'];
@@ -43,7 +44,6 @@ class ResultList extends RoleMessageList {
   public $result_crisis_priest = ['message' => "さんは|預言者|でした", 'type' => 'result_priest'];
   public $result_widow_priest = ['message' => "さんは|未亡人|でした", 'type' => 'result_priest'];
   public $result_holy_priest = ['message' => "さんは|聖徳道士|でした", 'type' => 'result_priest'];
-  public $result_revive_priest = ['message' => "さんは|天人|でした", 'type' => 'result_priest'];
   public $result_border_priest = ['message' => "さんは|境界師|でした", 'type' => 'result_priest'];
   public $result_dummy_priest = ['message' => "さんは|夢司祭|でした", 'type' => 'result_priest'];
   public $result_guard = ['message' => "さんは|狩人|でした", 'delimiter' => ['|' => 'guard']];
@@ -67,6 +67,7 @@ class ResultList extends RoleMessageList {
   public $result_trap_common = ['message' => "さんは|策士|でした", 'type' => 'result_common'];
   public $result_sacrifice_common = ['message' => "さんは|首領|でした", 'type' => 'result_common'];
   public $result_ghost_common = ['message' => "さんは|亡霊嬢|でした", 'type' => 'result_common'];
+  public $result_involve_common = ['message' => "さんは|龍神|でした", 'type' => 'result_common'];
   public $result_spell_common = ['message' => "さんは|葛の葉|でした", 'type' => 'result_common'];
   public $result_critical_common = ['message' => "さんは|暴君|でした", 'type' => 'result_common'];
   public $result_hermit_common = ['message' => "さんは|隠者|でした", 'type' => 'result_common'];
@@ -85,8 +86,14 @@ class ResultList extends RoleMessageList {
   public $result_missfire_cat = ['message' => "さんは|常世神|でした", 'type' => 'result_poison_cat'];
   public $result_fetish_cat = ['message' => "さんは|呪物遣い|でした", 'type' => 'result_poison_cat'];
   public $result_eclipse_cat = ['message' => "さんは|蝕仙狸|でした", 'type' => 'result_poison_cat'];
+  public $result_returner = ['message' => "さんは|帰還者|でした", 'delimiter' => ['|' => 'returner']];
+  public $result_hood_returner = ['message' => "さんは|赤ずきん|でした", 'type' => 'result_returner'];
+  public $result_aspirate_returner = ['message' => "さんは|白雪姫|でした", 'type' => 'result_returner'];
+  public $result_revive_priest = ['message' => "さんは|天人|でした", 'type' => 'result_returner'];
+  public $result_dummy_returner = ['message' => "さんは|夢還人|でした", 'type' => 'result_returner'];
   public $result_pharmacist = ['message' => "さんは|薬師|でした", 'type' => 'result_poison'];
   public $result_cure_pharmacist = ['message' => "さんは|河童|でした", 'type' => 'result_pharmacist'];
+  public $result_psycho_pharmacist = ['message' => "さんは|庭渡神|でした", 'type' => 'result_pharmacist'];
   public $result_revive_pharmacist = ['message' => "さんは|仙人|でした", 'type' => 'result_pharmacist'];
   public $result_alchemy_pharmacist = ['message' => "さんは|錬金術師|でした", 'type' => 'result_pharmacist'];
   public $result_centaurus_pharmacist = ['message' => "さんは|人馬|でした", 'type' => 'result_pharmacist'];
@@ -230,6 +237,7 @@ class ResultList extends RoleMessageList {
   public $result_snow_trap_mad = ['message' => "さんは|雪女|でした", 'type' => 'result_mad'];
   public $result_corpse_courier_mad = ['message' => "さんは|火車|でした", 'type' => 'result_mad'];
   public $result_amaze_mad = ['message' => "さんは|傘化け|でした", 'type' => 'result_mad'];
+  public $result_decieve_mad = ['message' => "さんは|鉄鼠|でした", 'type' => 'result_mad'];
   public $result_agitate_mad = ['message' => "さんは|扇動者|でした", 'type' => 'result_mad'];
   public $result_miasma_mad = ['message' => "さんは|土蜘蛛|でした", 'type' => 'result_mad'];
   public $result_critical_mad = ['message' => "さんは|釣瓶落とし|でした", 'type' => 'result_mad'];
@@ -246,6 +254,7 @@ class ResultList extends RoleMessageList {
   public $result_tiger_fox = ['message' => "さんは|虎狐|でした", 'type' => 'result_fox'];
   public $result_gold_fox = ['message' => "さんは|金狐|でした", 'type' => 'result_fox'];
   public $result_phantom_fox = ['message' => "さんは|幻狐|でした", 'type' => 'result_fox'];
+  public $result_return_fox = ['message' => "さんは|玉藻前|でした", 'type' => 'result_fox'];
   public $result_sweet_fox = ['message' => "さんは|局狐|でした", 'type' => 'result_fox'];
   public $result_purple_fox = ['message' => "さんは|紫狐|でした", 'type' => 'result_fox'];
   public $result_snow_fox = ['message' => "さんは|雪狐|でした", 'type' => 'result_fox'];
@@ -352,13 +361,15 @@ class ResultList extends RoleMessageList {
   public $result_indigo_ogre = ['message' => "さんは|後鬼|でした", 'type' => 'result_ogre'];
   public $result_cow_ogre = ['message' => "さんは|牛頭鬼|でした", 'type' => 'result_ogre'];
   public $result_horse_ogre = ['message' => "さんは|馬頭鬼|でした", 'type' => 'result_ogre'];
-  public $result_poison_ogre = ['message' => "さんは|榊鬼|でした", 'type' => 'result_ogre'];
   public $result_west_ogre = ['message' => "さんは|金鬼|でした", 'type' => 'result_ogre'];
   public $result_east_ogre = ['message' => "さんは|風鬼|でした", 'type' => 'result_ogre'];
   public $result_north_ogre = ['message' => "さんは|水鬼|でした", 'type' => 'result_ogre'];
   public $result_south_ogre = ['message' => "さんは|隠行鬼|でした", 'type' => 'result_ogre'];
   public $result_incubus_ogre = ['message' => "さんは|般若|でした", 'type' => 'result_ogre'];
+  public $result_mountain_ogre = ['message' => "さんは|山姥|でした", 'type' => 'result_ogre'];
   public $result_wise_ogre = ['message' => "さんは|夜行鬼|でした", 'type' => 'result_ogre'];
+  public $result_elder_ogre = ['message' => "さんは|元興寺|でした", 'type' => 'result_ogre'];
+  public $result_poison_ogre = ['message' => "さんは|榊鬼|でした", 'type' => 'result_ogre'];
   public $result_collector_ogre = ['message' => "さんは|蒐集鬼|でした", 'type' => 'result_ogre'];
   public $result_power_ogre = ['message' => "さんは|星熊童子|でした", 'type' => 'result_ogre'];
   public $result_revive_ogre = ['message' => "さんは|茨木童子|でした", 'type' => 'result_ogre'];
@@ -387,6 +398,7 @@ class ResultList extends RoleMessageList {
   public $result_trick_avenger = ['message' => "さんは|窮奇|でした", 'type' => 'result_avenger'];
   public $result_foughten_avenger = ['message' => "さんは|落ち武者|でした", 'type' => 'result_avenger'];
   public $result_revive_avenger = ['message' => "さんは|夜刀神|でした", 'type' => 'result_avenger'];
+  public $result_trap_avenger = ['message' => "さんは|猪笹王|でした", 'type' => 'result_avenger'];
   public $result_cute_avenger = ['message' => "さんは|草履大将|でした", 'type' => 'result_avenger'];
   public $result_patron = ['message' => "さんは|後援者|でした", 'type' => 'duelist'];
   public $result_soul_patron = ['message' => "さんは|家神|でした", 'type' => 'result_patron'];
@@ -449,6 +461,8 @@ class ResultList extends RoleMessageList {
   public $result_embalm_reposeful = ['message' => "さんの死顔は安らかな表情でした"];
   public $result_embalm_agony = ['message' => "さんの死顔は|苦悶|の表情でした", 'type' => 'result_wolf'];
   public $result_attempt = ['message' => "さんは命を狙われたようです"];
+  public $result_serve_failed = ['message' => "さんへの|支援|を辞退しました", 'type' => 'result_servant'];
+
   public $result_wolf_avoid = ['message' => "さんへの|襲撃|を回避しました", 'type' => 'result_wolf'];
   public $result_tengu_camp_human = ['message' => "あなたは|村人陣営|に味方することにしました", 'type' => 'result_human'];
   public $result_tengu_camp_wolf = ['message' => "あなたは|人狼陣営|に味方することにしました", 'type' => 'result_wolf'];
@@ -498,6 +512,8 @@ class ResultList extends RoleMessageList {
   public $pharmacist_poison = ['message' => "さんは|毒|を持っています", 'type' => 'result_pharmacist'];
   public $pharmacist_strong = ['message' => "さんは|強い毒|を持っています", 'type' => 'result_pharmacist'];
   public $pharmacist_limited = ['message' => "さんは|限定的な毒|を持っています", 'type' => 'result_pharmacist'];
+  public $pharmacist_psycho_normal = ['message' => "さんの心は|正常|です", 'type' => 'result_human'];
+  public $pharmacist_psycho_malice = ['message' => "さんは心に|悪意|を宿しています", 'type' => 'result_wolf'];
   public $pharmacist_success = ['message' => "さんの|解毒|に成功しました", 'type' => 'result_pharmacist'];
   public $pharmacist_cured = ['message' => "さんの|治療|に成功しました", 'type' => 'result_pharmacist'];
   public $assassin_result = ['message' => "|暗殺|結果： ", 'type' => 'result_assassin'];

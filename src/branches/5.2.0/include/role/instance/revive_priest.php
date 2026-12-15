@@ -3,6 +3,7 @@
   ◆天人 (revive_priest)
   ○仕様
   ・能力結果：なし
+  ・霊界非公開：能力有効
   ・司祭：蘇生
 */
 RoleLoader::LoadFile('priest');
@@ -11,17 +12,25 @@ class Role_revive_priest extends Role_priest {
     return true;
   }
 
+  public function IsCloseCast() {
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy()) {
+	continue;
+      }
+
+      if ($user->IsActive()) {
+	return true;
+      }
+    }
+    return false;
+  }
+
   protected function IgnoreSetPriest() {
     if (DB::$ROOM->IsOpenCast()) {
       return true;
     }
 
-    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
-      if ($user->IsActive()) {
-	return false;
-      }
-    }
-    return true;
+    return false === $this->IsCloseCast();
   }
 
   protected function IgnorePriest() {

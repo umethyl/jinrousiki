@@ -278,6 +278,11 @@ final class Room extends StackManager {
     return $this->Flag()->Get($data);
   }
 
+  //霊界非公開判定
+  public function IsCloseCast() {
+    return false === $this->IsOpenCast();
+  }
+
   //情報公開判定
   /*
     + ゲーム終了後は全て表示

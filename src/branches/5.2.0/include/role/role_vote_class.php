@@ -127,6 +127,19 @@ class RoleVote {
     self::FilterUser($user, 'chain_poison', __FUNCTION__);
   }
 
+  //処刑毒死カウンター
+  public static function VoteKillPoisonDeadCounter() {
+    //RoleManager::Stack()->p(VoteDayElement::POISON_DEAD, '◆PoisonDeadCounter');
+    $method = __FUNCTION__;
+    $type   = 'vote_kill_poison_dead_counter';
+    foreach (RoleManager::Stack()->Get(VoteDayElement::POISON_DEAD) as $id) {
+      $user = DB::$USER->ByID($id);
+      foreach (RoleLoader::LoadUser($user, $type) as $filter) {
+	$filter->$method($user);
+      }
+    }
+  }
+
   //処刑者カウンター
   public static function VoteKillCounter() {
     $method = __FUNCTION__;

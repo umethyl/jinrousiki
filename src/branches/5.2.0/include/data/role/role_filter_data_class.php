@@ -19,7 +19,7 @@ final class RoleFilterData {
   ];
 
   //死亡時強制表示サブ役職
-  public static $display_dead = ['mind_evoke', 'jammer_ressurect'];
+  public static $display_dead = ['mind_evoke', 'suspend_return', 'jammer_ressurect'];
 
   //初期配役抑制役職
   public static $disable_cast = [
@@ -30,10 +30,19 @@ final class RoleFilterData {
     'fake_lovers', 'possessed_exchange', 'letter_exchange', 'joker', 'rival', 'enemy', 'supported',
     'death_note', 'death_selected', 'possessed_target', 'possessed', 'lost_fang', 'infected',
     'psycho_infected', 'bad_status', 'face_status', 'sweet_status', 'male_status', 'female_status',
-    'gender_status', 'protected', 'penetration', 'aspirator', 'jammer_ressurect', 'levitation',
-    'serve_support', 'serve_protect', 'lost_ability', 'muster_ability',
-    'changed_disguise', 'changed_therian', 'changed_vindictive', 'changed_tailtip',
-    'copied', 'copied_trick', 'copied_basic', 'copied_nymph', 'copied_soul', 'copied_teller'
+    'gender_status', 'protected', 'penetration', 'aspirator', 'hood_return', 'stone_return',
+    'suspend_return', 'jammer_ressurect', 'levitation', 'serve_support', 'serve_protect',
+    'lost_ability', 'muster_ability', 'changed_disguise', 'changed_therian', 'changed_vindictive',
+    'changed_tailtip', 'copied', 'copied_trick', 'copied_basic', 'copied_nymph', 'copied_soul',
+    'copied_teller'
+  ];
+
+  //霊界非公開
+  public static $close_cast = [
+    'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat', 'doom_cat', 'missfire_cat',
+    'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'aspirate_returner', 'revive_priest',
+    'evoke_scanner', 'revive_doll_master', 'return_fox', 'revive_fox', 'soul_mania', 'dummy_mania',
+    'revive_mania'
   ];
 
   //発言表示
@@ -51,19 +60,19 @@ final class RoleFilterData {
   //発言表示 (耳鳴)
   public static $talk_ringing = ['whisper_ringing', 'howl_ringing'];
 
-  //発言表示 (恋耳鳴)/メイン役職
+  //発言表示 (恋耳鳴) / メイン役職
   public static $talk_sweet_ringing = ['sweet_wolf', 'sweet_fox'];
 
-  //閲覧判定
+  //発言公開判定
   public static $mind_read = [
     'leader_common', 'whisper_scanner', 'howl_scanner', 'telepath_scanner', 'minstrel_cupid',
     'mind_read', 'mind_friend', 'mind_open'
   ];
 
-  //閲覧判定 (能動型)
+  //発言透過判定 (能動型)
   public static $mind_read_active = ['mind_receiver'];
 
-  //閲覧判定 (憑依型)
+  //発言透過判定 (憑依型)
   public static $mind_read_possessed = ['possessed_wolf', 'possessed_mad', 'possessed_fox'];
 
   //発言置換 (仮想 / 順番依存あり)
@@ -106,7 +115,7 @@ final class RoleFilterData {
   //処刑投票 (メイン)
   public static $vote_do_main = [
     'human', 'elder', 'scripter', 'eccentricer', 'elder_guard', 'critical_common', 'corpse_servant',
-    'ascetic_wolf', 'elder_wolf', 'possessed_mad', 'elder_fox', 'elder_chiroptera',
+    'ascetic_wolf', 'elder_wolf', 'possessed_mad', 'elder_fox', 'elder_chiroptera', 'elder_ogre',
     'critical_duelist', 'cowboy_duelist'
   ];
 
@@ -130,15 +139,15 @@ final class RoleFilterData {
 
   //処刑投票能力者 (メイン)
   public static $vote_kill_main = [
-    'saint', 'executor', 'bacchus_medium', 'seal_medium', 'trap_common', 'spell_common',
-    'pharmacist', 'cure_pharmacist', 'revive_pharmacist', 'alchemy_pharmacist',
-    'centaurus_pharmacist', 'jealousy', 'divorce_jealousy', 'miasma_jealousy', 'critical_jealousy',
-    'thunder_brownie', 'harvest_brownie', 'maple_brownie', 'cursed_brownie',  'disguise_wolf',
-    'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf', 'heterologous_wolf',
-    'corpse_courier_mad', 'amaze_mad', 'agitate_mad', 'miasma_mad', 'critical_mad', 'fire_mad',
-    'follow_mad', 'purple_fox', 'snow_fox', 'critical_fox', 'fire_depraver', 'sacrifice_cupid',
-    'sweet_cupid', 'snow_cupid', 'quiz', 'step_vampire', 'cowboy_duelist', 'sea_duelist',
-    'cursed_avenger', 'critical_avenger'
+    'saint', 'executor', 'purify_medium', 'bacchus_medium', 'seal_medium', 'trap_common',
+    'spell_common', 'pharmacist', 'cure_pharmacist', 'psycho_pharmacist', 'revive_pharmacist',
+    'alchemy_pharmacist', 'centaurus_pharmacist', 'jealousy', 'divorce_jealousy', 'miasma_jealousy',
+    'critical_jealousy', 'thunder_brownie', 'harvest_brownie', 'maple_brownie', 'cursed_brownie',
+    'disguise_wolf', 'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf',
+    'heterologous_wolf', 'corpse_courier_mad', 'amaze_mad', 'decieve_mad', 'agitate_mad',
+    'miasma_mad', 'critical_mad', 'fire_mad', 'follow_mad', 'purple_fox', 'snow_fox',
+    'critical_fox', 'fire_depraver', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'quiz',
+    'step_vampire', 'cowboy_duelist', 'sea_duelist', 'cursed_avenger', 'critical_avenger'
   ];
 
   //処刑投票能力者 (サブ)
@@ -157,10 +166,13 @@ final class RoleFilterData {
   ];
 
   //毒能力鑑定
-  public static $distinguish_poison = ['pharmacist', 'alchemy_pharmacist'];
+  public static $distinguish_poison = ['pharmacist', 'psycho_pharmacist', 'alchemy_pharmacist'];
 
   //解毒判定
   public static $detox = ['pharmacist', 'cure_pharmacist', 'alchemy_pharmacist'];
+
+  //吸毒
+  public static $aspirate_poison = ['aspirate_returner', 'aspirator'];
 
   //処刑抗毒
   public static $resist_vote_kill_poison = ['resist_wolf'];
@@ -168,19 +180,23 @@ final class RoleFilterData {
   //連毒
   public static $chain_poison = ['chain_poison'];
 
+  //処刑毒死カウンター
+  public static $vote_kill_poison_dead_counter = ['aspirate_returner'];
+
   //処刑者カウンター
   public static $vote_kill_counter = [
-    'serve_support', 'scarlet_peach', 'brownie', 'sun_brownie', 'doom_doll',
+    'serve_support', 'scarlet_peach', 'involve_common', 'brownie', 'sun_brownie', 'doom_doll',
     'miasma_fox', 'follow_vampire', 'follow_chiroptera', 'mirror_fairy'
   ];
 
   //処刑投票能力 (順番依存あり)
   public static $vote_kill_action = [
-    'seal_medium', 'bacchus_medium', 'cowboy_duelist', 'sea_duelist', 'centaurus_pharmacist',
-    'spell_common', 'miasma_jealousy', 'critical_jealousy', 'corpse_courier_mad', 'amaze_mad',
-    'miasma_mad', 'fire_mad', 'fire_depraver', 'critical_mad', 'critical_fox', 'critical_avenger',
-    'purple_wolf', 'purple_fox', 'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid',
-    'step_vampire', 'serve_support', 'disguise_wolf'
+    'seal_medium', 'purify_medium', 'bacchus_medium', 'cowboy_duelist', 'sea_duelist',
+    'returner', 'centaurus_pharmacist', 'spell_common', 'miasma_jealousy', 'critical_jealousy',
+    'corpse_courier_mad', 'amaze_mad', 'decieve_mad', 'miasma_mad', 'fire_mad', 'fire_depraver',
+    'critical_mad', 'critical_fox', 'critical_avenger', 'purple_wolf', 'purple_fox',
+    'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'step_vampire',
+    'serve_support', 'disguise_wolf'
   ];
 
   //霊能
@@ -209,7 +225,7 @@ final class RoleFilterData {
   ];
 
   //ショック死抑制
-  public static $cure = ['cure_pharmacist', 'revive_pharmacist'];
+  public static $cure = ['cure_pharmacist', 'psycho_pharmacist', 'revive_pharmacist'];
 
   //処刑道連れ
   public static $vote_kill_followed = ['follow_mad'];
@@ -227,7 +243,7 @@ final class RoleFilterData {
   public static $step_copy = ['lute_mania', 'harp_mania'];
 
   //身代わり君人狼襲撃カウンター
-  public static $wolf_eat_dummy_boy = ['involve_tengu'];
+  public static $wolf_eat_dummy_boy = ['involve_common', 'involve_tengu'];
 
   //人狼襲撃耐性 (順番依存あり)
   public static $wolf_eat_resist = [
@@ -251,7 +267,7 @@ final class RoleFilterData {
 
   //人狼襲撃カウンター
   public static $wolf_eat_counter = [
-    'scarlet_peach', 'ghost_common', 'presage_scanner',
+    'scarlet_peach', 'ghost_common', 'involve_common', 'hood_returner', 'presage_scanner',
     'cursed_brownie', 'sun_brownie', 'history_brownie',
     'miasma_fox', 'follow_vampire', 'involve_tengu', 'revive_mania', 'mind_sheep'
   ];
@@ -264,6 +280,9 @@ final class RoleFilterData {
 
   //罠
   public static $trap = ['trap_mad', 'snow_trap_mad'];
+
+  //罠 (自動設置型)
+  public static $auto_trap = ['trap_wolf', 'trap_avenger'];
 
   //護衛
   public static $guard = ['guard', 'barrier_wizard', 'barrier_brownie'];
@@ -292,7 +311,7 @@ final class RoleFilterData {
   public static $sacrifice_mage = ['sacrifice_depraver'];
 
   //占いカウンター
-  public static $mage_reaction = ['tailtip_depraver'];
+  public static $mage_reaction = ['return_fox', 'tailtip_depraver'];
 
   //透視/範囲投票
   public static $scan_plural = ['plural_wizard', 'spark_wizard', 'barrier_wizard', 'plural_mad'];
@@ -314,7 +333,8 @@ final class RoleFilterData {
 
   //蘇生制限判定
   public static $limited_revive = [
-    'detective_common', 'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
+    'detective_common', 'returner', 'hood_returner', 'aspirate_returner', 'return_fox',
+    'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
   ];
 
   //復活
@@ -325,6 +345,9 @@ final class RoleFilterData {
 
   //復活無効
   public static $disable_resurrect = ['seal_wolf'];
+
+  //生還
+  public static $revive_return = ['returner', 'hood_return', 'stone_return', 'suspend_return'];
 
   //天人帰還
   public static $priest_return = ['revive_priest'];
@@ -349,9 +372,10 @@ final class RoleFilterData {
 
   //憑依制限判定
   public static $limited_possessed = [
-    'detective_common', 'revive_priest', 'revive_pharmacist', 'revive_brownie', 'revive_doll',
-    'revive_wolf', 'revive_mad', 'revive_cupid', 'scarlet_vampire', 'revive_ogre',
-    'revive_avenger', 'resurrect_mania', 'revive_mania'
+    'detective_common', 'returner', 'hood_returner', 'aspirate_returner', 'revive_priest',
+    'revive_pharmacist', 'revive_brownie', 'revive_doll', 'revive_wolf', 'revive_mad',
+    'return_fox', 'revive_cupid', 'scarlet_vampire', 'revive_ogre', 'revive_avenger',
+    'resurrect_mania', 'revive_mania'
   ];
 
   //暗殺反射判定 (常時反射)
@@ -390,6 +414,7 @@ final class RoleFilterData {
     CampGroup::COMMON		=> 'ghost_common',
     CampGroup::POISON		=> 'strong_poison',
     CampGroup::POISON_CAT	=> 'revive_cat',
+    CampGroup::RETURNER		=> 'revive_priest',
     CampGroup::PHARMACIST	=> 'alchemy_pharmacist',
     CampGroup::ASSASSIN		=> 'soul_assassin',
     CampGroup::MIND_SCANNER	=> 'clairvoyance_scanner',
@@ -413,7 +438,7 @@ final class RoleFilterData {
     CampGroup::OGRE		=> 'sacrifice_ogre',
     CampGroup::YAKSA		=> 'dowser_yaksa',
     CampGroup::DUELIST		=> 'critical_duelist',
-    CampGroup::AVENGER		=> 'revive_avenger',
+    CampGroup::AVENGER		=> 'trap_avenger',
     CampGroup::PATRON		=> 'sacrifice_patron',
     CampGroup::TENGU		=> 'soul_tengu'
   ];

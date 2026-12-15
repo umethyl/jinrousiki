@@ -415,6 +415,7 @@ final class LoaderData {
     'VoteForceSuddenDeathElement'	=> 'vote_data_class',
     'VoteCSS'				=> 'vote_data_class',
     'VoteActionGroup'			=> 'vote_group_data_class',
+    'RoleActionType'			=> 'role_vote_data_class',
     'RoleActionDate'			=> 'role_vote_data_class',
     'RoleAbility'			=> 'role_vote_data_class',
     'RoleStackVoteKill'			=> 'role_vote_data_class',
@@ -538,6 +539,7 @@ final class LoaderData {
     'FrameHTML'		=> 'frame_html_class',
     'DivHTML'		=> 'div_html_class',
     'LinkHTML'		=> 'link_html_class',
+    'ListHTML'		=> 'list_html_class',
     'TableHTML'		=> 'table_html_class',
     'FormHTML'		=> 'form_html_class',
     //html/room
@@ -845,6 +847,7 @@ final class LoaderData {
     'frame_html_class'		=> 'html/markup',
     'div_html_class'		=> 'html/markup',
     'link_html_class'		=> 'html/markup',
+    'list_html_class'		=> 'html/markup',
     'table_html_class'		=> 'html/markup',
     'form_html_class'		=> 'html/markup',
     //html/room

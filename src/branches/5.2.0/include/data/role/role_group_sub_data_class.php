@@ -34,6 +34,7 @@ final class RoleGroupSubData {
 		       'gender_status'],
     'guard'        => ['protected', 'penetration', 'serve_protect'],
     'poison'       => ['aspirator'],
+    'returner'     => ['hood_return', 'stone_return', 'suspend_return'],
     'step'         => ['levitation'],
     'servant'      => ['serve_support'],
     'human'        => ['lost_ability', 'muster_ability'],

@@ -12,7 +12,7 @@
   ・暗殺反射確率：50%
 */
 RoleLoader::LoadFile('ogre');
-class Role_sacrifice_ogre extends Role_ogre {
+class Role_sacrifice_ogre extends RoleAbility_ogre {
   public $mix_in = ['protected'];
 
   protected function IgnorePartner() {
@@ -54,9 +54,5 @@ class Role_sacrifice_ogre extends Role_ogre {
 
   protected function IsOgreLoseCamp($winner) {
     return $winner == WinCamp::HUMAN;
-  }
-
-  protected function IgnoreOgreLoseAllDead() {
-    return true;
   }
 }
