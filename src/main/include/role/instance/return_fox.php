@@ -16,7 +16,7 @@ class Role_return_fox extends Role_fox {
 	continue;
       }
 
-      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
+      if (RoleUser::IsActiveReviveReturn($user)) {
 	if ($user->IsLive()) {
 	  return true;
 	} else {
@@ -45,6 +45,10 @@ class Role_return_fox extends Role_fox {
 
   //占いカウンター
   public function MageReaction(User $user) {
+    if (DB::$ROOM->IsOpenCast()) {
+      return;
+    }
+
     if ($user->IsActive() && false === RoleUser::IsContainLovers($user)) {
       $this->GetActor()->AddRole($user->GetID($this->GetReturnRole()));
     }

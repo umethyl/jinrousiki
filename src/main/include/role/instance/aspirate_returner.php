@@ -15,7 +15,7 @@ class Role_aspirate_returner extends RoleAbility_returner {
 	continue;
       }
 
-      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
+      if (RoleUser::IsActiveReviveReturn($user)) {
 	if ($user->IsLive() || $user->IsRole($sub_role)) {
 	  return true;
 	}
