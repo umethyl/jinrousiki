@@ -25,7 +25,7 @@ final class UserManagerHTML {
       }
       $str .= self::GenerateHidden($key, $value);
     }
-    return $str . FormHTML::GenerateFooter();
+    return $str . FormHTML::Footer(false);
   }
 
   //ヘッダ出力

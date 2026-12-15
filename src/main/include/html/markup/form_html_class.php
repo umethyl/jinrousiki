@@ -1,9 +1,12 @@
 <?php
 //-- HTML 生成クラス (form 拡張) --//
 final class FormHTML {
+  //-- タグ --//
+  const TAG = 'form';
+
   //フッタ生成
-  public static function GenerateFooter() {
-    return HTML::GenerateTagFooter('form');
+  public static function Footer(bool $line = true) {
+    return HTML::TagFooter(self::TAG, $line);
   }
 
   //共通実行ヘッダ生成
@@ -29,7 +32,7 @@ final class FormHTML {
 
   //フッタ出力
   public static function OutputFooter() {
-    Text::Output(self::GenerateFooter());
+    Text::Output(self::Footer());
   }
 
   //共通実行ヘッダ出力
