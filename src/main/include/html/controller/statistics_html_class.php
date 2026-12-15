@@ -228,7 +228,7 @@ final class StatisticsHTML {
       }
     }
 
-    FormHTML::OutputHeader($url);
+    FormHTML::OutputHeader([FormHTML::ACTION => $url]);
     FormHTML::OutputHiddenExecute();
     FormHTML::OutputText(RequestDataLogRoom::NAME);
     Text::Output(': 参加ユーザー名');
