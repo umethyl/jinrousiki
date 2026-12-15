@@ -1,46 +1,59 @@
 <?php
 //-- HTML 生成クラス (異議ありテスト拡張) --//
 final class ObjectionTestHTML {
-  //フォーム出力
-  public static function OutputForm(array $stack) {
-    $url   = 'objection_test.php';
-    $image = URL::Combine(JINROU_ROOT, GameConfig::OBJECTION_IMAGE);
+  const URL = 'objection_test.php';
 
-    HTML::OutputP(LinkHTML::Generate($url, ObjectionTestMessage::RESET));
+  //出力
+  public static function Output(array $list) {
+    HTML::OutputHeader(ObjectionTestMessage::TITLE, null, true);
+    HTML::OutputP(LinkHTML::Generate(self::URL, ObjectionTestMessage::RESET));
     TableHTML::OutputHeader(line: true);
-    foreach ($stack as $name) {
+    self::OutputList($list);
+    TableHTML::OutputFooter(true);
+  }
+
+  //リスト出力
+  private static function OutputList(array $list) {
+    foreach ($list as $name) {
       TableHTML::OutputTrHeader(line: true);
       TableHTML::OutputTdHeader([HTML::CSS => 'objection']);
-      Text::Printf(self::GetForm(),
-        $url, Switcher::ON, RequestDataTalk::OBJECTION, $name,
-        $image . self::GetImage($name) . '.gif', ObjectionTestMessage::$$name
-      );
+      self::OutputForm($name);
       TableHTML::OutputTdFooter();
+      TableHTML::OutputTd(ObjectionTestMessage::$$name);
       TableHTML::OutputTrFooter();
     }
-    TableHTML::OutputFooter(true);
+  }
+
+  //フォーム出力
+  private static function OutputForm($name) {
+    $hidden = [FormHTML::NAME => RequestDataTalk::OBJECTION, FormHTML::VALUE => $name];
+    $image_list = [
+      FormHTML::TYPE => 'image',
+      FormHTML::NAME => 'objection_image',
+      FormHTML::SRC  => self::GetImage($name),
+      'border'       => 0
+    ];
+
+    FormHTML::OutputHeader([FormHTML::ACTION => self::URL]);
+    FormHTML::OutputHiddenExecute();
+    FormHTML::OutputHidden($hidden);
+    FormHTML::OutputInput($image_list);
+    FormHTML::OutputFooter();
   }
 
   //画像取得
   private static function GetImage($name) {
+    $image = URL::Combine(JINROU_ROOT, GameConfig::OBJECTION_IMAGE);
     switch ($name) {
     case 'objection_male':
     case 'objection_female':
-      return $name;
+      $image .= $name;
+      break;
 
     default:
-      return 'objection';
+      $image .= 'objection';
+      break;
     }
-  }
-
-  //フォームタグ
-  private static function GetForm() {
-    return <<<EOF
-<form method="post" action="%s">
-<input type="hidden" name="execute" value="%s">
-<input type="hidden" name="%s" value="%s">
-<input type="image" name="objection_image" src="%s" border="0"> %s
-</form>
-EOF;
+    return $image . '.gif';
   }
 }

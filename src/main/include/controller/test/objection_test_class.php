@@ -10,8 +10,7 @@ final class ObjectionTestController extends JinrouController {
   }
 
   protected static function OutputRunHeader() {
-    HTML::OutputHeader(ObjectionTestMessage::TITLE, null, true);
-    ObjectionTestHTML::OutputForm(self::GetList());
+    ObjectionTestHTML::Output(self::GetList());
   }
 
   protected static function EnableCommand() {
