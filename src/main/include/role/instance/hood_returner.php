@@ -16,7 +16,7 @@ class Role_hood_returner extends RoleAbility_returner {
 	continue;
       }
 
-      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
+      if (RoleUser::IsActiveReviveReturn($user)) {
 	if ($user->IsLive()) {
 	  return true;
 	} else {

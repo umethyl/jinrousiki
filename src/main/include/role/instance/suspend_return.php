@@ -9,7 +9,7 @@ RoleLoader::LoadFile('hood_return');
 class Role_suspend_return extends RoleAbility_revive_return {
   protected function IgnoreImage() {
     $user = $this->GetActor();
-    return $user->IsLive() || false === $user->IsActive() || $user->IsRole('jammer_ressurect');
+    return $user->IsLive() || false === RoleUser::IsActiveReviveReturn($user);
   }
 
   protected function GetReviveReturnTarget(User $user) {

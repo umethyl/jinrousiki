@@ -14,7 +14,7 @@ class RoleAbility_returner extends Role {
 	continue;
       }
 
-      if ($user->IsActive() && false === $user->IsRole('jammer_ressurect')) {
+      if (RoleUser::IsActiveReviveReturn($user)) {
 	return true;
       }
     }
