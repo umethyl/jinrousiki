@@ -229,11 +229,21 @@ final class StatisticsHTML {
     }
 
     FormHTML::OutputHeader([FormHTML::ACTION => $url]);
-    FormHTML::OutputHiddenExecute();
-    FormHTML::OutputText(RequestDataLogRoom::NAME);
+    FormInputHTML::OutputExecute();
+    FormInputHTML::OutputText(self::GetTextList(), true);
     Text::Output(': 参加ユーザー名');
     FormHTML::OutputFooter();
     echo Text::BRLF;
+  }
+
+  //テキスト入力欄パラメータ取得
+  private static function GetTextList() {
+    return [
+      FormInputHTML::NAME   => RequestDataLogRoom::NAME,
+      FormInputHTML::SIZE   => 20,
+      FormInputHTML::HOLDER => '',
+      FormInputHTML::VALUE  => RQ::Get(RequestDataLogRoom::NAME)
+    ];
   }
 
   //サブタイトルヘッダ出力

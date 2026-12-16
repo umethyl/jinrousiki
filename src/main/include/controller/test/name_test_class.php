@@ -41,7 +41,7 @@ final class NameTestController extends JinrouController {
 
   //ラジオボタン出力
   private static function OutputRadio($id, $label, $checked_id) {
-    DevHTML::OutputRadio($id, 'type', $id, FormHTML::Checked($id === $checked_id), $label);
+    DevHTML::OutputRadio($id, 'type', $id, ($id === $checked_id), $label);
   }
 
   protected static function EnableCommand() {

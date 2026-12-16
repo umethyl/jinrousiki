@@ -10,20 +10,14 @@ final class TripTestHTML {
   //フォーム出力
   private static function OutputForm() {
     FormHTML::OutputHeader([FormHTML::ACTION => 'trip_test.php']);
-    FormHTML::OutputHiddenExecute();
+    FormInputHTML::OutputExecute();
     FormHTML::OutputLabel(TripTestMessage::KEY . Message::COLON, 'trip', true);
-    FormHTML::OutputInput(self::GetInputList());
+    FormInputHTML::OutputTextID('trip', self::GetTextList(), true);
     FormHTML::OutputFooter();
   }
 
-  //input パラメータ取得
-  private static function GetInputList() {;
-    return [
-      FormHTML::TYPE  => 'text',
-      HTML::ID        => 'trip',
-      FormHTML::NAME  => 'trip',
-      FormHTML::SIZE  => 20,
-      FormHTML::VALUE => ''
-    ];
+  //text パラメータ取得
+  private static function GetTextList() {;
+    return [FormInputHTML::SIZE => 20, FormInputHTML::VALUE => ''];
   }
 }

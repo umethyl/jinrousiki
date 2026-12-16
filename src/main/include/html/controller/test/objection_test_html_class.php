@@ -27,19 +27,19 @@ final class ObjectionTestHTML {
   //フォーム出力
   private static function OutputForm($name) {
     FormHTML::OutputHeader([FormHTML::ACTION => self::URL]);
-    FormHTML::OutputHiddenExecute();
-    FormHTML::OutputHidden(self::GetHiddenList($name));
-    FormHTML::OutputInput(self::GetImageList($name));
+    FormInputHTML::OutputExecute();
+    FormInputHTML::OutputHidden(self::GetHiddenList($name));
+    FormInputHTML::OutputImage(self::GetImage($name), 'objection_image', ['border' => 0]);
     FormHTML::OutputFooter();
   }
 
   //hidden パラメータ取得
   private static function GetHiddenList($name) {
-    return [FormHTML::NAME => RequestDataTalk::OBJECTION, FormHTML::VALUE => $name];
+    return [FormHTML::NAME => RequestDataTalk::OBJECTION, FormInputHTML::VALUE => $name];
   }
 
-  //画像パラメータ取得
-  private static function GetImageList($name) {
+  //画像取得
+  private static function GetImage($name) {
     $image = URL::Combine(JINROU_ROOT, GameConfig::OBJECTION_IMAGE);
     switch ($name) {
     case 'objection_male':
@@ -51,13 +51,6 @@ final class ObjectionTestHTML {
       $image .= 'objection';
       break;
     }
-    $image .= '.gif';
-
-    return [
-      FormHTML::TYPE => 'image',
-      FormHTML::NAME => 'objection_image',
-      FormHTML::SRC  => $image,
-      'border'       => 0
-    ];
+    return $image . '.gif';
   }
 }
