@@ -5,7 +5,9 @@ final class VoteTestHTML {
   //配役情報出力
   public static function OutputCast() {
     HTML::OutputHeader(VoteTestMessage::TITLE, 'game_play', true);
-    Text::Printf(self::GetCastHeader(), VoteTestMessage::CAST_POPULATION);
+    TableHTML::OutputHeader(['border' => 1, 'cellspacing' => 0], true);
+    TableHTML::OutputTrHeader(line: true);
+    TableHTML::OutputTh(VoteTestMessage::CAST_POPULATION);
     foreach (ChaosConfig::$role_group_rate_list as $group => $rate) {
       $role = RoleDataManager::GetGroup($group);
       $str  = RoleDataManager::GetShortName($role);
@@ -13,14 +15,14 @@ final class VoteTestHTML {
     }
     TableHTML::OutputTrFooter();
     for ($i = 8; $i <= 40; $i++) {
-      TableHTML::OutputTrHeader([HTML::ALIGN => 'right']);
+      TableHTML::OutputTrHeader([HTML::ALIGN => 'right'], true);
       TableHTML::OutputTh($i);
       foreach (ChaosConfig::$role_group_rate_list as $rate) {
 	TableHTML::OutputTd(round($i / $rate));
       }
       TableHTML::OutputTrFooter();
     }
-    TableHTML::OutputFooter(false);
+    TableHTML::OutputFooter();
     HTML::OutputFooter(true);
   }
 
@@ -32,10 +34,10 @@ final class VoteTestHTML {
     }
 
     foreach (RQ::GetTest()->vote->night as $stack) {
-      printf(self::GetAbilityActionHeader(),
-	VoteTestMessage::ABILITY_HEADER,
-	DB::$USER->ByID($stack['user_no'])->GenerateShortRoleName(false, true)
-      );
+      echo HTML::TagHeader('b');
+      echo VoteTestMessage::ABILITY_HEADER;
+      echo DB::$USER->ByID($stack['user_no'])->GenerateShortRoleName(false, true);
+
       $target = '';
       switch ($stack['type']) {
       case VoteAction::CUPID:
@@ -73,6 +75,8 @@ final class VoteTestHTML {
       case VoteAction::GUARD:
       case VoteAction::REPORTER:
       case VoteAction::ASSASSIN:
+      case VoteAction::SERVE:
+      case VoteAction::SERVE_END:
       case VoteAction::WIZARD:
       case VoteAction::ESCAPE:
       case VoteAction::WOLF:
@@ -101,6 +105,10 @@ final class VoteTestHTML {
 
       case VoteAction::NOT_REVIVE:
 	echo VoteRoleMessage::$POISON_CAT_NOT_DO;
+	break;
+
+      case VoteAction::NOT_SERVE_END:
+	echo VoteRoleMessage::$SERVANT_END_NOT_DO;
 	break;
 
       case VoteAction::PLURAL_WIZARD:
@@ -162,17 +170,5 @@ final class VoteTestHTML {
       }
       Text::Output(HTML::GenerateTagFooter('b'), true);
     }
-  }
-
-  private static function GetCastHeader() {
-    return <<<EOF
-<table border="1" cellspacing="0">
-<tr><th>%s</th>
-EOF;
-  }
-
-  //能力発動結果ヘッダ
-  private static function GetAbilityActionHeader() {
-    return '<b>%s%s ';
   }
 }
