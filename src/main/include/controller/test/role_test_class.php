@@ -29,7 +29,7 @@ final class RoleTestController extends JinrouController {
     $checked_key = in_array(RQ::Get($id), $stack) ? RQ::Get($id) : 'chaos_hyper';
     foreach ($stack as $option) {
       $label   = $id . '_' . $option;
-      $checked = FormHTML::Checked($checked_key == $option);
+      $checked = ($checked_key == $option);
       DevHTML::OutputRadio($label, $id, $option, $checked, RoleTestMessage::$$option);
     }
     Text::d();
@@ -41,11 +41,11 @@ final class RoleTestController extends JinrouController {
 	Text::OutputFold(++$count, Text::BR, 11);
 	if (is_int($key)) {
 	  $value   = $mode;
-	  $checked = FormHTML::Checked(RQ::Get($option) == $mode);
+	  $checked = (RQ::Get($option) == $mode);
 	  $name    = OptionManager::GenerateCaption($mode);
 	} else {
 	  $value   = '';
-	  $checked = FormHTML::Checked(RQ::Get($option) == '');
+	  $checked = (RQ::Get($option) == '');
 	  $name    = $mode;
 	}
 	$label = $option . (is_int($key) ? '_' . $key : '');
@@ -60,7 +60,7 @@ final class RoleTestController extends JinrouController {
       foreach (GameOptionConfig::${$option.'_list'} as $key => $mode) {
 	Text::OutputFold(++$count, Text::BR, 9);
 	$label   = $option . (is_int($key) ? '_' . $key : '');
-	$checked = FormHTML::Checked(RQ::Get($option) == $key);
+	$checked = (RQ::Get($option) == $key);
 	DevHTML::OutputRadio($label, $option, $key, $checked, $mode);
       }
       Text::d();
@@ -86,7 +86,7 @@ final class RoleTestController extends JinrouController {
     $checked_key = in_array(RQ::Get($id), $stack) ? RQ::Get($id) : 'chaos_open_cast_full';
     foreach ($stack as $key => $option) {
       $label   = $id . '_' . $option;
-      $checked = FormHTML::Checked($checked_key == $option);
+      $checked = ($checked_key == $option);
       DevHTML::OutputRadio($label, $id, $option, $checked, RoleTestMessage::$$option);
     }
     Text::d();

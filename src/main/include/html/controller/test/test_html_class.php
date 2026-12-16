@@ -23,50 +23,56 @@ final class DevHTML {
       $$key = RQ::Get($key) > 0 ? RQ::Get($key) : $value;
     }
 
-    Text::Printf(self::GetRoleTestHeader(),
-      $id_u, TestMessage::ROLE_USER,  $id_u, $id_u, $$id_u,
-      $id_t, TestMessage::ROLE_COUNT, $id_t, $id_t, $$id_t
-    );
+    $stack = [
+      TestMessage::ROLE_USER  => $id_u,
+      TestMessage::ROLE_COUNT => $id_t
+    ];
+    foreach ($stack as $name => $id) {
+      $text_list = [FormInputHTML::SIZE => 2, FormInputHTML::VALUE => $$id];
+      FormHTML::OutputLabel($name, $id);
+      FormInputHTML::OutputTextID($id, $text_list, true);
+    }
+    Text::d();
   }
 
   //ラジオ型フォーム出力
   public static function OutputRadio($id, $name, $value, $checked, $label) {
-    Text::Printf(self::GetInputForm(),
-      OptionFormType::RADIO, $id, $name, $value, $checked, $id, $label
-    );
+    $list = [
+      HTML::ID             => $id,
+      FormInputHTML::NAME  => $name,
+      FormInputHTML::VALUE => $value
+    ];
+    if (true === $checked) {
+      $list['checked'] = null;
+    }
+
+    FormInputHTML::OutputRadio($list);
+    FormHTML::OutputLabel($label, $id, true);
   }
 
   //チェックボックス型フォーム出力
   public static function OutputCheckbox($id, $name, $label, $checked = false) {
-    Text::Printf(self::GetInputForm(),
-      OptionFormType::CHECKBOX, $id, $name, Switcher::ON,
-      FormHTML::Checked($checked), $id, $label
-    );
+    $list = [
+      HTML::ID             => $id,
+      FormInputHTML::NAME  => $name,
+      FormInputHTML::VALUE => Switcher::ON
+    ];
+    if (true === $checked) {
+      $list['checked'] = null;
+    }
+
+    FormInputHTML::OutputCheckbox($list);
+    FormHTML::OutputLabel($label, $id, true);
   }
 
   //テキスト型フォーム出力
   public static function OutputText($id, $name, $value) {
-    Text::Printf(self::GetTextForm(),
-      OptionFormType::TEXT, $id, $name, $value
-    );
-  }
-
-  //配役テストヘッダタグ
-  private static function GetRoleTestHeader() {
-    return <<<EOF
-<label for="%s">%s</label><input type="text" id="%s" name="%s" size="2" value="%s">
-<label for="%s">%s</label><input type="text" id="%s" name="%s" size="2" value="%s">
-<br>
-EOF;
-  }
-
-  //フォームタグ
-  private static function GetInputForm() {
-    return '<input type="%s" id="%s" name="%s" value="%s"%s><label for="%s">%s</label>';
-  }
-
-  //テキストフォームタグ
-  private static function GetTextForm() {
-    return '<input type="%s" id="%s" name="%s" value="%s" size="4">';
+    $list = [
+      HTML::ID             => $id,
+      FormInputHTML::NAME  => $name,
+      FormInputHTML::SIZE  => 4,
+      FormInputHTML::VALUE => $value
+    ];
+    FormInputHTML::OutputText($list, true);
   }
 }

@@ -542,6 +542,7 @@ final class LoaderData {
     'ListHTML'		=> 'list_html_class',
     'TableHTML'		=> 'table_html_class',
     'FormHTML'		=> 'form_html_class',
+    'FormInputHTML'	=> 'form_input_html_class',
     //html/room
     'RoomHTML'		=> 'room_html_class',
     'RoomEntryHTML'	=> 'room_entry_html_class',
@@ -850,6 +851,7 @@ final class LoaderData {
     'list_html_class'		=> 'html/markup',
     'table_html_class'		=> 'html/markup',
     'form_html_class'		=> 'html/markup',
+    'form_input_html_class'	=> 'html/markup',
     //html/room
     'room_html_class'		=> 'html/room',
     'room_entry_html_class'	=> 'html/room',

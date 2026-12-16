@@ -26,19 +26,16 @@ final class ObjectionTestHTML {
 
   //フォーム出力
   private static function OutputForm($name) {
-    $hidden = [FormHTML::NAME => RequestDataTalk::OBJECTION, FormHTML::VALUE => $name];
-    $image_list = [
-      FormHTML::TYPE => 'image',
-      FormHTML::NAME => 'objection_image',
-      FormHTML::SRC  => self::GetImage($name),
-      'border'       => 0
-    ];
-
     FormHTML::OutputHeader([FormHTML::ACTION => self::URL]);
-    FormHTML::OutputHiddenExecute();
-    FormHTML::OutputHidden($hidden);
-    FormHTML::OutputInput($image_list);
+    FormInputHTML::OutputExecute();
+    FormInputHTML::OutputHidden(self::GetHiddenList($name));
+    FormInputHTML::OutputImage(self::GetImage($name), 'objection_image', ['border' => 0]);
     FormHTML::OutputFooter();
+  }
+
+  //hidden パラメータ取得
+  private static function GetHiddenList($name) {
+    return [FormHTML::NAME => RequestDataTalk::OBJECTION, FormInputHTML::VALUE => $name];
   }
 
   //画像取得
