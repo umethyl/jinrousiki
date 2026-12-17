@@ -4,6 +4,7 @@
   ○仕様
   ・生還：付与者能力有効 + 所持者死亡
   ・生還対象者：付与者
+  ・生還対象無効：赤ずきん以外
 */
 //-- 生還能力の基礎クラス --//
 abstract class RoleAbility_revive_return extends Role {
@@ -16,7 +17,7 @@ abstract class RoleAbility_revive_return extends Role {
 
     foreach ($this->GetReviveReturnTarget($user) as $id) {
       $target = DB::$USER->ByID($id);
-      if (RoleUser::DisableReviveReturn($target)) {
+      if ($this->DisableReviveReturnTarget($target) || RoleUser::DisableReviveReturn($target)) {
 	continue;
       }
       $target->Revive();
@@ -33,6 +34,11 @@ abstract class RoleAbility_revive_return extends Role {
   //生還対象者取得
   protected function GetReviveReturnTarget(User $user) {
     return $user->GetPartner($this->role);
+  }
+
+  //生還対象者無効判定 (役職変化)
+  protected function DisableReviveReturnTarget(User $user) {
+    return false === $user->IsRole('hood_returner');
   }
 }
 

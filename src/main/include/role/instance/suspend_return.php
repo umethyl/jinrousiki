@@ -4,6 +4,7 @@
   ○仕様
   ・役職表示：能力有効 (死亡時 + 能力喪失前 + 蘇生妨害なし)
   ・生還対象者：本人
+  ・生還対象無効：白雪姫以外
 */
 RoleLoader::LoadFile('hood_return');
 class Role_suspend_return extends RoleAbility_revive_return {
@@ -14,5 +15,9 @@ class Role_suspend_return extends RoleAbility_revive_return {
 
   protected function GetReviveReturnTarget(User $user) {
     return [$user->id];
+  }
+
+  protected function DisableReviveReturnTarget(User $user) {
+    return false === $user->IsRole('aspirate_returner');
   }
 }
