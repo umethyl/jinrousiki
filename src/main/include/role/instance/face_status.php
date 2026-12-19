@@ -11,25 +11,26 @@ class Role_face_status extends Role {
   }
 
   public function BadStatus() {
-    $stack = [];
-
-    //悪戯対象者から該当日を抽出
-    foreach (ArrayFilter::Get(DB::$USER->GetRole(), $this->role) as $id) {
-      $user = DB::$USER->ByID($id);
-      if ($user->IsDoomRole($this->role)) {
-	//重なっている場合はランダムで1つ
-	$target_id  = Lottery::Get(ArrayFilter::GetKeyList($user->GetPartner($this->role)));
-	$target     = DB::$USER->ByID($target_id);
-	$stack[$id] = ['icon' => $target->icon_filename, 'color' => $target->color];
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      //悪戯対象者から該当日を抽出
+      /*
+	ログに反映させるにはこの関数を呼ぶ前に player の同期が必要
+	正逆の違いで同期が必要なタイミングが異なるので、
+	正確に追跡するのは難易度が非常に高い
+       */
+      $list = [];
+      foreach ($user->GetPartner($this->role, true) as $id => $date) {
+	if (DateBorder::On($date)) {
+	  $list[] = $id;
+	}
       }
-    }
 
-    //アイコン差し替え
-    //Text::p($stack, "◆$this->role");
-    foreach ($stack as $id => $list) {
-      $user = DB::$USER->ByID($id);
-      $user->color         = $list['color'];
-      $user->icon_filename = $list['icon'];
+      //差し替え対象者を選出して差し替え (重なっている場合はランダムで1つ)
+      if (count($list) > 0) {
+	$target = DB::$USER->ByID(Lottery::Get($list));
+	$user->color         = $target->color;
+	$user->icon_filename = $target->icon_filename;
+      }
     }
   }
 }

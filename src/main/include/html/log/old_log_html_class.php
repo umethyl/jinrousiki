@@ -216,6 +216,7 @@ EOF;
 
       if (DB::$ROOM->IsOn(RoomMode::WATCH) || DB::$ROOM->IsOn(RoomMode::SINGLE)) {
 	DB::$USER->ResetRoleList();
+	DB::$USER->ReloadPlayer();
 	DB::$USER->SetEvent(true);
       }
       break;
@@ -233,6 +234,11 @@ EOF;
     DB::$ROOM->SetScene($table_class);
     if ($scene != RoomScene::HEAVEN_ONLY) {
       DB::$ROOM->SetWeather();
+      //影妖精の悪戯ログ反映暫定対応
+      if (DB::$ROOM->IsOn(RoomMode::WATCH) || DB::$ROOM->IsOn(RoomMode::SINGLE)) {
+	DB::$USER->ReloadPlayer();
+	DB::$USER->SetEvent(true);
+      }
     }
     if (DB::$ROOM->IsOn(RoomMode::AUTO_PLAY)) {
       AutoPlayTalk::InitScene();
