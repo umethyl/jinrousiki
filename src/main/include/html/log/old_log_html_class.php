@@ -249,7 +249,6 @@ EOF;
     if (ServerConfig::DEBUG_MODE) {
       Talk::SetBuilder($builder); //デバッグ発言出力用
     }
-
     if (RQ::Enable('reverse_log')) {
       $builder->GenerateTimeStamp();
     }
