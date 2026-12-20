@@ -380,6 +380,44 @@ final class UserLoader extends stdClass {
     }
   }
 
+  //player の再ロード
+  public function ReloadPlayer() {
+    if (false === isset($this->player->user_list)) {
+      return;
+    }
+
+    //該当シーンのユーザー全体の変化のリストを取得
+    $timeline = [];
+    if (ArrayFilter::IsAssoc($this->player->timeline, DB::$ROOM->date)) {
+      $dateline = $this->player->timeline[DB::$ROOM->date];
+      if (ArrayFilter::IsAssoc($dateline, DB::$ROOM->scene)) {
+	$timeline = $dateline[DB::$ROOM->scene];
+      }
+    }
+    //Text::p($timeline, sprintf("◆Timeline[%s/%s]", DB::$ROOM->date, DB::$ROOM->scene));
+    if (count($timeline) < 1) {
+      return;
+    }
+
+    foreach ($this->rows as $user) {
+      if (false === isset($user->role_id)) {
+	continue;
+      }
+
+      //変化の履歴を取得
+      $user_list = $this->player->user_list[$user->id];
+      if (count($user_list) < 2) {
+	continue;
+      }
+
+      //該当シーンの player リストと差分を取って変化があればリロード
+      $change_list = array_intersect($user_list, $timeline);
+      if (count($change_list) > 0) {
+	$user->ChangePlayer(min($change_list));
+      }
+    }
+  }
+
   //player の復元
   public function ResetPlayer() {
     if (false === isset($this->player->user_list)) {
