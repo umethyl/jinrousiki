@@ -8,7 +8,7 @@
   ・従者支援(占い妨害)：支援：有効 / 裏切り：無効
 */
 RoleLoader::LoadFile('servant');
-class Role_jammer_servant extends RoleAbility_servant {
+class Role_jammer_servant extends RoleAbility_support_servant {
   protected function IgnoreResult() {
     //厳密には3日目以降で支援者を持たない場合もスキップ対象
     return DateBorder::One();
@@ -16,10 +16,6 @@ class Role_jammer_servant extends RoleAbility_servant {
 
   protected function OutputAddResult() {
     RoleHTML::OutputResult(RoleAbility::SERVE_NECROMANCER);
-  }
-
-  protected function GetServantTargetRole() {
-    return $this->GetActor()->GetID('serve_support');
   }
 
   protected function ServantEndAction(User $user) {

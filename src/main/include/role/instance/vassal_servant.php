@@ -7,11 +7,7 @@
   ・従者支援(投票数)：支援：+1 / 裏切り：-1 / 死亡：0
 */
 RoleLoader::LoadFile('servant');
-class Role_vassal_servant extends RoleAbility_servant {
-  protected function GetServantTargetRole() {
-    return $this->GetActor()->GetID('serve_support');
-  }
-
+class Role_vassal_servant extends RoleAbility_support_servant {
   protected function GetVoteDoCount() {
     if (true === $this->IsActorDead()) {
       return 0;

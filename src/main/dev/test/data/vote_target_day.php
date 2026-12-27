@@ -32,7 +32,17 @@ if (VoteTestRoom::DUEL) {
     ['id' => 32, RequestDataVote::TARGET => 15],
     ['id' => 33, RequestDataVote::TARGET => 15],
     ['id' => 34, RequestDataVote::TARGET => 15],
-    ['id' => 35, RequestDataVote::TARGET => 15]
+    ['id' => 35, RequestDataVote::TARGET => 15],
+    ['id' => 36, RequestDataVote::TARGET => 14],
+    ['id' => 37, RequestDataVote::TARGET => 14],
+    ['id' => 38, RequestDataVote::TARGET => 14],
+    ['id' => 39, RequestDataVote::TARGET => 14],
+    ['id' => 40, RequestDataVote::TARGET => 14],
+    ['id' => 41, RequestDataVote::TARGET => 15],
+    ['id' => 42, RequestDataVote::TARGET => 15],
+    ['id' => 43, RequestDataVote::TARGET => 15],
+    ['id' => 44, RequestDataVote::TARGET => 14],
+    ['id' => 45, RequestDataVote::TARGET => 14],
   ];
 } else {
   RQ::GetTest()->vote_target_day = [
@@ -69,10 +79,20 @@ if (VoteTestRoom::DUEL) {
     ['id' => 28, RequestDataVote::TARGET => 32],
     ['id' => 29, RequestDataVote::TARGET => 11],
     ['id' => 30, RequestDataVote::TARGET => 32],
-    ['id' => 31, RequestDataVote::TARGET => 11],
+    ['id' => 31, RequestDataVote::TARGET => 38],
     ['id' => 32, RequestDataVote::TARGET => 11],
     ['id' => 33, RequestDataVote::TARGET => 11],
     ['id' => 34, RequestDataVote::TARGET => 11],
-    ['id' => 35, RequestDataVote::TARGET => 11]
+    ['id' => 35, RequestDataVote::TARGET => 11],
+    ['id' => 36, RequestDataVote::TARGET => 11],
+    ['id' => 37, RequestDataVote::TARGET => 11],
+    ['id' => 38, RequestDataVote::TARGET => 22],
+    ['id' => 39, RequestDataVote::TARGET => 22],
+    ['id' => 40, RequestDataVote::TARGET => 22],
+    ['id' => 41, RequestDataVote::TARGET => 11],
+    ['id' => 42, RequestDataVote::TARGET => 11],
+    ['id' => 43, RequestDataVote::TARGET => 31],
+    ['id' => 44, RequestDataVote::TARGET => 11],
+    ['id' => 45, RequestDataVote::TARGET => 11],
   ];
 }

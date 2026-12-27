@@ -8,7 +8,7 @@
   ・投票数：+1
 */
 RoleLoader::LoadFile('servant');
-class Role_corpse_servant extends RoleAbility_servant {
+class Role_corpse_servant extends RoleAbility_support_servant {
   public $mix_in = ['authority'];
 
   protected function IgnoreFilterVoteDo() {
@@ -23,10 +23,6 @@ class Role_corpse_servant extends RoleAbility_servant {
   //スコープの関係で mix_in 側の値を引けないので定義しておく
   protected function GetVoteDoCount() {
     return 1;
-  }
-
-  protected function GetServantTargetRole() {
-    return $this->GetActor()->GetID('serve_support');
   }
 
   protected function ServantEndAction(User $user) {

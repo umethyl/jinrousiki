@@ -13,7 +13,6 @@ if (VoteTestRoom::DATE == 1) {
     ['user_no' => 17,	RequestDataVote::TARGET => '12 19',	'type' => VoteAction::CUPID],
     //['user_no' => 19,	RequestDataVote::TARGET => 20,	'type' => VoteAction::FAIRY],
     ['user_no' => 21,	RequestDataVote::TARGET => 11,	'type' => VoteAction::MANIA],
-    //['user_no' => 22,	RequestDataVote::TARGET => 28,	'type' => VoteAction::FAIRY],
     //['user_no' => 22,	RequestDataVote::TARGET => 24,	'type' => VoteAction::DUELIST],
     //['user_no' => 22,	RequestDataVote::TARGET => '2 5 8 12 18 26 30',	'type' => VoteAction::DUELIST],
     ['user_no' => 26,	RequestDataVote::TARGET => 12,	'type' => VoteAction::MANIA],
@@ -24,11 +23,14 @@ if (VoteTestRoom::DATE == 1) {
     //['user_no' => 30,	RequestDataVote::TARGET => 28,	'type' => VoteAction::FAIRY]
     ['user_no' => 30,	RequestDataVote::TARGET =>  8,	'type' => VoteAction::VOODOO_KILLER],
     ['user_no' => 33,	RequestDataVote::TARGET => 32,	'type' => VoteAction::SERVE],
-    ['user_no' => 35,	RequestDataVote::TARGET => 34,	'type' => VoteAction::SERVE],
+    //['user_no' => 35,	RequestDataVote::TARGET => 34,	'type' => VoteAction::SERVE],
+    ['user_no' => 39,	RequestDataVote::TARGET => 36,	'type' => VoteAction::SERVE],
+    ['user_no' => 43,	RequestDataVote::TARGET => 31,	'type' => VoteAction::SERVE],
+    ['user_no' => 45,	RequestDataVote::TARGET => 22,	'type' => VoteAction::FAIRY],
   ];
 } else {
   RQ::GetTest()->vote->night = [
-    ['user_no' => 2,	RequestDataVote::TARGET => 34,	'type' => VoteAction::WOLF],
+    ['user_no' => 2,	RequestDataVote::TARGET => 32,	'type' => VoteAction::WOLF],
     //['user_no' => 3,	RequestDataVote::TARGET => 22,	'type' => VoteAction::WOLF],
     ['user_no' => 4, 	RequestDataVote::TARGET => 35,	'type' => VoteAction::MAGE],
     //['user_no' => 4, 	RequestDataVote::TARGET => '9 14 19 18 3',	'type' => VoteAction::STEP_MAGE],
@@ -39,8 +41,6 @@ if (VoteTestRoom::DATE == 1) {
     ['user_no' => 8,	RequestDataVote::TARGET =>  3,	'type' => VoteAction::ANTI_VOODOO],
     ['user_no' => 9,	RequestDataVote::TARGET => 18,	'type' => VoteAction::REVIVE],
     //['user_no' => 9,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_REVIVE],
-    //['user_no' => 10,	RequestDataVote::TARGET => 23,	'type' => VoteAction::ASSASSIN],
-    //['user_no' => 10,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_ASSASSIN],
     ['user_no' => 10,	RequestDataVote::TARGET => '5 10 15 20 25',	'type' => VoteAction::STEP_ASSASSIN],
     //['user_no' => 10,	RequestDataVote::TARGET => 24,	'type' => VoteAction::DEATH_NOTE],
     ['user_no' => 10,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_DEATH_NOTE],
@@ -104,7 +104,6 @@ if (VoteTestRoom::DATE == 1) {
     //['user_no' => 24,	RequestDataVote::TARGET => '3 9',	'type' => VoteAction::SPREAD_WIZARD],
     //['user_no' => 24,	RequestDataVote::TARGET => 12,	'type' => VoteAction::SPREAD_WIZARD],
     //['user_no' => 24,	RequestDataVote::TARGET => 27,	'type' => VoteAction::GUARD],
-    //['user_no' => 24,	RequestDataVote::TARGET => 12,	'type' => VoteAction::ESCAPE],
     //['user_no' => 25,	RequestDataVote::TARGET => 22,	'type' => VoteAction::TRAP],
     ['user_no' => 25,	RequestDataVote::TARGET => 12,	'type' => VoteAction::OGRE],
     //['user_no' => 25,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_OGRE],
@@ -126,5 +125,14 @@ if (VoteTestRoom::DATE == 1) {
     //['user_no' => 34,	RequestDataVote::TARGET => '7 13 19',	'type' => VoteAction::SPARK_WIZARD],
     //['user_no' => 35,	RequestDataVote::TARGET => 34,		'type' => VoteAction::SERVE_END],
     //['user_no' => 35,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_SERVE_END],
+    ['user_no' => 38,	RequestDataVote::TARGET => 36,	'type' => VoteAction::ESCAPE],
+    //['user_no' => 39,	RequestDataVote::TARGET => 42,	'type' => VoteAction::SERVE_END],
+    ['user_no' => 39,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_SERVE_END],
+    ['user_no' => 41,	RequestDataVote::TARGET => 42,	'type' => VoteAction::ASSASSIN],
+    //['user_no' => 41,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_ASSASSIN],
+    ['user_no' => 43,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_SERVE_END],
+    //['user_no' => 44,	RequestDataVote::TARGET => 39,	'type' => VoteAction::OGRE],
+    ['user_no' => 44,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_OGRE],
+    ['user_no' => 45,	RequestDataVote::TARGET => 33,	'type' => VoteAction::FAIRY]
   ];
 }

@@ -287,8 +287,8 @@ final class RoleFilterData {
   //護衛
   public static $guard = ['guard', 'barrier_wizard', 'barrier_brownie'];
 
-  //対暗殺護衛
-  public static $guard_assassin = ['gatekeeper_guard'];
+  //対暗殺護衛 (順番依存あり)
+  public static $guard_assassin = ['gatekeeper_guard', 'serve_protect'];
 
   //対夢食い護衛
   public static $guard_dream = ['dummy_guard'];
@@ -380,7 +380,7 @@ final class RoleFilterData {
 
   //暗殺反射判定 (常時反射)
   public static $reflect_assassin = [
-    'reflect_guard', 'detective_common', 'cursed_fox', 'soul_vampire'
+    'reflect_guard', 'detective_common', 'gatekeeper_servant', 'cursed_fox', 'soul_vampire'
   ];
 
   //遺言制限判定
@@ -421,7 +421,7 @@ final class RoleFilterData {
     CampGroup::JEALOUSY		=> 'flower_jealousy',
     CampGroup::BROWNIE		=> 'barrier_brownie',
     CampGroup::WIZARD		=> 'soul_wizard',
-    CampGroup::SERVANT		=> 'barrier_servant',
+    CampGroup::SERVANT		=> 'gatekeeper_servant',
     CampGroup::DOLL		=> 'serve_doll_master',
     CampGroup::ESCAPER		=> 'divine_escaper',
     CampGroup::WOLF		=> 'sirius_wolf',
