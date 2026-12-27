@@ -157,6 +157,7 @@ final class RoleShortData {
     'jammer_servant'		=> '参',
     'sweet_servant'		=> '仲',
     'barrier_servant'		=> '番',
+    'gatekeeper_servant'	=> '用',
     'dummy_servant'		=> '夢従',
     'doll'			=> '海',
     'friend_doll'		=> '仏',

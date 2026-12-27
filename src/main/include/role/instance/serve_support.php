@@ -10,6 +10,19 @@
   ・処刑：従者側に移譲
   ・占い妨害：従者側に移譲
 */
+//-- 従者支援の基礎クラス --//
+abstract class RoleAbility_serve_support extends Role {
+  protected function IgnoreImage() {
+    return true;
+  }
+
+  //従者側関数呼び出し
+  final protected function CallServant(int $id, string $method) {
+    return RoleLoader::LoadMain(DB::$USER->ByID($id))->CallParent($method);
+  }
+}
+
+//-- 従者支援 --//
 class Role_serve_support extends RoleAbility_serve_support {
   public $mix_in = ['authority', 'upper_luck', 'miasma_mad'];
 
@@ -104,17 +117,5 @@ class Role_serve_support extends RoleAbility_serve_support {
       }
     }
     return false;
-  }
-}
-
-//-- 従者支援の基礎クラス --//
-class RoleAbility_serve_support extends Role {
-  protected function IgnoreImage() {
-    return true;
-  }
-
-  //従者側関数呼び出し
-  final protected function CallServant(int $id, string $method) {
-    return RoleLoader::LoadMain(DB::$USER->ByID($id))->CallParent($method);
   }
 }

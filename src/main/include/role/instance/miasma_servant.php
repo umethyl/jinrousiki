@@ -7,11 +7,7 @@
   ・従者支援(処刑投票情報収集タイプ)：初期化
 */
 RoleLoader::LoadFile('servant');
-class Role_miasma_servant extends RoleAbility_servant {
-  protected function GetServantTargetRole() {
-    return $this->GetActor()->GetID('serve_support');
-  }
-
+class Role_miasma_servant extends RoleAbility_support_servant {
   protected function ServantEndAction(User $user) {
     if (false === RoleUser::Avoid($user)) {
       $user->AddDoom(1, 'febris');

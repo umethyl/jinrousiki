@@ -12,22 +12,11 @@
   ・従者支援(得票数)：支援：-1 / 裏切り：+1 / 死亡：0
   ・従者支援(霊能妨害)：支援：無効 / 裏切り：無効
   ・従者支援(占い妨害)：支援：無効 / 裏切り：無効
+  ・従者護衛(人狼襲撃耐性)：無効
+  ・従者護衛(暗殺耐性)：無効
 */
-class Role_servant extends RoleAbility_servant {
-  protected function GetServantTargetRole() {
-    return $this->GetActor()->GetID('serve_support');
-  }
-
-  protected function GetVotePollCount() {
-    if (true === $this->IsActorDead()) {
-      return 0;
-    }
-    return $this->IsActorActive() ? -1 : 1;
-  }
-}
-
 //-- 従者の基礎クラス --//
-class RoleAbility_servant extends Role {
+abstract class RoleAbility_servant extends Role {
   public $result = RoleAbility::SERVANT;
 
   protected function GetAction(string $name) {
@@ -201,12 +190,20 @@ class RoleAbility_servant extends Role {
     }
   }
 
-  //-- 従者支援用 --//
-  //従者支援有効判定
-  protected function EnableServe() {
+  //-- 従者支援能力用 --//
+  //従者支援能力有効判定
+  final protected function EnableServe() {
     return $this->IsActorLive() && $this->IsActorActive();
   }
+}
 
+//-- 従者の基礎クラス(従者支援型) --//
+abstract class RoleAbility_support_servant extends RoleAbility_servant {
+  protected function GetServantTargetRole() {
+    return $this->GetActor()->GetID('serve_support');
+  }
+
+  //-- 従者支援用 --//
   protected function GetStackVoteKillType() {
     return null;
   }
@@ -226,7 +223,36 @@ class RoleAbility_servant extends Role {
   protected function JammerMage() {
     return false;
   }
+}
+
+//-- 従者の基礎クラス(従者護衛型) --//
+abstract class RoleAbility_protect_servant extends RoleAbility_servant {
+  protected function GetServantTargetRole() {
+    return $this->GetActor()->GetID('serve_protect');
+  }
+
+  protected function ServantEndAction(User $user) {
+    if (true !== RoleUser::Avoid($user, true)) {
+      $this->AddStack($user->id, 'servant_kill');
+    }
+  }
 
   //-- 従者護衛用 --//
-  //番犬以外の従者系にも使用したら登録する
+  public function ResistWolfEat() {
+    return false;
+  }
+
+  public function ServantGuardAssassin() {
+    return false;
+  }
+}
+
+//-- 従者 --//
+class Role_servant extends RoleAbility_support_servant {
+  protected function GetVotePollCount() {
+    if (true === $this->IsActorDead()) {
+      return 0;
+    }
+    return $this->IsActorActive() ? -1 : 1;
+  }
 }

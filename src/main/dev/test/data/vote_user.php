@@ -30,7 +30,7 @@ RQ::GetTest()->test_users[9]->live = UserLive::LIVE;
 RQ::GetTest()->test_users[10]->role = 'step_assassin death_note[5] speaker';
 RQ::GetTest()->test_users[10]->live = UserLive::LIVE;
 
-RQ::GetTest()->test_users[11]->role = 'tailtip_depraver downer_luck';
+RQ::GetTest()->test_users[11]->role = 'tailtip_depraver downer_luck serve_support[43]';
 RQ::GetTest()->test_users[11]->live = UserLive::LIVE;
 
 RQ::GetTest()->test_users[12]->role = 'trap_mad death_selected[9]';
@@ -105,3 +105,33 @@ RQ::GetTest()->test_users[34]->live = UserLive::LIVE;
 
 RQ::GetTest()->test_users[35]->role = 'returner';
 RQ::GetTest()->test_users[35]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[36]->role = 'high_priest';
+RQ::GetTest()->test_users[36]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[37]->role = 'bell_brownie';
+RQ::GetTest()->test_users[37]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[38]->role = 'escaper';
+RQ::GetTest()->test_users[38]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[39]->role = 'gatekeeper_servant[42]';
+RQ::GetTest()->test_users[39]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[40]->role = 'doll';
+RQ::GetTest()->test_users[40]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[41]->role = 'assassin';
+RQ::GetTest()->test_users[41]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[42]->role = 'human serve_protect[39]';
+RQ::GetTest()->test_users[42]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[43]->role = 'jammer_servant[11]';
+RQ::GetTest()->test_users[43]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[44]->role = 'yaksa';
+RQ::GetTest()->test_users[44]->live = UserLive::LIVE;
+
+RQ::GetTest()->test_users[45]->role = 'fairy';
+RQ::GetTest()->test_users[45]->live = UserLive::LIVE;
