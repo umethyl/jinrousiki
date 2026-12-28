@@ -54,7 +54,7 @@ final class RoleTestController extends JinrouController {
       Text::d();
     }
 
-    foreach (['topping', 'boost_rate', 'duel_selector'] as $option) {
+    foreach (['topping', 'boost_rate', 'generation_boost', 'duel_selector'] as $option) {
       $count = -1;
       RQ::Fetch()->ParsePostData($option);
       foreach (GameOptionConfig::${$option.'_list'} as $key => $mode) {
@@ -144,7 +144,7 @@ final class RoleTestController extends JinrouController {
     }
 
     //闇鍋/決闘用オプション
-    foreach (['topping', 'boost_rate', 'duel_selector'] as $option) {
+    foreach (['topping', 'boost_rate', 'generation_boost', 'duel_selector'] as $option) {
       RQ::Fetch()->ParsePostData($option);
       if (empty(RQ::Get($option))) {
 	continue;

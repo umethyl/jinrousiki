@@ -42,6 +42,11 @@ final class FormHTML {
     return HTML::Tag(self::LABEL, $str, ['for' => $for], $line);
   }
 
+  //label 生成 (onClick 版)
+  public static function LabelClick($str, $javascript = '', bool $line = false) {
+    return HTML::Tag(self::LABEL, $str, [HTML::ON => $javascript], $line);
+  }
+
   //共通実行ヘッダ生成
   public static function GenerateExecute($url, $str) {
     $result  = self::Header([self::ACTION => $url]);

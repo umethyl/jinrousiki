@@ -3,20 +3,43 @@
 final class OptionFormHTML {
   //村作成オプションフォーム出力
   public static function Output(Option $filter, $class, $str) {
-    Text::Printf(self::Get(), $class, $filter->name, $filter->GetCaption(), Message::COLON, $str);
+    $list  = ($class != '') ? [HTML::CSS => $class] : [];
+    $label = FormHTML::Label($filter->GetCaption() . Message::COLON, $filter->name);
+
+    TableHTML::OutputTrHeader($list, true);
+    TableHTML::OutputTd($label, [HTML::CSS => 'title']);
+    TableHTML::OutputTd($str);
+    TableHTML::OutputTrFooter();
   }
 
   //境界線出力
   public static function OutputSeparator() {
-    Text::Output(self::GetSeparator());
+    TableHTML::OutputTr(TableHTML::Td('<hr>', [TableHTML::ATTR_COL => 2]), line: true);
   }
 
   //表示制御リンク出力
   public static function OutputToggle($group, $name) {
-    Text::Printf(self::GetToggle(),
-      $group, $group, $group, $name, $group, OptionMessage::TOGGLE_OFF,
-      $group, $group, $name, $group, OptionMessage::TOGGLE_ON
-    );
+    $js_format = "toggle_option_display('%s', %s)";
+    $url       = 'javascript:void(0)';
+
+    $list_on   = [HTML::ID => $group . '_on', HTML::CSS => $group];
+    $list_off  = [HTML::ID => $group . '_off'];
+    $js_on     = sprintf($js_format, $group, Switcher::OK);
+    $js_off    = sprintf($js_format, $group, Switcher::NG);
+    $label_on  = FormHTML::LabelClick($name, $js_on);
+    $label_off = FormHTML::LabelClick($name, $js_off);
+    $link_on   = LinkHTML::Generate($url, OptionMessage::TOGGLE_OFF);
+    $link_off  = LinkHTML::Generate($url, OptionMessage::TOGGLE_ON);
+
+    TableHTML::OutputTrHeader($list_on, true);
+    TableHTML::OutputTd($label_on, [HTML::CSS => 'title']);
+    TableHTML::OutputTd($link_on,  [HTML::ON  => $js_on]);
+    TableHTML::OutputTrFooter();
+
+    TableHTML::OutputTrHeader($list_off, true);
+    TableHTML::OutputTd($label_off, [HTML::CSS => 'title']);
+    TableHTML::OutputTd($link_off,  [HTML::ON  => $js_off]);
+    TableHTML::OutputTrFooter();
   }
 
   //JavaScript 出力
@@ -102,35 +125,6 @@ final class OptionFormHTML {
   //セレクタ個別項目生成
   public static function GenerateSelectorOption($code, $selected, $label) {
     return Text::Format(self::GetSelectorOption(), $code, $selected, $label);
-  }
-
-  //村作成オプションフォームタグ
-  private static function Get() {
-    return <<<EOF
-<tr%s>
-  <td class="title"><label for="%s">%s%s</label></td>
-  <td>%s</td>
-</tr>
-EOF;
-  }
-
-  //境界線タグ
-  private static function GetSeparator() {
-    return '<tr><td colspan="2"><hr></td></tr>';
-  }
-
-  //表示制御リンクタグ
-  private static function GetToggle() {
-    return <<<EOF
-<tr id="%s_on" class="%s">
-  <td class="title"><label onClick="toggle_option_display('%s', true)">%s</label></td>
-  <td onClick="toggle_option_display('%s', true)"><a href="javascript:void(0)">%s</a></td>
-</tr>
-<tr id="%s_off">
-  <td class="title"><label onClick="toggle_option_display('%s', false)">%s</label></td>
-  <td onClick="toggle_option_display('%s', false)"><a href="javascript:void(0)">%s</a></td>
-</tr>
-EOF;
   }
 
   //チェックボックスタグ

@@ -6,7 +6,7 @@ final class AdminConfig {
 
   /* 個別設定 */
   //-- デバッグモード (ServerConfig::DEBUG_MODE) --//
-  public static $notice_debug= true;	//有効時の警告メッセージ (true:表示する / false:しない)
+  public static $notice_debug = true;	//有効時の警告メッセージ (true:表示する / false:しない)
 
   //-- 初期設定 (setup) --//
   public static $setup_enable = false;	//有効設定 (true:有効にする / false:しない)

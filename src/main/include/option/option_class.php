@@ -843,7 +843,11 @@ trait OptionChaosBoost {
 
     if (ArrayFilter::IsAssoc($stack, 'fix')) { //個別指定
       foreach ($stack['fix'] as $role => $rate) {
-	$list[$role] = $rate;
+	if (ArrayFilter::IsKey($list, $role)) {
+	  $list[$role] += $rate;
+	} else {
+	  $list[$role]  = $rate;
+	}
       }
     }
     //Text::p($list, sprintf('◆%s[Fix]', $this->name));
@@ -851,8 +855,8 @@ trait OptionChaosBoost {
     if (ArrayFilter::IsAssoc($stack, 'boost')) { //全体指定
       $rate = ChaosConfig::${$this->name . '_fix_rate'};
       foreach ($stack['boost'] as $role) {
-	if (ArrayFilter::IsAssoc($list, $role)) {
-	  $list[$role] *= $rate;
+	if (ArrayFilter::IsKey($list, $role)) {
+	  $list[$role] += $rate;
 	} else {
 	  $list[$role]  = $rate;
 	}

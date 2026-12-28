@@ -305,6 +305,14 @@ final class GameOptionConfig {
     'n' => 'N：封マ村'
   ];
 
+  public static $generation_boost_enable  = true; //新世代出現モード
+  public static $generation_boost_list = [
+    ''  => 'なし',
+    'a' => 'A：１世代',
+    'b' => 'B：２世代',
+    'c' => 'C：３世代',
+  ];
+
   public static $museum_topping_enable = true; //博物館追加モード
   public static $museum_boost_enable   = true; //博物館倍率モード
 

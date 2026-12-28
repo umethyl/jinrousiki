@@ -42,7 +42,7 @@ final class OptionFilterData {
   public static $cast_chaos_fix_role = ['topping', 'museum_topping', 'gerd', 'detective'];
 
   //配役倍率/闇鍋モード用 (順番依存あり)
-  public static $cast_chaos_boost_role = ['museum_boost', 'boost_rate'];
+  public static $cast_chaos_boost_role = ['generation_boost', 'museum_boost', 'boost_rate'];
 
   //-- Cast::Execute() --//
   //身代わり君固定配役 (順番依存あり)

@@ -7,7 +7,7 @@
 <a href="#chaos_old"><?php OptionManager::OutputCaption('chaos'); ?> (旧設定)</a>
 </p>
 <p>
-<?php InfoHTML::OutputCategory(['topping', 'boost_rate', 'museum_topping', 'museum_boost']); ?>
+<?php InfoHTML::OutputCategory(['topping', 'boost_rate', 'generation_boost', 'museum_topping', 'museum_boost']); ?>
 </p>
 <p>
 <?php InfoHTML::OutputCategory(['chaos_open_cast', 'sub_role_limit', 'secret_sub_role']); ?>
@@ -51,7 +51,7 @@
     上限を超えると特定の役職に振り返られます (初期設定は<a href="new_role/mania.php#mania">神話マニア</a>)。
   </li>
 
-  <li><a href="#boost_rate"><?php OptionManager::OutputCaption('boost_rate'); ?></a>の影響を受けます。</li>
+  <li><a href="#boost_rate"><?php OptionManager::OutputCaption('boost_rate'); ?></a>・<a href="#generation_boost"><?php OptionManager::OutputCaption('generation_boost'); ?></a>・<a href="#museum_boost"><?php OptionManager::OutputCaption('museum_boost'); ?></a>の影響を受けます。</li>
 </ol>
 
 <h3 id="decide_role_sub">サブ役職</h3>
@@ -939,10 +939,18 @@
 <a href="new_role/mania.php">神話マニア陣営</a>の出現率が 0 になります。
 </pre>
 
+<h2 id="generation_boost"><?php OptionManager::OutputCaption('generation_boost'); ?> [Ver. 5.2.0 α7]</h2>
+<ol>
+<li>旧バージョンの <?php InfoHTML::OutputOptionList('boost_rate', ['a']); ?>相当です。</li>
+<li>1つ前のバージョンを「1世代」と表現しています。</li>
+<li>「2世代」を指定した場合は「1世代」と「2世代」の両方が適用されます。</li>
+<li>内容は設定ファイルで変更できます。</li>
+</ol>
+
 <h2 id="museum_topping"><?php OptionManager::OutputCaption('museum_topping'); ?> [Ver. 5.1.0 β1]</h2>
 <ol>
-<li>旧バージョンの新規実装から固定枠を追加します</li>
-<li>内容は設定ファイルで変更できます</li>
+<li>旧バージョンの新規実装から固定枠を追加します。</li>
+<li>内容は設定ファイルで変更できます。</li>
 </ol>
 
 <p>

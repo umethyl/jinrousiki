@@ -1538,6 +1538,31 @@ final class ChaosConfig {
 		       'mask_mania']]
   ];
 
+  public static $generation_boost_fix_rate = 10;
+  public static $generation_boost_list = [
+    'a' => ['boost' => [
+      //k5
+      'purify_medium', 'involve_common', 'returner', 'hood_returner',
+      'aspirate_returner', 'dummy_returner', 'psycho_pharmacist', 'decieve_mad',
+      'return_fox', 'mountain_ogre', 'elder_ogre', 'trap_avenger']],
+    'b' => ['boost' => [
+      //k5
+      'purify_medium', 'involve_common', 'returner', 'hood_returner',
+      'aspirate_returner', 'dummy_returner', 'psycho_pharmacist', 'decieve_mad',
+      'return_fox', 'mountain_ogre', 'elder_ogre', 'trap_avenger',
+      //k4
+      'corpse_servant', 'miasma_servant', 'jammer_servant','dummy_servant']],
+    'c' => ['boost' => [
+      //k5
+      'purify_medium', 'involve_common', 'returner', 'hood_returner',
+      'aspirate_returner', 'dummy_returner', 'psycho_pharmacist', 'decieve_mad',
+      'return_fox', 'mountain_ogre', 'elder_ogre', 'trap_avenger',
+      //k4
+      'corpse_servant', 'miasma_servant', 'jammer_servant','dummy_servant',
+      //k3
+      'seal_wolf', 'seal_fox']],
+  ];
+
   //-- 博物館モード(追加型) --//
   /* $topping_list とルールは同じ */
   public static $museum_topping_list = [
