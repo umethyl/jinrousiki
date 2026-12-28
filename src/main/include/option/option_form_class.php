@@ -8,7 +8,7 @@ class OptionForm {
     $class = '';
     foreach (OptionFormData::$order as $group => $name) {
       if (false === is_int($group)) {
-	$class = sprintf(' class="%s"', $group); //class 切り替え
+	$class = $group; //class 切り替え
       }
 
       if (null === $name) {
