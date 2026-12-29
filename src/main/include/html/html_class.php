@@ -43,7 +43,7 @@ final class HTML {
     }
     $str .= self::LoadCSS(sprintf('%s/%s', JINROU_CSS, $css));
     if (true === $close) {
-      $str .= self::GenerateBodyHeader();
+      $str .= self::BodyHeader();
     }
     return $str;
   }
@@ -54,7 +54,7 @@ final class HTML {
   }
 
   //BODY ヘッダ生成
-  public static function GenerateBodyHeader($css = null, $on_load = null) {
+  public static function BodyHeader($css = null, $on_load = null) {
     return Text::Format(self::GetBodyHeader(),
       isset($css)     ? self::LoadCSS($css) : '',
       isset($on_load) ? self::Attribute('onLoad', $on_load) : ''
@@ -106,7 +106,7 @@ final class HTML {
 
   //HTML BODY ヘッダ出力
   public static function OutputBodyHeader($css = null, $on_load = null) {
-    echo self::GenerateBodyHeader($css, $on_load);
+    echo self::BodyHeader($css, $on_load);
   }
 
   //警告メッセージ出力

@@ -129,7 +129,7 @@ EOF;
     $str .= JavaScriptHTML::Header();
     $str .= Text::Format($format, RQ::Get(RequestDataLogRoom::SCROLL), $timeout);
     $str .= JavaScriptHTML::Footer();
-    $str .= HTML::GenerateBodyHeader(null, 'auto_scroll();');
+    $str .= HTML::BodyHeader(null, 'auto_scroll();');
 
     return $str;
   }

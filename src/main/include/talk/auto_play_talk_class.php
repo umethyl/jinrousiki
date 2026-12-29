@@ -55,7 +55,7 @@ final class AutoPlayTalk extends StackStaticManager {
     $str  = HTML::Header($title, 'old_log');
     $str .= HTML::LoadCSS(JINROU_CSS . '/old_log_auto_play');
     $str .= JavaScriptHTML::Load('auto_play');
-    $str .= HTML::GenerateBodyHeader();
+    $str .= HTML::BodyHeader();
     return $str;
   }
 
