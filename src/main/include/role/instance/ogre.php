@@ -120,6 +120,7 @@ abstract class RoleAbility_ogre extends Role {
   final public function OgreAssassinKill() {
     foreach ($this->GetStack() as $id => $flag) {
       DB::$USER->Kill($id, DeadReason::OGRE_KILLED);
+      RoleUser::AssassinKillCounter(DB::$USER->ByID($id));
     }
   }
 

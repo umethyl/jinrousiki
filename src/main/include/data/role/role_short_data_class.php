@@ -92,6 +92,7 @@ final class RoleShortData {
     'returner'			=> '帰',
     'hood_returner'		=> '赤',
     'aspirate_returner'		=> '白雪',
+    'thorn_returner'		=> '茨姫',
     'revive_priest'		=> '天',
     'dummy_returner'		=> '夢還',
     'pharmacist'		=> '薬',

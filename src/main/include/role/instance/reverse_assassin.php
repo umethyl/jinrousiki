@@ -15,6 +15,7 @@ class Role_reverse_assassin extends Role_assassin {
       $target = DB::$USER->ByID($target_id);
       if ($target->IsLive(true)) {
 	DB::$USER->Kill($target->id, DeadReason::ASSASSIN_KILLED);
+	RoleUser::AssassinKillCounter($target);
       } elseif ($this->IgnoreResurrect($target)) {
 	continue;
       } else {
