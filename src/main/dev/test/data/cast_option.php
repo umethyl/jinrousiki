@@ -17,12 +17,12 @@
 
 //-- add_sub_role --//
 #RQ::AddTestRoom('option_role', 'decide');
-#RQ::AddTestRoom('option_role', 'gentleman');
 #RQ::AddTestRoom('option_role', 'sudden_death');
-#RQ::AddTestRoom('game_option', 'blinder');
-RQ::AddTestRoom('option_role', 'joker');
+#RQ::AddTestRoom('option_role', 'gentleman');
 #RQ::AddTestRoom('option_role', 'critical');
 #RQ::AddTestRoom('option_role', 'critical_chicken');
+#RQ::AddTestRoom('game_option', 'blinder');
+RQ::AddTestRoom('option_role', 'joker');
 
 //-- special --//
 #RQ::AddTestRoom('game_option', 'festival');

@@ -372,12 +372,12 @@
 
 <h2 id="special_option">特殊村設定</h2>
 <p>
-<?php InfoHTML::OutputCategory(['detective', 'liar', 'gentleman', 'passion', 'deep_sleep',
-'blinder', 'mind_open', 'critical', 'notice_critical', 'critical_chicken']); ?>
+<?php InfoHTML::OutputCategory(['weather', 'full_weather', 'detective', 'sudden_death',
+'perverseness', 'liar', 'passion', 'gentleman', 'critical', 'notice_critical']); ?>
 </p>
 <p>
-<?php InfoHTML::OutputCategory(['sudden_death', 'perverseness', 'joker', 'death_note',
-'weather', 'full_weather', 'festival']); ?>
+<?php InfoHTML::OutputCategory([ 'critical_chicken', 'strong_voice', 'blinder',
+'deep_sleep', 'mind_open', 'joker', 'death_note', 'festival']); ?>
 </p>
 <p>
 <?php InfoHTML::OutputCategory(['replace_human', 'full_mad', 'full_cupid', 'full_quiz',
@@ -392,6 +392,22 @@
 'change_angel', 'change_exchange_angel']); ?>
 </p>
 
+<h3 id="weather"><?php OptionManager::OutputCaption('weather'); ?> [Ver. 1.5.0 α2]</h3>
+<ul>
+<li><?php OptionManager::OutputExplain('weather'); ?></li>
+<li>発生するのは 3 の倍数の日です (3 → 6 → 9 → ...)</li>
+<li>各天候の発生率は設定ファイルで変更できます</li>
+<li>天候の詳細は専用ページを参照して下さい → <a href="weather.php">天候システム</a></li>
+</ul>
+
+<h3 id="full_weather"><?php OptionManager::OutputCaption('full_weather'); ?> [Ver. 3.0.0 β1]</h3>
+<ul>
+<li><?php OptionManager::OutputExplain('full_weather'); ?></li>
+<li>基本仕様は<a href="#weather"><?php OptionManager::OutputCaption('weather'); ?></a>を参照してください</li>
+<li><a href="#weather"><?php OptionManager::OutputCaption('weather'); ?></a>と同時に設定できません</li>
+<li><a href="#open_day">1日目</a>には適用されません</li>
+</ul>
+
 <h3 id="detective"><?php OptionManager::OutputCaption('detective'); ?> [Ver. 1.4.0 β10]</h3>
 <ul>
 <li><?php OptionManager::OutputExplain('detective'); ?></li>
@@ -402,16 +418,23 @@
 <li>「霊界探偵モード」はゲーム開始直後に探偵が死亡して、霊界に移動します。指示はGM経由で行います</li>
 </ul>
 
+<h3 id="sudden_death"><?php OptionManager::OutputCaption('sudden_death'); ?> [Ver. 1.4.0 α14]</h3>
+<ul>
+<li>全ユーザに<a href="new_role/sub_role.php#chicken_group">小心者系</a>のどれかがつきます</li>
+<li>配役制限がついているもの (例：<a href="new_role/sub_role.php#panelist">解答者</a>) はつきません</li>
+<li><a href="new_role/sub_role.php#impatience">短気</a>がつくのは最大で一人です</li>
+<li><a href="#perverseness"><?php OptionManager::OutputCaption('perverseness'); ?></a>と併用できません</li>
+</ul>
+
+<h3 id="perverseness"><?php OptionManager::OutputCaption('perverseness'); ?> [Ver. 1.4.0 α19]</h3>
+<ul>
+<li>全ユーザに<a href="new_role/sub_role.php#perverseness">天の邪鬼</a>がつきます</li>
+<li><a href="#sudden_death"><?php OptionManager::OutputCaption('sudden_death'); ?></a>と併用できません</li>
+</ul>
+
 <h3 id="liar"><?php OptionManager::OutputCaption('liar'); ?> [Ver. 1.4.0 α14]</h3>
 <ul>
 <li>全ユーザに一定の確率 (70% 程度) で<a href="new_role/sub_role.php#liar">狼少年</a>がつきます</li>
-</ul>
-
-<h3 id="gentleman"><?php OptionManager::OutputCaption('gentleman'); ?> [Ver. 1.4.0 α14]</h3>
-<ul>
-<li><?php OptionManager::OutputExplain('gentleman'); ?></li>
-<li><a href="new_role/sub_role.php#gentleman">紳士</a>・<a href="new_role/sub_role.php#lady">淑女</a>の発動率はランダム付加の場合と同じです</li>
-<li><a href="#chaos"><?php OptionManager::OutputCaption('chaos'); ?></a>でランダムに付加される時は個々の性別を参照していません</li>
 </ul>
 
 <h3 id="passion"><?php OptionManager::OutputCaption('passion'); ?> [Ver. 2.2.0 α4]</h3>
@@ -419,23 +442,11 @@
 <li>全ユーザに<a href="new_role/sub_role.php#passion">恋色迷彩</a>がつきます</li>
 </ul>
 
-<h3 id="deep_sleep"><?php OptionManager::OutputCaption('deep_sleep'); ?> [Ver. 1.4.0 β18]</h3>
+<h3 id="gentleman"><?php OptionManager::OutputCaption('gentleman'); ?> [Ver. 1.4.0 α14]</h3>
 <ul>
-<li><?php OptionManager::OutputExplain('deep_sleep'); ?></li>
-<li>観戦している人にも<a href="new_role/sub_role.php#deep_sleep">爆睡者</a>がつきます</li>
-<li>結果として、<a href="new_role/human.php#common_group">共有者</a>を騙ることが可能になります</li>
-</ul>
-
-<h3 id="blinder"><?php OptionManager::OutputCaption('blinder'); ?> [Ver. 1.4.0 β18]</h3>
-<ul>
-<li><?php OptionManager::OutputExplain('blinder'); ?></li>
-<li>観戦している人にも<a href="new_role/sub_role.php#blinder">目隠し</a>がつきます</li>
-</ul>
-
-<h3 id="mind_open"><?php OptionManager::OutputCaption('mind_open'); ?> [Ver. 1.4.0 β18]</h3>
-<ul>
-<li><?php OptionManager::OutputExplain('mind_open'); ?></li>
-<li><a href="new_role/sub_role.php#mind_open">公開者</a>の影響で、観戦している人も夜の発言を見ることができます</li>
+<li><?php OptionManager::OutputExplain('gentleman'); ?></li>
+<li><a href="new_role/sub_role.php#gentleman">紳士</a>・<a href="new_role/sub_role.php#lady">淑女</a>の発動率はランダム付加の場合と同じです</li>
+<li><a href="#chaos"><?php OptionManager::OutputCaption('chaos'); ?></a>でランダムに付加される時は個々の性別を参照していません</li>
 </ul>
 
 <h3 id="critical"><?php OptionManager::OutputCaption('critical'); ?> [Ver. 1.4.0 β15]</h3>
@@ -454,18 +465,28 @@
 <li><?php OptionManager::OutputExplain('critical_chicken'); ?></li>
 </ul>
 
-<h3 id="sudden_death"><?php OptionManager::OutputCaption('sudden_death'); ?> [Ver. 1.4.0 α14]</h3>
+<h3 id="strong_voice"><?php OptionManager::OutputCaption('strong_voice'); ?> [Ver. 5.2.0 α7]</h3>
 <ul>
-<li>全ユーザに<a href="new_role/sub_role.php#chicken_group">小心者系</a>のどれかがつきます</li>
-<li>配役制限がついているもの (例：<a href="new_role/sub_role.php#panelist">解答者</a>) はつきません</li>
-<li><a href="new_role/sub_role.php#impatience">短気</a>がつくのは最大で一人です</li>
-<li><a href="#perverseness"><?php OptionManager::OutputCaption('perverseness'); ?></a>と併用できません</li>
+<li><?php OptionManager::OutputExplain('strong_voice'); ?></li>
 </ul>
 
-<h3 id="perverseness"><?php OptionManager::OutputCaption('perverseness'); ?> [Ver. 1.4.0 α19]</h3>
+<h3 id="blinder"><?php OptionManager::OutputCaption('blinder'); ?> [Ver. 1.4.0 β18]</h3>
 <ul>
-<li>全ユーザに<a href="new_role/sub_role.php#perverseness">天の邪鬼</a>がつきます</li>
-<li><a href="#sudden_death"><?php OptionManager::OutputCaption('sudden_death'); ?></a>と併用できません</li>
+<li><?php OptionManager::OutputExplain('blinder'); ?></li>
+<li>観戦している人にも<a href="new_role/sub_role.php#blinder">目隠し</a>がつきます</li>
+</ul>
+
+<h3 id="deep_sleep"><?php OptionManager::OutputCaption('deep_sleep'); ?> [Ver. 1.4.0 β18]</h3>
+<ul>
+<li><?php OptionManager::OutputExplain('deep_sleep'); ?></li>
+<li>観戦している人にも<a href="new_role/sub_role.php#deep_sleep">爆睡者</a>がつきます</li>
+<li>結果として、<a href="new_role/human.php#common_group">共有者</a>を騙ることが可能になります</li>
+</ul>
+
+<h3 id="mind_open"><?php OptionManager::OutputCaption('mind_open'); ?> [Ver. 1.4.0 β18]</h3>
+<ul>
+<li><?php OptionManager::OutputExplain('mind_open'); ?></li>
+<li><a href="new_role/sub_role.php#mind_open">公開者</a>の影響で、観戦している人も夜の発言を見ることができます</li>
 </ul>
 
 <h3 id="joker"><?php OptionManager::OutputCaption('joker'); ?> [Ver. 1.4.0 β21]</h3>
@@ -487,22 +508,6 @@
 <pre>
 身代わり君には配布されない仕様に変更
 </pre>
-
-<h3 id="weather"><?php OptionManager::OutputCaption('weather'); ?> [Ver. 1.5.0 α2]</h3>
-<ul>
-<li><?php OptionManager::OutputExplain('weather'); ?></li>
-<li>発生するのは 3 の倍数の日です (3 → 6 → 9 → ...)</li>
-<li>各天候の発生率は設定ファイルで変更できます</li>
-<li>天候の詳細は専用ページを参照して下さい → <a href="weather.php">天候システム</a></li>
-</ul>
-
-<h3 id="full_weather"><?php OptionManager::OutputCaption('full_weather'); ?> [Ver. 3.0.0 β1]</h3>
-<ul>
-<li><?php OptionManager::OutputExplain('full_weather'); ?></li>
-<li>基本仕様は<a href="#weather"><?php OptionManager::OutputCaption('weather'); ?></a>を参照してください</li>
-<li><a href="#weather"><?php OptionManager::OutputCaption('weather'); ?></a>と同時に設定できません</li>
-<li><a href="#open_day">1日目</a>には適用されません</li>
-</ul>
 
 <h3 id="festival"><?php OptionManager::OutputCaption('festival'); ?> [Ver. 1.4.0 β9]</h3>
 <ul>

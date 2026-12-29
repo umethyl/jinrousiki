@@ -56,8 +56,9 @@ final class OptionFilterData {
 
   //ユーザーサブ役職配役
   public static $cast_user_sub_role = [
-    'decide', 'authority', 'joker', 'deep_sleep', 'blinder', 'mind_open', 'perverseness',
-    'liar', 'gentleman', 'passion', 'critical', 'critical_chicken', 'sudden_death', 'quiz'
+    'decide', 'authority', 'sudden_death', 'perverseness', 'liar', 'passion', 'gentleman',
+    'critical', 'critical_chicken', 'strong_voice', 'blinder', 'deep_sleep', 'mind_open',
+    'joker', 'quiz'
   ];
 
   //ユーザーサブ役職配役 (闇鍋モード)

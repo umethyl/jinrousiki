@@ -10,7 +10,7 @@ class Option_liar extends OptionCheckbox {
   }
 
   public function GetExplain() {
-    return 'ランダムで「狼少年」がつきます';
+    return '全員にランダムで「狼少年」がつきます';
   }
 
   protected function IgnoreCastUserSubRoleAll($id) {
