@@ -58,7 +58,7 @@ final class OldLogHTML {
     } elseif (RQ::Fetch()->reverse_log && RQ::Get(RequestDataLogRoom::SCROLL) > 0) {
       $str = self::GenerateScrollHeader($title);
     } else {
-      $str = HTML::GenerateHeader($title, 'old_log', true);
+      $str = HTML::Header($title, 'old_log', true);
     }
     $str .= Text::Join(
       LinkHTML::Generate(URL::GetHeaderDB('old_log'), Message::BACK),
@@ -124,7 +124,7 @@ EOF;
     } else {
       $timeout = 1;
     }
-    $str  = HTML::GenerateHeader($title, 'old_log');
+    $str  = HTML::Header($title, 'old_log');
     $str .= JavaScriptHTML::Load('auto_scroll');
     $str .= JavaScriptHTML::Header();
     $str .= Text::Format($format, RQ::Get(RequestDataLogRoom::SCROLL), $timeout);

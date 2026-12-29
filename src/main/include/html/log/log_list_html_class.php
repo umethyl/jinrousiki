@@ -128,7 +128,7 @@ final class LogListHTML {
 
   //ヘッダ生成
   private static function GenerateHeader(PageLinkBuilder $builder) {
-    $str  = HTML::GenerateHeader(ServerConfig::TITLE . OldLogMessage::TITLE, 'old_log_list', true);
+    $str  = HTML::Header(ServerConfig::TITLE . OldLogMessage::TITLE, 'old_log_list', true);
     $str .= self::GenerateTitle();
     $str .= DivHTML::Header(line: true);
     $str .= self::GenerateTableHeader($builder);

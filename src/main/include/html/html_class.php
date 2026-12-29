@@ -36,7 +36,7 @@ final class HTML {
   }
 
   //共通 HTML ヘッダ生成
-  public static function GenerateHeader($title, $css = null, $close = false) {
+  public static function Header($title, $css = null, $close = false) {
     $str = Text::Format(self::GetHeader(), ServerConfig::ENCODE, $title);
     if (null === $css) {
       $css = 'action';
@@ -87,7 +87,7 @@ final class HTML {
 
   //共通 HTML ヘッダ出力
   public static function OutputHeader($title, $css = null, $close = false) {
-    echo self::GenerateHeader($title, $css, $close);
+    echo self::Header($title, $css, $close);
   }
 
   //HTML フッタ出力
