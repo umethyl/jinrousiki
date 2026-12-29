@@ -9,7 +9,12 @@ final class GameOptionInfoHTML {
   //追加役職の説明出力
   public static function OutputAddRole($role) {
     OptionManager::OutputExplain($role);
-    printf(GameOptionInfoMessage::ADD_ROLE, CastConfig::$$role);
+    if (OptionManager::CastEnableByOver($role)) {
+      $format = GameOptionInfoMessage::ADD_ROLE_MORE;
+    } else {
+      $format = GameOptionInfoMessage::ADD_ROLE_LESS;
+    }
+    printf($format, CastConfig::$$role);
   }
 
   //村人置換系オプションのサーバ設定出力

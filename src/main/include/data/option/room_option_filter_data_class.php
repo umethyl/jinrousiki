@@ -62,8 +62,8 @@ final class RoomOptionFilterData {
   //-- RoomOptionManager::LoadPostNormal() --//
   //普通村併用
   public static $add_normal = [
-    'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf', 'tongue_wolf', 'possessed_wolf',
-    'sirius_wolf', 'mad', 'fox', 'no_fox', 'child_fox', 'depraver', 'medium'
+    'no_common', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf', 'tongue_wolf',
+    'possessed_wolf', 'sirius_wolf', 'mad', 'fox', 'no_fox', 'child_fox', 'depraver', 'medium'
   ];
 
   //キューピッド村併用不可

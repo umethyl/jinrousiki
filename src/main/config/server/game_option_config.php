@@ -77,6 +77,9 @@ final class GameOptionConfig {
 
   //-- 追加役職設定 --//
   //必要人数は CastConfig の同名オプション参照 (例： $poison_enable => CastConfig::$poison)
+  public static $no_common_enable  = true; //共有者なし
+  public static $default_no_common = false;
+
   public static $poison_enable  = true; //埋毒者
   public static $default_poison = true;
 

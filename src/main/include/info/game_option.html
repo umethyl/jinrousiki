@@ -258,8 +258,8 @@
 (例：村人1の場合、<a href="#poison"><?php OptionManager::OutputCaption('poison'); ?></a>は適用されない)</li>
 </ul>
 <p>
-<?php InfoHTML::OutputCategory(['poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf',
-'tongue_wolf', 'possessed_wolf', 'sirius_wolf']); ?>
+<?php InfoHTML::OutputCategory(['no_common', 'poison', 'assassin', 'wolf', 'boss_wolf',
+'poison_wolf', 'tongue_wolf', 'possessed_wolf', 'sirius_wolf']); ?>
 </p>
 <p>
 <?php InfoHTML::OutputCategory(['mad', 'fox', 'no_fox', 'child_fox', 'depraver', 'cupid',
@@ -268,6 +268,11 @@
 <p>
 <?php InfoHTML::OutputCategory(['decide', 'authority']); ?>
 </p>
+
+<h3 id="no_common"><?php OptionManager::OutputCaption('no_common'); ?> [Ver. 5.2.0 α7]</h3>
+<ul>
+<li><?php GameOptionInfoHTML::OutputAddRole('no_common'); ?></li>
+</ul>
 
 <h3 id="poison"><?php OptionManager::OutputCaption('poison'); ?></h3>
 <ul>

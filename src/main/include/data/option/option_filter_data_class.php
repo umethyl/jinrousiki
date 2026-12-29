@@ -30,9 +30,9 @@ final class OptionFilterData {
 
   //追加配役/普通村
   public static $cast_add_role = [
-    'detective', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf', 'tongue_wolf',
-    'possessed_wolf', 'sirius_wolf', 'mad', 'fox', 'no_fox', 'child_fox', 'depraver', 'cupid',
-    'medium', 'mania'
+    'no_common', 'detective', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf',
+    'tongue_wolf', 'possessed_wolf', 'sirius_wolf', 'mad', 'fox', 'no_fox', 'child_fox',
+    'depraver', 'cupid', 'medium', 'mania'
   ];
 
   //追加配役/特殊配役村
