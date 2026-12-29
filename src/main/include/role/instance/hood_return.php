@@ -42,5 +42,6 @@ abstract class RoleAbility_revive_return extends Role {
   }
 }
 
+//-- 頭巾 --//
 class Role_hood_return extends RoleAbility_revive_return {
 }

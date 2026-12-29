@@ -390,6 +390,15 @@ final class RoleUser {
     return false;
   }
 
+  //暗殺死カウンター
+  public static function AssassinKillCounter(User $user) {
+    foreach (RoleFilterData::$assassin_kill_counter as $role) {
+      if ($user->IsRole($role)) {
+	RoleLoader::Load($role)->AssassinKillCounter($user);
+      }
+    }
+  }
+
   //厄払い
   public static function GuardCurse(User $user, $curse = true) {
     $type  = 'guard_curse';

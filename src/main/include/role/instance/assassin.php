@@ -73,6 +73,7 @@ class Role_assassin extends Role {
   public function AssassinKill() {
     foreach ($this->GetStack() as $id => $flag) {
       DB::$USER->Kill($id, DeadReason::ASSASSIN_KILLED);
+      RoleUser::AssassinKillCounter(DB::$USER->ByID($id));
     }
   }
 }

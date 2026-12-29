@@ -93,6 +93,7 @@ final class RoleData {
     'returner'			=> '帰還者',
     'hood_returner'		=> '赤ずきん',
     'aspirate_returner'		=> '白雪姫',
+    'thorn_returner'		=> 'いばら姫',
     'revive_priest'		=> '天人',
     'dummy_returner'		=> '夢還人',
     'pharmacist'		=> '薬師',

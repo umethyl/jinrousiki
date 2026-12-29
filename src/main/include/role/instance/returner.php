@@ -7,7 +7,7 @@
   ・生還：能力有効
 */
 //-- 帰還者の基礎クラス --//
-class RoleAbility_returner extends Role {
+abstract class RoleAbility_returner extends Role {
   public function IsCloseCast() {
     foreach (DB::$USER->GetRoleUser($this->role) as $user) {
       if ($user->IsDummyBoy()) {
@@ -41,6 +41,32 @@ class RoleAbility_returner extends Role {
   }
 }
 
+//-- 帰還者の基礎クラス(仮死型) --//
+abstract class RoleAbility_suspend_returner extends RoleAbility_returner {
+  //霊界非公開 (未発動 + 生存 / 未発動 + 死亡 + 仮死所持)
+  public function IsCloseCast() {
+    $sub_role = $this->GetReturnRole();
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy()) {
+	continue;
+      }
+
+      if (RoleUser::IsActiveReviveReturn($user)) {
+	if ($user->IsLive() || $user->IsRole($sub_role)) {
+	  return true;
+	}
+      }
+    }
+    return false;
+  }
+
+  //生還判定役職取得
+  protected function GetReturnRole() {
+    return 'suspend_return';
+  }
+}
+
+//-- 帰還者 --//
 class Role_returner extends RoleAbility_returner {
   public function VoteKillAction() {
     //2日目限定

@@ -281,8 +281,12 @@ class RoleMessageList {
     'type' => 'returner', 'delimiter' => ['^' => 'wolf']];
 
   public $aspirate_returner = [
-    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#白雪姫#です。_処刑_時に発動する^毒^に優先的に中ってしまいますが、中ったら:蘇生:できます。",
-    'type' => 'returner', 'delimiter' => ['_' => 'vote', '^' => 'poison', ':' => 'revive']];
+    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#白雪姫#です。^処刑^時に発動する:毒:に優先的に中ってしまいますが、中ったら_蘇生_できます。",
+    'type' => 'returner', 'delimiter' => ['^' => 'vote', ':' => 'poison']];
+
+  public $thorn_returner = [
+    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#いばら姫#です。^暗殺^で死亡した場合は_蘇生_できます。",
+    'type' => 'returner', 'delimiter' => ['^' => 'assassin']];
 
   public $revive_priest = [
     'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#天人#です。初日に一度天に帰って下界の様子を眺める事になります。後で颯爽と降臨して華麗に村を勝利に導きましょう！",
