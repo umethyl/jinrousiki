@@ -148,7 +148,7 @@ final class LogListHTML {
     $path  = $url . 'img/title/old_log.jpg';
     $title = ImageHTML::GenerateTitle(OldLogMessage::TITLE, OldLogMessage::TITLE);
 
-    return HTML::GenerateP($back) . ImageHTML::Generate($path, $title, '') . Text::BRLF;
+    return TextHTML::P($back, line: true) . ImageHTML::Generate($path, $title, '') . Text::BRLF;
   }
 
   //テーブルヘッダ生成

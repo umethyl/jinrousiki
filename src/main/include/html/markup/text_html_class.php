@@ -2,14 +2,30 @@
 //-- HTML 生成クラス (text 拡張) --//
 final class TextHTML {
   const B = 'b';
+  const P = 'p';
+
+  //p 生成
+  public static function P(string $str, array $list = [], bool $line = false) {
+    return self::PHeader($list) . $str . self::PFooter($line);
+  }
+
+  //p ヘッダ生成
+  public static function PHeader(array $list = [], bool $line = false) {
+    return HTML::TagHeader(self::P, $list, $line);
+  }
 
   //b フッタ生成
   public static function BFooter(bool $line = false) {
     return HTML::TagFooter(self::B, $line);
   }
 
+  //p フッタ生成
+  public static function PFooter(bool $line = false) {
+    return HTML::TagFooter(self::P, $line);
+  }
+
   //p 出力
-  public static function OutputP($str) {
-    echo HTML::GenerateP($str);
+  public static function OutputP(string $str, array $list = [], bool $line = true) {
+    echo self::P($str, $list, $line);
   }
 }
