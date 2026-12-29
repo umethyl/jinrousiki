@@ -74,7 +74,7 @@ final class OldLogHTML {
     $str .= Text::LineFeed(RQ::Fetch()->GetURL());
     if (DB::$ROOM->IsOn(RoomMode::AUTO_PLAY)) {
       $str .= sprintf('<a href="#game_top" onClick="start_auto_play();">%s</a>', '開始');
-      $str .= ' ' . HTML::GenerateSpan('終了', null, 'auto_play_end');
+      $str .= ' ' . SpanHTML::Generate('終了', [HTML::ID => 'auto_play_end']);
     } elseif (RQ::Get(RequestDataLogRoom::AUTO_PLAY)) {
       $str .= Text::BRLF . OldLogMessage::AUTO_PLAY_ON . ' ';
       $str .= RQ::Fetch()->GetAutoPlayURL();

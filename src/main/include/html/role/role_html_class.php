@@ -8,7 +8,7 @@ final class RoleHTML {
     }
 
     if (DB::$SELF->IsDead()) {
-      echo HTML::GenerateSpan(RoleAbilityMessage::DEAD, 'ability ability-dead') . Text::BR;
+      echo SpanHTML::GenerateCSS(RoleAbilityMessage::DEAD, 'ability ability-dead') . Text::BR;
       //死亡時強制表示役職
       foreach (RoleLoader::LoadUser(DB::$SELF, 'display_dead') as $filter) {
 	$filter->OutputAbility();
@@ -87,7 +87,7 @@ final class RoleHTML {
     if (null === DB::$SELF->target_no) {
       $result = HTML::GenerateWarning(RoleAbilityMessage::NOT_VOTED);
       DivHTML::Output($vote_count . $result, [HTML::CSS => 'self-vote']);
-      echo HTML::GenerateSpan(RoleAbilityMessage::VOTE_KILL, 'ability vote-do') . Text::BRLF;
+      echo SpanHTML::GenerateCSS(RoleAbilityMessage::VOTE_KILL, 'ability vote-do') . Text::BRLF;
     } else {
       $user   = DB::$USER->ByVirtual(DB::$SELF->target_no);
       $result = $user->handle_name . RoleAbilityMessage::SETTLE_VOTED;
@@ -101,7 +101,7 @@ final class RoleHTML {
     if (count($stack) > 0) {
       $str = self::GetVoteNightVotedMessage($stack, $type, $not_type);
     }
-    echo HTML::GenerateSpan($str, 'ability ' . $class) . Text::BRLF;
+    echo SpanHTML::GenerateCSS($str, 'ability ' . $class) . Text::BRLF;
   }
 
   //能力発動結果表示

@@ -456,9 +456,9 @@ final class User extends StackManager {
     //メイン役職を取得
     $camp = $this->GetCamp();
     $name = RoleDataManager::GetShortName($this->main_role);
-    $str  = $camp == Camp::HUMAN ? $name : HTML::GenerateSpan($name, $camp);
+    $str  = $camp == Camp::HUMAN ? $name : SpanHTML::GenerateCSS($name, $camp);
     if (true === $main_only) {
-      $str = $this->handle_name . HTML::GenerateSpan(' ' . Text::QuoteBracket($str), 'add-role');
+      $str = $this->handle_name . SpanHTML::GenerateCSS(' ' . Text::QuoteBracket($str), 'add-role');
       if (isset($this->role_id)) {
 	DB::$USER->short_role_main[$this->role_id] = $str;
       }
@@ -474,18 +474,18 @@ final class User extends StackManager {
       case 'fake_lovers':
       case 'possessed_exchange':
       case 'letter_exchange':
-	$str .= HTML::GenerateSpan($name, 'lovers');
+	$str .= SpanHTML::GenerateCSS($name, 'lovers');
 	break;
 
       case 'infected':
       case 'psycho_infected':
-	$str .= HTML::GenerateSpan($name, 'vampire');
+	$str .= SpanHTML::GenerateCSS($name, 'vampire');
 	break;
 
       case 'rival':
       case 'enemy':
       case 'supported':
-	$str .= HTML::GenerateSpan($name, 'duelist');
+	$str .= SpanHTML::GenerateCSS($name, 'duelist');
 	break;
 
       default:
@@ -495,7 +495,8 @@ final class User extends StackManager {
     }
     $uname = (true === $heaven) ? $this->uname : DB::$USER->TraceExchange($this->id)->uname;
     $css   = 'add-role';
-    $str   = HTML::GenerateSpan(' ' . Text::QuoteBracket($str) . ' ' . Text::Quote($uname), $css);
+    $text  = ' ' . Text::QuoteBracket($str) . ' ' . Text::Quote($uname);
+    $str   = SpanHTML::GenerateCSS($text, $css);
     if (isset($this->role_id) && ! $this->IsRole('possessed_exchange')) {
       DB::$USER->short_role[$this->role_id] = $str;
     }

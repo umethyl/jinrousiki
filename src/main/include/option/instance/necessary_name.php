@@ -31,7 +31,7 @@ class Option_necessary_name extends OptionCheckbox {
     } else {
       $message = UserManagerMessage::NECESSARY_NAME;
     }
-    return Text::BR . HTML::GenerateSpan($message);
+    return Text::BR . SpanHTML::Generate($message);
   }
 
   //ユーザー名入力エラーチェック

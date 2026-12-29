@@ -49,17 +49,17 @@ final class TalkHTML {
 
   //追加情報生成
   public static function GenerateInfo($sentence) {
-    return HTML::GenerateSpan(Text::Quote($sentence));
+    return SpanHTML::Generate(Text::Quote($sentence));
   }
 
   //追加情報生成 (独り言)
   public static function GenerateSelfTalk() {
-    return HTML::GenerateSpan(TalkMessage::SELF_TALK);
+    return SpanHTML::Generate(TalkMessage::SELF_TALK);
   }
 
   //時刻生成
   public static function GenerateTime($time) {
-    return HTML::GenerateSpan(Text::Quote($time), TalkCSS::DATE);
+    return SpanHTML::GenerateCSS(Text::Quote($time), TalkCSS::DATE);
   }
 
   //発言タグ

@@ -8,33 +8,6 @@ final class HTML {
   const ON    = 'onClick';
 
   //共通タグ生成
-  public static function GenerateTag($name, $str, $class = null, $id = null, $align = null) {
-    $header = self::GenerateTagHeader($name, $class, $id, $align);
-    $footer = self::GenerateTagFooter($name);
-    return $header . $str . $footer;
-  }
-
-  //共通タグヘッダ生成
-  private static function GenerateTagHeader($name, $class = null, $id = null, $align = null) {
-    $str = $name;
-    if (true === isset($id)) {
-      $str .= self::GenerateAttribute('id', $id);
-    }
-    if (true === isset($class)) {
-      $str .= self::GenerateAttribute('class', $class);
-    }
-    if (true === isset($align)) {
-      $str .= self::GenerateAttribute('align', $align);
-    }
-    return Text::Quote($str, '<', '>');
-  }
-
-  //共通タグフッタ生成
-  private static function GenerateTagFooter($name) {
-    return Text::Quote($name, '</', '>');
-  }
-
-  //共通タグ生成
   public static function Tag(string $tag, string $str = '', array $list = [], bool $line = false) {
     return self::TagHeader($tag, $list) . $str . self::TagFooter($tag, $line);
   }
@@ -86,11 +59,6 @@ final class HTML {
       isset($css)     ? self::LoadCSS($css) : '',
       isset($on_load) ? self::GenerateAttribute('onLoad', $on_load) : ''
     );
-  }
-
-  //span 生成
-  public static function GenerateSpan($str, $class = null, $id = null) {
-    return self::GenerateTag('span', $str, $class, $id);
   }
 
   //窓を閉じてもらうメッセージを生成

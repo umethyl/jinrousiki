@@ -166,7 +166,7 @@ final class GameHTML {
       $str .= Text::BR . $live;
 
       if ($stack->before && $stack->temporary_gm && $id == $stack->temporary_gm_id) { //仮GM
-	$str .= Text::BR . HTML::GenerateSpan(Text::QuoteBracket(GameMessage::TEMPORARY_GM));
+	$str .= Text::BR . SpanHTML::Generate(Text::QuoteBracket(GameMessage::TEMPORARY_GM));
       }
 
       $str .= TableHTML::TdFooter(true);
@@ -334,7 +334,7 @@ final class GameHTML {
       }
 
       self::OutputTimer($end_time, $sound_type, $alert_flag);
-      $game_top .= Text::LF . HTML::GenerateSpan('', null, 'vote_alert');
+      $game_top .= Text::LF . SpanHTML::Generate('', [HTML::ID => 'vote_alert']);
     }
 
     HTML::OutputBodyHeader(null, $on_load);
