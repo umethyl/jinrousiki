@@ -92,7 +92,7 @@ final class RoleTestController extends JinrouController {
     Text::d();
 
     $stack = [
-      'gerd', 'disable_gerd', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf',
+      'gerd', 'disable_gerd', 'no_common', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf',
       'tongue_wolf', 'possessed_wolf', 'sirius_wolf', 'mad', 'fox', 'no_fox', 'child_fox',
       'depraver', 'cupid', 'medium', 'mania', 'detective', 'festival', 'limit_off', 'increment'
     ];
@@ -184,7 +184,7 @@ final class RoleTestController extends JinrouController {
 
     //普通村向けオプション
     $option_stack = [
-      'gerd', 'disable_gerd', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf',
+      'gerd', 'disable_gerd', 'no_common', 'poison', 'assassin', 'wolf', 'boss_wolf', 'poison_wolf',
       'tongue_wolf', 'possessed_wolf', 'sirius_wolf', 'mad', 'fox', 'no_fox', 'child_fox',
       'depraver', 'cupid', 'medium', 'mania', 'detective'
     ];

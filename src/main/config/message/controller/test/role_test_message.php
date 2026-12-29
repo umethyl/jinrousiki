@@ -20,6 +20,7 @@ class RoleTestMessage {
   public static $museum_boost		= '博物館(倍率)';
   public static $gerd			= 'ゲルト君';
   public static $disable_gerd		= 'ゲルト君無効';
+  public static $no_common		= '共有なし';
   public static $poison			= '毒';
   public static $assassin		= '暗殺';
   public static $wolf			= '人狼';

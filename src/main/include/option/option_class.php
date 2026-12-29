@@ -62,6 +62,11 @@ final class OptionManager {
     echo OptionLoader::LoadFile($name) ? OptionLoader::Load($name)->GetExplain() : '';
   }
 
+  //人数を超えたら発動する判定取得
+  public static function CastEnableByOver($name) {
+    return OptionLoader::LoadFile($name) ? OptionLoader::Load($name)->CastEnableByOver() : false;
+  }
+
   //-- Cast --//
   //基礎配役取得
   public static function GetCastBase($user_count) {
@@ -484,9 +489,15 @@ abstract class OptionCheckbox extends Option {
     }
   }
 
+  //人数を超えたら発動する判定
+  public function CastEnableByOver() {
+    return true;
+  }
+
   protected function GetRoomCaptionFooter() {
     if (isset(CastConfig::${$this->name}) && is_int(CastConfig::${$this->name})) {
-      return $this->GetRoomCaptionConfig('%d人～', CastConfig::${$this->name});
+      $format = $this->CastEnableByOver() ? '%d人～' : '～%d人';
+      return $this->GetRoomCaptionConfig($format, CastConfig::${$this->name});
     } else {
       return '';
     }

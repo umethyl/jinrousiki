@@ -82,6 +82,7 @@ class CastConfig {
 
   /* 役職出現人数 */
   //各役職の出現に必要な人数を設定する
+  public static $no_common      = 14; //共有者なし	[共有者2 → 村人2]
   public static $poison         = 20; //埋毒者		[村人2 → 埋毒者1、人狼1]
   public static $assassin       = 22; //暗殺者		[村人2 → 暗殺者1、人狼1]
   public static $wolf           = 20; //人狼追加	[村人1 → 人狼1]
