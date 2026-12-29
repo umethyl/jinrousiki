@@ -81,7 +81,7 @@ final class RoomOptionFilterData {
 
   //クイズ村以外併用
   public static $add_without_quiz = [
-    'detective', 'full_weather', 'festival', 'change_common_selector',
+    'full_weather', 'detective', 'festival', 'change_common_selector',
     'change_mad_selector', 'change_cupid_selector'
   ];
 
@@ -91,7 +91,7 @@ final class RoomOptionFilterData {
   //-- RoomOptionManager::LoadPostCommonSubRole() --//
   //標準サブ役職
   public static $add_sub_role = [
-    'no_silence', 'liar', 'gentleman', 'passion', 'deep_sleep', 'mind_open', 'blinder',
-    'critical', 'notice_critical', 'critical_chicken', 'joker', 'death_note'
+    'no_silence', 'liar', 'passion', 'gentleman', 'critical', 'notice_critical', 'critical_chicken',
+    'strong_voice', 'blinder', 'deep_sleep', 'mind_open', 'joker', 'death_note'
   ];
 }

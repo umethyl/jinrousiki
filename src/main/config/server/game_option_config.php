@@ -132,26 +132,29 @@ final class GameOptionConfig {
   public static $default_authority = false;
 
   //-- 特殊村設定 --//
+  public static $weather_enable  = true; //天候あり
+  public static $default_weather = false;
+
+  public static $full_weather_enable  = true; //天変地異
+  public static $default_full_weather = false;
+
   public static $detective_enable  = true; //探偵村
   public static $default_detective = false;
+
+  public static $sudden_death_enable  = true; //虚弱体質村
+  public static $default_sudden_death = false;
+
+  public static $perverseness_enable  = true; //天邪鬼村
+  public static $default_perverseness = false;
 
   public static $liar_enable  = true; //狼少年村
   public static $default_liar = false;
 
-  public static $gentleman_enable  = true; //紳士・淑女村
-  public static $default_gentleman = false;
-
   public static $passion_enable  = true; //恋色迷彩村
   public static $default_passion = false;
 
-  public static $deep_sleep_enable  = true; //静寂村
-  public static $default_deep_sleep = false;
-
-  public static $blinder_enable  = true; //宵闇村
-  public static $default_blinder = false;
-
-  public static $mind_open_enable  = true; //白夜村
-  public static $default_mind_open = false;
+  public static $gentleman_enable  = true; //紳士・淑女村
+  public static $default_gentleman = false;
 
   public static $critical_enable  = true; //急所村
   public static $default_critical = false;
@@ -162,23 +165,23 @@ final class GameOptionConfig {
   public static $critical_chicken_enable  = true; //腰痛村
   public static $default_critical_chicken = false;
 
-  public static $sudden_death_enable  = true; //虚弱体質村
-  public static $default_sudden_death = false;
+  public static $strong_voice_enable  = true; //大声村
+  public static $default_strong_voice = false;
 
-  public static $perverseness_enable  = true; //天邪鬼村
-  public static $default_perverseness = false;
+  public static $blinder_enable  = true; //宵闇村
+  public static $default_blinder = false;
+
+  public static $deep_sleep_enable  = true; //静寂村
+  public static $default_deep_sleep = false;
+
+  public static $mind_open_enable  = true; //白夜村
+  public static $default_mind_open = false;
 
   public static $joker_enable  = true; //ババ抜き村
   public static $default_joker = false;
 
   public static $death_note_enable  = true; //デスノート村
   public static $default_death_note = false;
-
-  public static $weather_enable  = true; //天候あり
-  public static $default_weather = false;
-
-  public static $full_weather_enable  = true; //天変地異
-  public static $default_full_weather = false;
 
   public static $festival_enable  = true; //お祭り村
   public static $default_festival = false;
