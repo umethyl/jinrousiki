@@ -141,16 +141,6 @@ final class HTML {
     echo self::GenerateBodyHeader($css, $on_load);
   }
 
-  //fieldset ヘッダ出力
-  public static function OutputFieldsetHeader($str) {
-    Text::Printf(self::GetFieldsetHeader(), $str);
-  }
-
-  //fieldset フッタ出力
-  public static function OutputFieldsetFooter() {
-    Text::Output(self::GenerateTagFooter('fieldset'));
-  }
-
   //警告メッセージ出力
   public static function OutputWarning($str) {
     Text::Output(self::GenerateWarning($str), true);
@@ -220,14 +210,6 @@ EOF;
     return <<<EOF
 %s</head>
 <body%s>
-EOF;
-  }
-
-  //フィールドセットヘッダタグ
-  private static function GetFieldsetHeader() {
-    return <<<EOF
-<fieldset>
-<legend>%s</legend>
 EOF;
   }
 

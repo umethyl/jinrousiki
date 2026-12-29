@@ -25,23 +25,23 @@ final class IconViewHTML {
     } elseif (RQ::Fetch()->Enable(RequestDataIcon::MULTI)) {
       self::OutputMultiEdit();
     } else {
-      HTML::OutputFieldsetHeader(IconMessage::TITLE);
+      FieldsetHTML::OutputHeader(IconMessage::TITLE);
       IconHTML::Output('icon_view');
     }
-    HTML::OutputFieldsetFooter();
+    FieldsetHTML::OutputFooter();
   }
 
   //個別編集ページ出力
   private static function OutputSingleEdit() {
     self::OutputLink();
-    HTML::OutputFieldsetHeader(IconMessage::EDIT);
+    FieldsetHTML::OutputHeader(IconMessage::EDIT);
     self::OutputSingleEditForm();
   }
 
   //一括編集ページ出力
   private static function OutputMultiEdit() {
     self::OutputLink();
-    HTML::OutputFieldsetHeader(IconMessage::EDIT . Text::Quote(IconMessage::MULTI_EDIT));
+    FieldsetHTML::OutputHeader(IconMessage::EDIT . Text::Quote(IconMessage::MULTI_EDIT));
     self::OutputMultiEditForm();
   }
 
