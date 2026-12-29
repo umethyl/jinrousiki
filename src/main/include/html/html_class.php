@@ -15,7 +15,7 @@ final class HTML {
   }
 
   //共通タグヘッダ生成
-  public static function GenerateTagHeader($name, $class = null, $id = null, $align = null) {
+  private static function GenerateTagHeader($name, $class = null, $id = null, $align = null) {
     $str = $name;
     if (true === isset($id)) {
       $str .= self::GenerateAttribute('id', $id);
@@ -30,7 +30,7 @@ final class HTML {
   }
 
   //共通タグフッタ生成
-  public static function GenerateTagFooter($name) {
+  private static function GenerateTagFooter($name) {
     return Text::Quote($name, '</', '>');
   }
 
