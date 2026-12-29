@@ -399,6 +399,15 @@ final class RoleUser {
     }
   }
 
+  //神隠し死カウンター
+  public static function TenguKillCounter(User $user) {
+    foreach (RoleFilterData::$tengu_kill_counter as $role) {
+      if ($user->IsRole($role)) {
+	RoleLoader::Load($role)->TenguKillCounter($user);
+      }
+    }
+  }
+
   //厄払い
   public static function GuardCurse(User $user, $curse = true) {
     $type  = 'guard_curse';

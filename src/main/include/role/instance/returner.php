@@ -60,8 +60,19 @@ abstract class RoleAbility_suspend_returner extends RoleAbility_returner {
     return false;
   }
 
+  //帰還者 (仮死型) の死亡カウンター
+  final protected function SuspendReturnerCounter(User $user) {
+    if (DB::$ROOM->IsOpenCast()) {
+      return;
+    }
+
+    if ($user->IsActive() && false === RoleUser::IsContainLovers($user)) {
+      $user->AddRole($this->GetReturnRole());
+    }
+  }
+
   //生還判定役職取得
-  protected function GetReturnRole() {
+  final protected function GetReturnRole() {
     return 'suspend_return';
   }
 }

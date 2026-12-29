@@ -40,9 +40,9 @@ final class RoleFilterData {
   //霊界非公開
   public static $close_cast = [
     'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat', 'doom_cat', 'missfire_cat',
-    'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'aspirate_returner', 'thorn_returner',
-    'revive_priest', 'evoke_scanner', 'revive_doll_master', 'return_fox', 'revive_fox',
-    'soul_mania', 'dummy_mania', 'revive_mania'
+    'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
+    'invoke_returner', 'revive_priest', 'evoke_scanner', 'revive_doll_master', 'return_fox',
+    'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
   ];
 
   //発言表示
@@ -272,6 +272,9 @@ final class RoleFilterData {
     'miasma_fox', 'follow_vampire', 'involve_tengu', 'revive_mania', 'mind_sheep'
   ];
 
+  //神隠し誘引
+  public static $aspirate_involve = ['invoke_returner'];
+
   //毒回避判定
   public static $avoid_poison = ['poison_vampire', 'horse_ogre', 'plumage_patron'];
 
@@ -292,6 +295,9 @@ final class RoleFilterData {
 
   //暗殺死カウンター
   public static $assassin_kill_counter = ['thorn_returner'];
+
+  //神隠し死カウンター
+  public static $tengu_kill_counter = ['invoke_returner'];
 
   //対夢食い護衛
   public static $guard_dream = ['dummy_guard'];
@@ -336,8 +342,8 @@ final class RoleFilterData {
 
   //蘇生制限判定
   public static $limited_revive = [
-    'detective_common', 'returner', 'hood_returner', 'aspirate_returner', 'thorn_returner',
-    'return_fox', 'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
+    'detective_common', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
+    'invoke_returner', 'return_fox', 'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
   ];
 
   //復活
@@ -353,7 +359,7 @@ final class RoleFilterData {
   public static $revive_return = ['returner', 'hood_return', 'stone_return', 'suspend_return'];
 
   //仮死生還
-  public static $suspend_return = ['aspirate_returner', 'thorn_returner'];
+  public static $suspend_return = ['thorn_returner', 'aspirate_returner', 'invoke_returner'];
 
   //天人帰還
   public static $priest_return = ['revive_priest'];
@@ -378,10 +384,10 @@ final class RoleFilterData {
 
   //憑依制限判定
   public static $limited_possessed = [
-    'detective_common', 'returner', 'hood_returner', 'aspirate_returner', 'thorn_returner',
-    'revive_priest', 'revive_pharmacist', 'revive_brownie', 'revive_doll', 'revive_wolf',
-    'revive_mad', 'return_fox', 'revive_cupid', 'scarlet_vampire', 'revive_ogre', 'revive_avenger',
-    'resurrect_mania', 'revive_mania'
+    'detective_common', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
+    'invoke_returner', 'revive_priest', 'revive_pharmacist', 'revive_brownie', 'revive_doll',
+    'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid', 'scarlet_vampire', 'revive_ogre',
+    'revive_avenger', 'resurrect_mania', 'revive_mania'
   ];
 
   //暗殺反射判定 (常時反射)
