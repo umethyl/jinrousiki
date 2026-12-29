@@ -1,6 +1,7 @@
 <?php
 //-- HTML 生成クラス (text 拡張) --//
 final class TextHTML {
+  //-- タグ --//
   const B = 'b';
   const P = 'p';
 
