@@ -16,7 +16,7 @@ final class HTML {
   public static function TagHeader(string $tag, array $list = [], bool $line = false) {
     $str = $tag;
     foreach ($list as $key => $value) {
-      $str .= self::GenerateAttribute($key, $value);
+      $str .= self::Attribute($key, $value);
     }
     return self::LineFeed(Text::Quote($str, '<', '>'), $line);
   }
@@ -27,7 +27,7 @@ final class HTML {
   }
 
   //Attribute 要素生成
-  public static function GenerateAttribute(string $name, $value = null) {
+  public static function Attribute(string $name, $value = null) {
     $str = ' ' . $name;
     if (true === isset($value)) {
       $str .= Text::Quote($value, '="', '"');
@@ -57,7 +57,7 @@ final class HTML {
   public static function GenerateBodyHeader($css = null, $on_load = null) {
     return Text::Format(self::GetBodyHeader(),
       isset($css)     ? self::LoadCSS($css) : '',
-      isset($on_load) ? self::GenerateAttribute('onLoad', $on_load) : ''
+      isset($on_load) ? self::Attribute('onLoad', $on_load) : ''
     );
   }
 

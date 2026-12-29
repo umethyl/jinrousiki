@@ -8,12 +8,12 @@ final class ImageHTML {
 
   //alt, title 属性生成
   public static function GenerateTitle($alt, $title) {
-    return HTML::GenerateAttribute('alt', $alt) . HTML::GenerateAttribute('title', $title);
+    return HTML::Attribute('alt', $alt) . HTML::Attribute('title', $title);
   }
 
   //CSS 属性生成
   public static function GenerateCSS($class) {
-    return HTML::GenerateAttribute('class', $class);
+    return HTML::Attribute('class', $class);
   }
 
   //ユーザアイコン生成
@@ -25,7 +25,7 @@ final class ImageHTML {
 
   //ユーザアイコンサイズ属性生成
   public static function GenerateIconSize($width, $height) {
-    return HTML::GenerateAttribute('width', $width) . HTML::GenerateAttribute('height', $height);
+    return HTML::Attribute('width', $width) . HTML::Attribute('height', $height);
   }
 
   //投票画面用アイコン出力
