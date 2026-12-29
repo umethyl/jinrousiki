@@ -4,10 +4,16 @@ final class TextHTML {
   //-- タグ --//
   const B = 'b';
   const P = 'p';
+  const S = 's';
 
   //p 生成
   public static function P(string $str, array $list = [], bool $line = false) {
     return self::PHeader($list) . $str . self::PFooter($line);
+  }
+
+  //s 生成
+  public static function S(string $str, array $list = [], bool $line = false) {
+    return HTML::Tag(self::S, $str, $list, $line);
   }
 
   //p ヘッダ生成

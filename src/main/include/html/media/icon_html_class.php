@@ -132,7 +132,7 @@ final class IconHTML {
     extract($icon_list);
     $edit_url = URL::GenerateInt('icon_view', RequestDataIcon::ID, $icon_no);
     if ($disable > 0) {
-      $icon_name = HTML::GenerateTag('s', $icon_name);
+      $icon_name = TextHTML::S($icon_name);
     }
     $data = '';
     if (false === empty($appearance)) {
