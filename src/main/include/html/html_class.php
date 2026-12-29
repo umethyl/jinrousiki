@@ -49,8 +49,8 @@ final class HTML {
   }
 
   //共通 HTML フッタ生成
-  public static function GenerateFooter() {
-    return self::GetFooter();
+  public static function Footer() {
+    return HTML::TagFooter('body', true) . HTML::TagFooter('html', true);
   }
 
   //BODY ヘッダ生成
@@ -93,7 +93,7 @@ final class HTML {
   //HTML フッタ出力
   public static function OutputFooter($exit = false) {
     DB::Disconnect();
-    echo self::GenerateFooter();
+    echo self::Footer();
     if (true === $exit) {
       exit;
     }
@@ -152,14 +152,6 @@ final class HTML {
 <head>
 <meta charset="%s">
 <title>%s</title>
-EOF;
-  }
-
-  //HTML フッタタグ
-  private static function GetFooter() {
-    return <<<EOF
-</body>
-</html>
 EOF;
   }
 

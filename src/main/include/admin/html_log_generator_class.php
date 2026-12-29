@@ -44,7 +44,7 @@ final class JinrouHTMLLogGenerator {
   //個別の部屋のHTML化処理
   private static function GenerateRoom() {
     $format = sprintf('../%s/%s', GenerateHTMLLogConfig::DIR, RQ::Get('prefix')) . '%d%s.html';
-    $footer = Text::LineFeed(HTML::GenerateFooter());
+    $footer = Text::LineFeed(HTML::Footer());
     for ($i = self::GetMin(); $i <= self::GetMax(); $i++) {
       RQ::Set(RequestDataGame::ID, $i);
       foreach ([false, true] as $flag) {
@@ -70,7 +70,7 @@ final class JinrouHTMLLogGenerator {
   private static function GenerateIndex() {
     RQ::Set(RequestDataLogRoom::REVERSE_LIST, Switcher::OFF);
     $header = sprintf('../%s/%sindex', GenerateHTMLLogConfig::DIR, RQ::Get('prefix'));
-    $footer = Text::LineFeed(HTML::GenerateFooter());
+    $footer = Text::LineFeed(HTML::Footer());
     $end_page = ceil((self::GetMax() - self::GetMin() + 1) / OldLogConfig::VIEW);
     for ($i = 1; $i <= $end_page; $i++) {
       RQ::Set('page', $i);
