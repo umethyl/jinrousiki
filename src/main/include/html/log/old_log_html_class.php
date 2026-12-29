@@ -58,7 +58,7 @@ final class OldLogHTML {
     } elseif (RQ::Fetch()->reverse_log && RQ::Get(RequestDataLogRoom::SCROLL) > 0) {
       $str = self::GenerateScrollHeader($title);
     } else {
-      $str = HTML::GenerateHeader($title, 'old_log', true);
+      $str = HTML::Header($title, 'old_log', true);
     }
     $str .= Text::Join(
       LinkHTML::Generate(URL::GetHeaderDB('old_log'), Message::BACK),
@@ -74,7 +74,7 @@ final class OldLogHTML {
     $str .= Text::LineFeed(RQ::Fetch()->GetURL());
     if (DB::$ROOM->IsOn(RoomMode::AUTO_PLAY)) {
       $str .= sprintf('<a href="#game_top" onClick="start_auto_play();">%s</a>', '開始');
-      $str .= ' ' . HTML::GenerateSpan('終了', null, 'auto_play_end');
+      $str .= ' ' . SpanHTML::Generate('終了', [HTML::ID => 'auto_play_end']);
     } elseif (RQ::Get(RequestDataLogRoom::AUTO_PLAY)) {
       $str .= Text::BRLF . OldLogMessage::AUTO_PLAY_ON . ' ';
       $str .= RQ::Fetch()->GetAutoPlayURL();
@@ -124,12 +124,12 @@ EOF;
     } else {
       $timeout = 1;
     }
-    $str  = HTML::GenerateHeader($title, 'old_log');
+    $str  = HTML::Header($title, 'old_log');
     $str .= JavaScriptHTML::Load('auto_scroll');
-    $str .= JavaScriptHTML::GenerateHeader();
+    $str .= JavaScriptHTML::Header();
     $str .= Text::Format($format, RQ::Get(RequestDataLogRoom::SCROLL), $timeout);
-    $str .= JavaScriptHTML::GenerateFooter();
-    $str .= HTML::GenerateBodyHeader(null, 'auto_scroll();');
+    $str .= JavaScriptHTML::Footer();
+    $str .= HTML::BodyHeader(null, 'auto_scroll();');
 
     return $str;
   }

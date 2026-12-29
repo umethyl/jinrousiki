@@ -10,19 +10,19 @@ final class JavaScriptHTML {
   }
 
   //ヘッダ生成
-  public static function GenerateHeader() {
+  public static function Header() {
     return Text::LineFeed(self::GetHeader());
   }
 
   //フッタ生成
-  public static function GenerateFooter() {
+  public static function Footer() {
     return Text::LineFeed(self::GetFooter());
   }
 
   //ページジャンプ生成
-  public static function GenerateJump() {
+  public static function Jump() {
     $str = Text::LineFeed('if (top != self) { top.location.href = self.location.href; }');
-    return self::GenerateHeader() . $str . self::GenerateFooter();
+    return self::Header() . $str . self::Footer();
   }
 
   //出力
@@ -32,17 +32,17 @@ final class JavaScriptHTML {
 
   //ヘッダ出力
   public static function OutputHeader() {
-    echo self::GenerateHeader();
+    echo self::Header();
   }
 
   //フッタ出力
   public static function OutputFooter() {
-    echo self::GenerateFooter();
+    echo self::Footer();
   }
 
   //noscript 出力
   public static function OutputNoscript(string $str) {
-    Text::Output(HTML::GenerateTag('noscript', $str));
+    echo HTML::Tag('noscript', $str, line: true);
   }
 
   //読み込みタグ

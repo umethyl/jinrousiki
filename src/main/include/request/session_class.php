@@ -111,7 +111,7 @@ final class Session {
   private static function OutputJump() {
     $url  = URL::GetRoom('game_view', RQ::Get(RequestDataGame::ID));
     $body = Text::Join(Message::VIEW_BODY, URL::GetJump($url));
-    $str  = Text::LineFeed($body) . JavaScriptHTML::GenerateJump();
+    $str  = Text::LineFeed($body) . JavaScriptHTML::Jump();
     HTML::OutputResult(Message::VIEW_TITLE, $str, $url);
   }
 }

@@ -1,9 +1,11 @@
 <?php
 //-- HTML 生成クラス (header 拡張) --//
 final class HeaderHTML {
+  const TAG = 'h';
+
   //出力
   public static function Output(int $level, $str) {
-    Text::Output(HTML::GenerateTag(self::GenerateTagName($level), $str));
+    echo HTML::Tag(self::GenerateTagName($level), $str, line: true);
   }
 
   //タイトル出力
@@ -18,6 +20,6 @@ final class HeaderHTML {
 
   //タグ名生成
   private static function GenerateTagName(int $level) {
-    return 'h' . $level;
+    return self::TAG . $level;
   }
 }

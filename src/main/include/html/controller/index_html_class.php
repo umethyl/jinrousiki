@@ -106,11 +106,11 @@ final class IndexHTML {
 
   //一覧出力
   private static function OutputField($title, $class, $file) {
-    HTML::OutputFieldsetHeader($title);
+    FieldsetHTML::OutputHeader($title);
     DivHTML::OutputHeader([HTML::CSS => $class]);
     include($file);
     DivHTML::OutputFooter();
-    HTML::OutputFieldsetFooter();
+    FieldsetHTML::OutputFooter();
   }
 
   //警告メッセージ出力
@@ -151,9 +151,9 @@ final class IndexHTML {
 
   //村作成フォーム出力
   private static function OutputCreateRoom() {
-    HTML::OutputFieldsetHeader(TopPageMessage::CREATE_ROOM);
+    FieldsetHTML::OutputHeader(TopPageMessage::CREATE_ROOM);
     RoomEntry::Output();
-    HTML::OutputFieldsetFooter();
+    FieldsetHTML::OutputFooter();
   }
 
   //フッター出力

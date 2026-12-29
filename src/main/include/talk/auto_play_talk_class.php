@@ -52,10 +52,10 @@ final class AutoPlayTalk extends StackStaticManager {
 
   //ヘッダ生成
   public static function GenerateHeader($title) {
-    $str  = HTML::GenerateHeader($title, 'old_log');
+    $str  = HTML::Header($title, 'old_log');
     $str .= HTML::LoadCSS(JINROU_CSS . '/old_log_auto_play');
     $str .= JavaScriptHTML::Load('auto_play');
-    $str .= HTML::GenerateBodyHeader();
+    $str .= HTML::BodyHeader();
     return $str;
   }
 
@@ -96,13 +96,13 @@ final class AutoPlayTalk extends StackStaticManager {
 	);
       }
     }
-    $str  = JavaScriptHTML::GenerateHeader();
+    $str  = JavaScriptHTML::Header();
     $str .= Text::Format(self::GetJavaScriptHeader(),
       ArrayFilter::ConcatReverse($scene_stack, ',')
     );
     $str .= Text::LineFeed(ArrayFilter::Concat($talk_stack, Text::LF));
     $str .= Text::LineFeed('document.getElementById("auto_play_end").style.display = "none";');
-    $str .= JavaScriptHTML::GenerateFooter();
+    $str .= JavaScriptHTML::Footer();
     return $str;
   }
 

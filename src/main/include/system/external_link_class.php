@@ -23,9 +23,9 @@ final class ExternalLinkBuilder {
 
   //出力
   public static function Output($title, $data) {
-    HTML::OutputFieldsetHeader($title);
-    DivHTML::Output(HTML::GenerateTag('dl', $data), [HTML::CSS => 'game-list']);
-    HTML::OutputFieldsetFooter();
+    FieldsetHTML::OutputHeader($title);
+    DivHTML::Output(TextHTML::Dl($data), [HTML::CSS => 'game-list']);
+    FieldsetHTML::OutputFooter();
   }
 
   //タイムアウトメッセージ出力

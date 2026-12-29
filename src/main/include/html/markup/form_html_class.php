@@ -29,12 +29,12 @@ final class FormHTML {
 
   //チェック済み生成
   public static function Checked($flag) {
-    return (true === $flag) ? HTML::GenerateAttribute('checked') : '';
+    return (true === $flag) ? HTML::Attribute('checked') : '';
   }
 
   //選択済み生成
   public static function Selected($flag) {
-    return (true === $flag) ? HTML::GenerateAttribute('selected') : '';
+    return (true === $flag) ? HTML::Attribute('selected') : '';
   }
 
   //label 生成

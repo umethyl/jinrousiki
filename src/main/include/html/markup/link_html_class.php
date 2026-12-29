@@ -1,11 +1,15 @@
 <?php
 //-- HTML 生成クラス (link 拡張) --//
 final class LinkHTML {
+  //-- タグ --//
+  const TAG = 'a';
+
+  //-- Attribute --//
+  const URL = 'href';
+
   //タグ生成
-  public static function Generate($url, $str) {
-    $header = self::GenerateTagHeader($url);
-    $footer = HTML::GenerateTagFooter('a');
-    return $header . $str . $footer;
+  public static function Generate(string $url, $str) {
+    return self::Header([self::URL => $url]) . $str . self::Footer();
   }
 
   //ログへのリンク生成
@@ -44,9 +48,14 @@ final class LinkHTML {
     Text::Output(self::Generate($url, $str), $line);
   }
 
-  //タグヘッダ生成
-  private static function GenerateTagHeader($url) {
-    return HTML::GenerateTagHeader('a' . HTML::GenerateAttribute('href', $url));
+  //ヘッダ生成
+  private static function Header(array $list = [], bool $line = false) {
+    return HTML::TagHeader(self::TAG, $list, $line);
+  }
+
+  //フッタ生成
+  private static function Footer(bool $line = false) {
+    return HTML::TagFooter(self::TAG, $line);
   }
 
   //ログのタグ

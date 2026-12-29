@@ -1,6 +1,16 @@
 <?php
 //-- HTML 生成クラス (frame 拡張) --//
 final class FrameHTML {
+  //-- タグ --//
+  const TAG   = 'frameset';
+  const FRAME = 'frame';
+
+  //-- Attribute --//
+  const COLS = 'cols';
+  const ROWS = 'rows';
+  const NAME = 'name';
+  const SRC  = 'src';
+
   //ヘッダ出力
   public static function OutputHeader($title) {
     Text::Printf(self::GetHeader(), ServerConfig::ENCODE, $title);
@@ -8,21 +18,18 @@ final class FrameHTML {
 
   //Frameset 出力 (縦分割)
   public static function OutputCol(array $list) {
-    self::OutputSet('cols', $list);
+    self::OutputSet(self::COLS, $list);
   }
 
   //Frameset 出力 (横分割)
   public static function OutputRow(array $list) {
-    self::OutputSet('rows', $list);
+    self::OutputSet(self::ROWS, $list);
   }
 
   //Frame 出力
   public static function OutputSrc(array $list) {
     foreach ($list as $name => $src) {
-      $tag  = 'frame';
-      $tag .= HTML::GenerateAttribute('name', $name);
-      $tag .= HTML::GenerateAttribute('src',  $src);
-      Text::Output(HTML::GenerateTagHeader($tag));
+      echo HTML::TagHeader(self::FRAME, [self::NAME => $name, self::SRC => $src], true);
     }
   }
 
@@ -33,26 +40,19 @@ final class FrameHTML {
 
   //Frameset 出力
   private static function OutputSet(string $name, array $list) {
-    $tag  = 'frameset';
-    $tag .= HTML::GenerateAttribute($name, ArrayFilter::Concat($list, ', '));
-    $tag .= self::GenerateAttribute();
-    Text::Output(HTML::GenerateTagHeader($tag));
+    $stack = [$name => ArrayFilter::Concat($list, ', ')];
+    ArrayFilter::AddMerge($stack, self::GetAttribute());
+    echo HTML::TagHeader(self::TAG, $stack, true);
   }
 
-  //Frameset 共通 attribute 生成
-  private static function GenerateAttribute() {
-    $str  = '';
-    $list = [
+  //Frameset 共通 attribute 取得
+  private static function GetAttribute() {
+    return [
       'border'		=> 1,
       'frameborder'	=> 1,
       'framespacing'	=> 1,
       'bordercolor'	=> '#C0C0C0'
     ];
-    foreach ($list as $name => $value) {
-      $str .= HTML::GenerateAttribute($name, $value);
-    }
-
-    return $str;
   }
 
   //ヘッダタグ

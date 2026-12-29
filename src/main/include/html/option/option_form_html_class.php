@@ -75,7 +75,7 @@ final class OptionFormHTML {
     return sprintf(self::GetTextbox(),
       $filter->type, $filter->name, $filter->name, RoomConfig::$$size,
       $placeholder, $value,
-      isset($str) ? HTML::GenerateSpan($str, 'explain') : ''
+      isset($str) ? SpanHTML::CSS($str, 'explain') : ''
     );
   }
 

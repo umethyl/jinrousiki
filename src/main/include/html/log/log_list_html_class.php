@@ -128,7 +128,7 @@ final class LogListHTML {
 
   //ヘッダ生成
   private static function GenerateHeader(PageLinkBuilder $builder) {
-    $str  = HTML::GenerateHeader(ServerConfig::TITLE . OldLogMessage::TITLE, 'old_log_list', true);
+    $str  = HTML::Header(ServerConfig::TITLE . OldLogMessage::TITLE, 'old_log_list', true);
     $str .= self::GenerateTitle();
     $str .= DivHTML::Header(line: true);
     $str .= self::GenerateTableHeader($builder);
@@ -148,7 +148,7 @@ final class LogListHTML {
     $path  = $url . 'img/title/old_log.jpg';
     $title = ImageHTML::GenerateTitle(OldLogMessage::TITLE, OldLogMessage::TITLE);
 
-    return HTML::GenerateP($back) . ImageHTML::Generate($path, $title, '') . Text::BRLF;
+    return TextHTML::P($back, line: true) . ImageHTML::Generate($path, $title, '') . Text::BRLF;
   }
 
   //テーブルヘッダ生成

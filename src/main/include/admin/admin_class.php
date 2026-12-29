@@ -60,13 +60,13 @@ final class JinrouAdmin {
       return;
     }
 
-    HTML::OutputFieldsetHeader(TopPageMessage::NOTICE);
+    FieldsetHTML::OutputHeader(TopPageMessage::NOTICE);
     DivHTML::OutputHeader([HTML::CSS => 'information']);
     Text::p(AdminMessage::EXPLAIN . Text::BRLF);
     foreach ($stack->Get('type') as $type) {
       Text::p(AdminMessage::$$type . AdminMessage::NOTICE_ENABLE);
     }
     DivHTML::OutputFooter();
-    HTML::OutputFieldsetFooter();
+    FieldsetHTML::OutputFooter();
   }
 }

@@ -132,17 +132,17 @@ final class IconHTML {
     extract($icon_list);
     $edit_url = URL::GenerateInt('icon_view', RequestDataIcon::ID, $icon_no);
     if ($disable > 0) {
-      $icon_name = HTML::GenerateTag('s', $icon_name);
+      $icon_name = TextHTML::S($icon_name);
     }
     $data = '';
     if (false === empty($appearance)) {
-      $data .= HTML::GenerateTag('li', Text::QuoteBracket('S') . ' ' . $appearance);
+      $data .= ListHTML::Li(Text::QuoteBracket('S') . ' ' . $appearance, line: true);
     }
     if (false === empty($category)) {
-      $data .= HTML::GenerateTag('li', Text::QuoteBracket('C') . ' ' . $category);
+      $data .= ListHTML::Li(Text::QuoteBracket('C') . ' ' . $category, line: true);
     }
     if (false === empty($author)) {
-      $data .= HTML::GenerateTag('li', Text::QuoteBracket('A') . ' ' . $author);
+      $data .= ListHTML::Li(Text::QuoteBracket('A') . ' ' . $author, line: true);
     }
 
     Text::Printf(self::GetDetailForIconView(),

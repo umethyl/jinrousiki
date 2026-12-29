@@ -168,7 +168,7 @@ final class VoteTestHTML {
 	echo VoteTestMessage::ABILITY_TARGETED;
 	break;
       }
-      Text::Output(HTML::GenerateTagFooter('b'), true);
+      Text::Output(TextHTML::BFooter(), true);
     }
   }
 }

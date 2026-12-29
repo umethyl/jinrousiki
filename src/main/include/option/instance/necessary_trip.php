@@ -26,7 +26,7 @@ class Option_necessary_trip extends OptionCheckbox {
   //ユーザー名入力欄注意事項取得
   public function GetUserEntryUnameWarning() {
     //ユーザ名必須と同時設定時の処理は necessary_name に委譲
-    return Text::BR . HTML::GenerateSpan(UserManagerMessage::NECESSARY_TRIP);
+    return Text::BR . SpanHTML::Generate(UserManagerMessage::NECESSARY_TRIP);
   }
 
   //ユーザー名入力エラーチェック

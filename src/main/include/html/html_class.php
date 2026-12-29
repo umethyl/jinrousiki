@@ -8,33 +8,6 @@ final class HTML {
   const ON    = 'onClick';
 
   //共通タグ生成
-  public static function GenerateTag($name, $str, $class = null, $id = null, $align = null) {
-    $header = self::GenerateTagHeader($name, $class, $id, $align);
-    $footer = self::GenerateTagFooter($name);
-    return $header . $str . $footer;
-  }
-
-  //共通タグヘッダ生成
-  public static function GenerateTagHeader($name, $class = null, $id = null, $align = null) {
-    $str = $name;
-    if (true === isset($id)) {
-      $str .= self::GenerateAttribute('id', $id);
-    }
-    if (true === isset($class)) {
-      $str .= self::GenerateAttribute('class', $class);
-    }
-    if (true === isset($align)) {
-      $str .= self::GenerateAttribute('align', $align);
-    }
-    return Text::Quote($str, '<', '>');
-  }
-
-  //共通タグフッタ生成
-  public static function GenerateTagFooter($name) {
-    return Text::Quote($name, '</', '>');
-  }
-
-  //共通タグ生成
   public static function Tag(string $tag, string $str = '', array $list = [], bool $line = false) {
     return self::TagHeader($tag, $list) . $str . self::TagFooter($tag, $line);
   }
@@ -43,7 +16,7 @@ final class HTML {
   public static function TagHeader(string $tag, array $list = [], bool $line = false) {
     $str = $tag;
     foreach ($list as $key => $value) {
-      $str .= self::GenerateAttribute($key, $value);
+      $str .= self::Attribute($key, $value);
     }
     return self::LineFeed(Text::Quote($str, '<', '>'), $line);
   }
@@ -54,7 +27,7 @@ final class HTML {
   }
 
   //Attribute 要素生成
-  public static function GenerateAttribute(string $name, $value = null) {
+  public static function Attribute(string $name, $value = null) {
     $str = ' ' . $name;
     if (true === isset($value)) {
       $str .= Text::Quote($value, '="', '"');
@@ -63,39 +36,29 @@ final class HTML {
   }
 
   //共通 HTML ヘッダ生成
-  public static function GenerateHeader($title, $css = null, $close = false) {
+  public static function Header($title, $css = null, $close = false) {
     $str = Text::Format(self::GetHeader(), ServerConfig::ENCODE, $title);
     if (null === $css) {
       $css = 'action';
     }
     $str .= self::LoadCSS(sprintf('%s/%s', JINROU_CSS, $css));
     if (true === $close) {
-      $str .= self::GenerateBodyHeader();
+      $str .= self::BodyHeader();
     }
     return $str;
   }
 
   //共通 HTML フッタ生成
-  public static function GenerateFooter() {
-    return self::GetFooter();
+  public static function Footer() {
+    return HTML::TagFooter('body', true) . HTML::TagFooter('html', true);
   }
 
   //BODY ヘッダ生成
-  public static function GenerateBodyHeader($css = null, $on_load = null) {
+  public static function BodyHeader($css = null, $on_load = null) {
     return Text::Format(self::GetBodyHeader(),
       isset($css)     ? self::LoadCSS($css) : '',
-      isset($on_load) ? self::GenerateAttribute('onLoad', $on_load) : ''
+      isset($on_load) ? self::Attribute('onLoad', $on_load) : ''
     );
-  }
-
-  //p 生成
-  public static function GenerateP($str) {
-    return Text::LineFeed(self::GenerateTag('p', $str));
-  }
-
-  //span 生成
-  public static function GenerateSpan($str, $class = null, $id = null) {
-    return self::GenerateTag('span', $str, $class, $id);
   }
 
   //窓を閉じてもらうメッセージを生成
@@ -124,13 +87,13 @@ final class HTML {
 
   //共通 HTML ヘッダ出力
   public static function OutputHeader($title, $css = null, $close = false) {
-    echo self::GenerateHeader($title, $css, $close);
+    echo self::Header($title, $css, $close);
   }
 
   //HTML フッタ出力
   public static function OutputFooter($exit = false) {
     DB::Disconnect();
-    echo self::GenerateFooter();
+    echo self::Footer();
     if (true === $exit) {
       exit;
     }
@@ -143,22 +106,7 @@ final class HTML {
 
   //HTML BODY ヘッダ出力
   public static function OutputBodyHeader($css = null, $on_load = null) {
-    echo self::GenerateBodyHeader($css, $on_load);
-  }
-
-  //fieldset ヘッダ出力
-  public static function OutputFieldsetHeader($str) {
-    Text::Printf(self::GetFieldsetHeader(), $str);
-  }
-
-  //fieldset フッタ出力
-  public static function OutputFieldsetFooter() {
-    Text::Output(self::GenerateTagFooter('fieldset'));
-  }
-
-  //p 出力
-  public static function OutputP($str) {
-    echo self::GenerateP($str);
+    echo self::BodyHeader($css, $on_load);
   }
 
   //警告メッセージ出力
@@ -207,14 +155,6 @@ final class HTML {
 EOF;
   }
 
-  //HTML フッタタグ
-  private static function GetFooter() {
-    return <<<EOF
-</body>
-</html>
-EOF;
-  }
-
   //CSS 読み込みタグ
   private static function GetCSS() {
     return '<link rel="stylesheet" href="%s.css">';
@@ -230,14 +170,6 @@ EOF;
     return <<<EOF
 %s</head>
 <body%s>
-EOF;
-  }
-
-  //フィールドセットヘッダタグ
-  private static function GetFieldsetHeader() {
-    return <<<EOF
-<fieldset>
-<legend>%s</legend>
 EOF;
   }
 
