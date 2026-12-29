@@ -6,7 +6,7 @@ final class ObjectionTestHTML {
   //出力
   public static function Output(array $list) {
     HTML::OutputHeader(ObjectionTestMessage::TITLE, null, true);
-    HTML::OutputP(LinkHTML::Generate(self::URL, ObjectionTestMessage::RESET));
+    TextHTML::OutputP(LinkHTML::Generate(self::URL, ObjectionTestMessage::RESET));
     TableHTML::OutputHeader(line: true);
     self::OutputList($list);
     TableHTML::OutputFooter(true);

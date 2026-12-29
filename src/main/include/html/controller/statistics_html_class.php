@@ -213,7 +213,7 @@ final class StatisticsHTML {
       LinkHTML::Generate(StatisticsData::LINK_TOP,   StatisticsMessage::TOP),
       LinkHTML::Generate(StatisticsData::LINK_RESET, StatisticsMessage::RESET)
     ];
-    HTML::OutputP(ArrayFilter::Concat($list));
+    TextHTML::OutputP(ArrayFilter::Concat($list));
   }
 
   //フォーム出力

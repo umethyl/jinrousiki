@@ -45,7 +45,7 @@ final class InfoHTML {
 
     HTML::OutputHeader($title, 'index', true);
     LinkHTML::Output('../', '← TOP', true);
-    HTML::OutputP($str . LinkHTML::Generate('new_role/', InfoMessage::TITLE_ROLE));
+    TextHTML::OutputP($str . LinkHTML::Generate('new_role/', InfoMessage::TITLE_ROLE));
     HTML::OutputFooter();
   }
 
@@ -86,7 +86,7 @@ final class InfoHTML {
   public static function OutputDevelop($title, $css, $name, $version = null, $url = null) {
     self::OutputHeader($title, 1, $css);
     if (isset($version)) {
-      HTML::OutputP(LinkHTML::Generate($url, InfoMessage::TITLE_LATEST));
+      TextHTML::OutputP(LinkHTML::Generate($url, InfoMessage::TITLE_LATEST));
     }
     self::Load(Text::AddFooter($name, $version), 'develop/');
     HTML::OutputFooter();

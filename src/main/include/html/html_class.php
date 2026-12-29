@@ -156,11 +156,6 @@ final class HTML {
     Text::Output(self::GenerateTagFooter('fieldset'));
   }
 
-  //p 出力
-  public static function OutputP($str) {
-    echo self::GenerateP($str);
-  }
-
   //警告メッセージ出力
   public static function OutputWarning($str) {
     Text::Output(self::GenerateWarning($str), true);
