@@ -59,7 +59,7 @@ final class TalkHTML {
 
   //時刻生成
   public static function GenerateTime($time) {
-    return SpanHTML::GenerateCSS(Text::Quote($time), TalkCSS::DATE);
+    return SpanHTML::CSS(Text::Quote($time), TalkCSS::DATE);
   }
 
   //発言タグ

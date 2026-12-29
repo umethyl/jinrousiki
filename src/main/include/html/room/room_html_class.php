@@ -9,7 +9,7 @@ final class RoomHTML {
 
   //タイトル生成 (ログ用)
   public static function GenerateLogTitle() {
-    return SpanHTML::GenerateCSS(self::GenerateTitleBase(), 'room');
+    return SpanHTML::CSS(self::GenerateTitleBase(), 'room');
   }
 
   //タイトル出力
@@ -19,9 +19,9 @@ final class RoomHTML {
 
   //タイトルベース生成
   private static function GenerateTitleBase() {
-    $name    = SpanHTML::GenerateCSS(DB::$ROOM->GenerateName(), 'room-name');
+    $name    = SpanHTML::CSS(DB::$ROOM->GenerateName(), 'room-name');
     $number  = Text::QuoteBracket(DB::$ROOM->GenerateNumber());
-    $comment = SpanHTML::GenerateCSS(DB::$ROOM->GenerateComment(), 'room-comment');
+    $comment = SpanHTML::CSS(DB::$ROOM->GenerateComment(), 'room-comment');
     return $name . ' ' . $number . Text::BR . $comment;
   }
 }

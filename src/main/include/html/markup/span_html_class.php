@@ -9,7 +9,7 @@ final class SpanHTML {
   }
 
   //生成 (CSS付き)
-  public static function GenerateCSS($str, string $css, bool $line = false) {
+  public static function CSS($str, string $css, bool $line = false) {
     return self::Header([HTML::CSS => $css]) . $str . self::Footer($line);
   }
 
