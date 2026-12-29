@@ -186,8 +186,7 @@ final class InfoHTML {
       }
 
       $str .= Text::Format(self::GetSharedRoom(),
-	$count, JavaScriptHTML::GenerateHeader(), $count, $count, $arg_url,
-	JavaScriptHTML::GenerateFooter()
+	$count, JavaScriptHTML::Header(), $count, $count, $arg_url, JavaScriptHTML::Footer()
       );
     }
     echo $str;

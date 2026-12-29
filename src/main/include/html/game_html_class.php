@@ -263,7 +263,7 @@ final class GameHTML {
     }
 
     if ($jump != '') { //移動先が設定されていたら画面切り替え
-      $str .= Text::Format(Message::JUMP, $jump) . JavaScriptHTML::GenerateJump();
+      $str .= Text::Format(Message::JUMP, $jump) . JavaScriptHTML::Jump();
       HTML::OutputResult(ServerConfig::TITLE . GameMessage::TITLE, $str, $jump);
     }
 

@@ -96,13 +96,13 @@ final class AutoPlayTalk extends StackStaticManager {
 	);
       }
     }
-    $str  = JavaScriptHTML::GenerateHeader();
+    $str  = JavaScriptHTML::Header();
     $str .= Text::Format(self::GetJavaScriptHeader(),
       ArrayFilter::ConcatReverse($scene_stack, ',')
     );
     $str .= Text::LineFeed(ArrayFilter::Concat($talk_stack, Text::LF));
     $str .= Text::LineFeed('document.getElementById("auto_play_end").style.display = "none";');
-    $str .= JavaScriptHTML::GenerateFooter();
+    $str .= JavaScriptHTML::Footer();
     return $str;
   }
 

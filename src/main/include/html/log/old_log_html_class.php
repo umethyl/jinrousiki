@@ -126,9 +126,9 @@ EOF;
     }
     $str  = HTML::GenerateHeader($title, 'old_log');
     $str .= JavaScriptHTML::Load('auto_scroll');
-    $str .= JavaScriptHTML::GenerateHeader();
+    $str .= JavaScriptHTML::Header();
     $str .= Text::Format($format, RQ::Get(RequestDataLogRoom::SCROLL), $timeout);
-    $str .= JavaScriptHTML::GenerateFooter();
+    $str .= JavaScriptHTML::Footer();
     $str .= HTML::GenerateBodyHeader(null, 'auto_scroll();');
 
     return $str;
