@@ -2,9 +2,10 @@
 //-- HTML 生成クラス (text 拡張) --//
 final class TextHTML {
   //-- タグ --//
-  const B = 'b';
-  const P = 'p';
-  const S = 's';
+  const B  = 'b';
+  const P  = 'p';
+  const S  = 's';
+  const DL = 'dl';
 
   //p 生成
   public static function P(string $str, array $list = [], bool $line = false) {
@@ -14,6 +15,11 @@ final class TextHTML {
   //s 生成
   public static function S(string $str, array $list = [], bool $line = false) {
     return HTML::Tag(self::S, $str, $list, $line);
+  }
+
+  //dl 生成
+  public static function Dl(string $str, array $list = [], bool $line = false) {
+    return HTML::Tag(self::DL, $str, $list, $line);
   }
 
   //p ヘッダ生成
