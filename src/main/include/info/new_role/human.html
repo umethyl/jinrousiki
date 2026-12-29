@@ -2099,7 +2099,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="#cursed_brownie">祟神</a>・<a href="ability.php#vote_kill_counter">処刑カウンター能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>
+<a href="#invoke_returner">玉依姫</a>・<a href="#cursed_brownie">祟神</a>・<a href="ability.php#vote_kill_counter">処刑カウンター能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>
 <a href="ability.php#wolf_kill_dummy_boy_counter">人狼身代わり君襲撃カウンター能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
@@ -2528,8 +2528,9 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 <p>
 <a href="#returner">帰還者</a>
 <a href="#hood_returner">赤ずきん</a>
-<a href="#aspirate_returner">白雪姫</a>
 <a href="#thorn_returner">いばら姫</a>
+<a href="#aspirate_returner">白雪姫</a>
+<a href="#invoke_returner">玉依姫</a>
 <a href="#revive_priest">天人</a>
 <a href="#dummy_returner">夢還人</a>
 </p>
@@ -2616,6 +2617,30 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 LW だった場合など、蘇生が間に合わないケースも存在します。
 </pre>
 
+<h3 id="thorn_returner">いばら姫 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α7]</h3>
+<h4>[耐性] 暗殺：特殊 / 蘇生：特殊 / 憑依：無効</h4>
+<pre>
+<a href="#assassin_rule">暗殺</a>で死亡した場合に<a href="sub_role.php#suspend_return">仮死</a>が付加される帰還者。
+<a href="sub_role.php#suspend_return">仮死</a>以外の能力では蘇生不可。
+</pre>
+<h4>暗殺死カウンター能力</h4>
+<ol>
+<li>発動すると<a href="sub_role.php#suspend_return">仮死</a>を本人に付加する。</li>
+<li><a href="../spec.php#vote_night">判定</a>は暗殺の死亡処理後。</li>
+<li><a href="#reverse_assassin">反魂</a>と重なった場合は<a href="sub_role.php#suspend_return">仮死</a>を獲得しつつ生存しているケースが発生する。</li>
+<li><a href="sub_role.php#suspend_return">仮死</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
+<li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+<a href="#aspirate_returner">白雪姫</a>の暗殺トリガーバージョンです。
+能力発動を狙うというよりは<a href="ogre.php#ogre_do">人攫い</a>への備えという位置づけとなります。
+</pre>
+
 <h3 id="aspirate_returner">白雪姫 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α6]</h3>
 <h4>[耐性] 処刑毒：誘引 + 仮死 / 蘇生：特殊 / 憑依：無効</h4>
 <pre>
@@ -2646,28 +2671,33 @@ LW だった場合など、蘇生が間に合わないケースも存在しま�
 「安全」に処理するために生贄にされてしまう可能性も。
 </pre>
 
-<h3 id="thorn_returner">いばら姫 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α7]</h3>
-<h4>[耐性] 暗殺：特殊 / 蘇生：特殊 / 憑依：無効</h4>
+<h3 id="invoke_returner">玉依姫 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α7]</h3>
+<h4>[耐性] 神隠し：誘引 + 仮死 / 蘇生：特殊 / 憑依：無効</h4>
 <pre>
-<a href="#assassin_rule">暗殺</a>で死亡した場合に<a href="sub_role.php#suspend_return">仮死</a>が付加される帰還者。
+神隠しの候補になった場合に優先的に選ばれて、<a href="sub_role.php#suspend_return">仮死</a>が付加される帰還者。
 <a href="sub_role.php#suspend_return">仮死</a>以外の能力では蘇生不可。
 </pre>
-<h4>暗殺死カウンター能力</h4>
+<h4>神隠し誘引能力</h4>
+<ol>
+<li>対象は<a href="#involve_common">龍神</a>と<a href="tengu.php#involve_tengu">大魔縁</a>。</li>
+<li>元の対象選定法則には干渉せず、選定結果に含まれている場合に優先的に選択される。</li>
+<li>蘇生して<a href="sub_role.php#lost_ability">能力喪失</a>となっても、誘引能力に影響はない。</li>
+</ol>
+<h4>神隠し死カウンター能力</h4>
 <ol>
 <li>発動すると<a href="sub_role.php#suspend_return">仮死</a>を本人に付加する。</li>
-<li><a href="../spec.php#vote_night">判定</a>は暗殺の死亡処理後。</li>
-<li><a href="#reverse_assassin">反魂</a>と重なった場合は<a href="sub_role.php#suspend_return">仮死</a>を獲得しつつ生存しているケースが発生する。</li>
+<li><a href="../spec.php#vote_day">判定</a>は処刑の毒判定実施後。</li>
 <li><a href="sub_role.php#suspend_return">仮死</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
 <li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+<a href="#involve_common">龍神</a>・<a href="tengu.php#involve_tengu">大魔縁</a>・<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
-<a href="#aspirate_returner">白雪姫</a>の暗殺トリガーバージョンです。
-能力発動を狙うというよりは<a href="ogre.php#ogre_do">人攫い</a>への備えという位置づけとなります。
+<a href="#aspirate_returner">白雪姫</a>の神隠し誘引バージョンです。
+能力発動は非常にレアだと思いますが起きたらロマン溢れる情景だと思います。
 </pre>
 
 <h3 id="revive_priest">天人 (占い結果：村人 / 霊能結果：村人) [Ver. 1.4.0 β2]</h3>

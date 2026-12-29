@@ -280,13 +280,17 @@ class RoleMessageList {
     'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#赤ずきん#です。あなたを噛み殺した^人狼^が死亡したら_蘇生_できます。\n　|人|と^狼^のおとぎ話。食べられちゃったで終わりじゃないの、知ってるでしょ？",
     'type' => 'returner', 'delimiter' => ['^' => 'wolf']];
 
+  public $thorn_returner = [
+    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#いばら姫#です。^暗殺^で死亡した場合は_蘇生_できます。",
+    'type' => 'returner', 'delimiter' => ['^' => 'assassin']];
+
   public $aspirate_returner = [
     'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#白雪姫#です。^処刑^時に発動する:毒:に優先的に中ってしまいますが、中ったら_蘇生_できます。",
     'type' => 'returner', 'delimiter' => ['^' => 'vote', ':' => 'poison']];
 
-  public $thorn_returner = [
-    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#いばら姫#です。^暗殺^で死亡した場合は_蘇生_できます。",
-    'type' => 'returner', 'delimiter' => ['^' => 'assassin']];
+  public $invoke_returner = [
+    'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#玉依姫#です。^神隠し^の対象に優先的に選ばれてしまいますが、^神隠し^で死亡したら_蘇生_できます。",
+    'type' => 'returner', 'delimiter' => ['^' => 'tengu']];
 
   public $revive_priest = [
     'message' => "[役割] [|村人|陣営] [#帰還者#系]\n　あなたは#天人#です。初日に一度天に帰って下界の様子を眺める事になります。後で颯爽と降臨して華麗に村を勝利に導きましょう！",

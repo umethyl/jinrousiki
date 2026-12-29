@@ -51,19 +51,28 @@ class Role_involve_tengu extends Role_meteor_tengu {
     //Text::p($camp, "◆Camp [{$this->role}]");
 
     //対象者を収集
-    $stack = [];
+    $stack     = [];
+    $aspirator = [];
     foreach ($camp_list[$camp] as $id) {
       $user = DB::$USER->ByID($id);
       if ($user->IsRole('lovers') || RoleUser::Avoid($user)) { //対象外判定
 	continue;
       }
-      $stack[] = $id;
+
+      if ($user->IsRole(RoleFilterData::$aspirate_involve)) { //誘引判定
+	$aspirator[] = $id;
+      } else {
+	$stack[]     = $id;
+      }
     }
-    //Text::p($stack, "◆Target [{$this->role}]");
+    $target_list = count($aspirator) > 0 ? $aspirator : $stack;
+    //Text::p($target_list, "◆Target [{$this->role}]");
 
     //神隠し処理
-    if (count($stack) > 0) {
-      $this->TenguKill(DB::$USER->ByID(Lottery::Get($stack)));
+    if (count($target_list) > 0) {
+      $user = DB::$USER->ByID(Lottery::Get($target_list));
+      $this->TenguKill($user);
+      RoleUser::TenguKillCounter($user);
     }
   }
 }

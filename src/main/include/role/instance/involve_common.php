@@ -9,14 +9,31 @@
 RoleLoader::LoadFile('common');
 class Role_involve_common extends Role_common {
   public function VoteKillCounter(array $list) {
-    $stack = [];
+    $stack     = [];
+    $aspirator = [];
     foreach ($list as $uname) {
       $user = DB::$USER->ByRealUname($uname);
-      if (false === RoleUser::Avoid($user)) {
-	$stack[] = $user->id;
+      if (RoleUser::Avoid($user)) { //対象外判定
+	continue;
+      }
+
+      if ($user->IsRole(RoleFilterData::$aspirate_involve)) { //誘引判定
+	$aspirator[] = $user->id;
+      } else {
+	$stack[]     = $user->id;
       }
     }
-    $this->InvolveCommonTenguKill($stack, 2);
+
+    if (count($aspirator) > 0) {
+      $target_list = $aspirator;
+      if (count($target_list) == 1 && count($stack) > 0) { //不足分を足す
+	$target_list[] = Lottery::Get($stack);
+      }
+    } else {
+      $target_list = $stack;
+    }
+
+    $this->InvolveCommonTenguKill($target_list, 2);
   }
 
   public function WolfEatDummyBoyCounter() {
@@ -29,7 +46,8 @@ class Role_involve_common extends Role_common {
 
   //龍神人狼襲撃カウンター処理
   private function InvolveCommonWolfEatTenguKill() {
-    $stack = [];
+    $stack     = [];
+    $aspirator = [];
     foreach (DB::$USER->Get() as $user) {
       if ($user->IsDead(true)) {
 	continue;
@@ -38,9 +56,16 @@ class Role_involve_common extends Role_common {
       if ($user->IsRole('lovers') || RoleUser::Avoid($user)) { //対象外判定
 	continue;
       }
-      $stack[] = $user->id;
+
+      if ($user->IsRole(RoleFilterData::$aspirate_involve)) { //誘引判定
+	$aspirator[] = $user->id;
+      } else {
+	$stack[]     = $user->id;
+      }
     }
-    $this->InvolveCommonTenguKill($stack, 1);
+    $target_list = count($aspirator) > 0 ? $aspirator : $stack;
+
+    $this->InvolveCommonTenguKill($target_list, 1);
   }
 
   //龍神巻き添え神隠し処理
@@ -49,7 +74,9 @@ class Role_involve_common extends Role_common {
 
     $stack = Lottery::GetList($list);
     for ($i = 0; $i < $loop_count; $i++) {
-      DB::$USER->Kill($stack[$i], DeadReason::TENGU_KILLED);
+      $id = $stack[$i];
+      DB::$USER->Kill($id, DeadReason::TENGU_KILLED);
+      RoleUser::TenguKillCounter(DB::$USER->ByID($id));
     }
   }
 }
