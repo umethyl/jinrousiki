@@ -14,6 +14,7 @@ class Event_no_contact extends Event {
       VoteAction::SCAN,
       VoteAction::STEP_SCAN,
       VoteAction::ESCAPE,
+      VoteAction::STEP_ESCAPE,
       VoteAction::TRAP,
       VoteAction::RIOTE,
       VoteAction::EXIT_DO,

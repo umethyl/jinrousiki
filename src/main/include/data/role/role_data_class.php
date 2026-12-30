@@ -178,6 +178,7 @@ final class RoleData {
     'psycho_escaper'		=> '迷い人',
     'incubus_escaper'		=> '一角獣',
     'succubus_escaper'		=> '水妖姫',
+    'step_escaper'		=> '小豆洗い',
     'doom_escaper'		=> '半鳥女',
     'agent_escaper'		=> '諜報員',
     'soul_escaper'		=> '怪盗',

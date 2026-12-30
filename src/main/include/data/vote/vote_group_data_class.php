@@ -42,6 +42,7 @@ final class VoteActionGroup {
     VoteAction::SPREAD_WIZARD,
     VoteAction::SERVE_END,
     VoteAction::ESCAPE,
+    VoteAction::STEP_ESCAPE,
     VoteAction::DREAM,
     VoteAction::TRAP,
     VoteAction::POSSESSED,
@@ -65,6 +66,7 @@ final class VoteActionGroup {
   public static $step_after = [
     VoteAction::STEP_GUARD,
     VoteAction::STEP_ASSASSIN,
+    VoteAction::STEP_ESCAPE,
     VoteAction::STEP_VAMPIRE
   ];
 

@@ -447,6 +447,7 @@ final class RoleHTML {
     case VoteAction::PLURAL_WIZARD:
     case VoteAction::SPARK_WIZARD:
     case VoteAction::SPREAD_WIZARD:
+    case VoteAction::STEP_ESCAPE:
     case VoteAction::STEP_VAMPIRE:
       return self::GetMultiVoteNightVotedMessage($stack);
 

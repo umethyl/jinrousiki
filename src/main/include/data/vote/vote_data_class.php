@@ -27,6 +27,7 @@ final class VoteAction {
   const SPARK_WIZARD		= 'SPARK_WIZARD_DO';
   const SPREAD_WIZARD		= 'SPREAD_WIZARD_DO';
   const ESCAPE			= 'ESCAPE_DO';
+  const STEP_ESCAPE		= 'STEP_ESCAPE_DO';
   const WOLF			= 'WOLF_EAT';
   const STEP_WOLF		= 'STEP_WOLF_EAT';
   const SILENT_WOLF		= 'SILENT_WOLF_EAT';
