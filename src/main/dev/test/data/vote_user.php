@@ -112,7 +112,7 @@ RQ::GetTest()->test_users[36]->live = UserLive::LIVE;
 RQ::GetTest()->test_users[37]->role = 'bell_brownie';
 RQ::GetTest()->test_users[37]->live = UserLive::LIVE;
 
-RQ::GetTest()->test_users[38]->role = 'soul_escaper';
+RQ::GetTest()->test_users[38]->role = 'step_escaper';
 RQ::GetTest()->test_users[38]->live = UserLive::LIVE;
 
 RQ::GetTest()->test_users[39]->role = 'gatekeeper_servant[42]';

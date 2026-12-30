@@ -177,6 +177,7 @@ final class RoleShortData {
     'psycho_escaper'		=> '迷',
     'incubus_escaper'		=> '角',
     'succubus_escaper'		=> '水',
+    'step_escaper'		=> '小豆',
     'doom_escaper'		=> '半',
     'agent_escaper'		=> '諜',
     'soul_escaper'		=> '盗',

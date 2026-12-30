@@ -1120,8 +1120,8 @@ final class VoteNight extends VoteBase {
   private static function LoadGuard() {
     $method = 'SetGuard';
     $vote_data = RoleManager::GetVoteData();
-    RoleVote::FilterNightSet($vote_data[VoteAction::GUARD],   $method); //護衛能力者
-    RoleVote::FilterNight($vote_data[VoteAction::STEP_GUARD], $method, 'none', 'step'); //山立
+    RoleVote::FilterNightSet($vote_data[VoteAction::GUARD],   $method);
+    RoleVote::FilterNight($vote_data[VoteAction::STEP_GUARD], $method, 'none', 'step');
     if (RoleManager::Stack()->Exists(RoleVoteTarget::GUARD)) {
       RoleLoader::Load('guard');
     }
@@ -1129,7 +1129,7 @@ final class VoteNight extends VoteBase {
     //RoleManager::Stack()->p(RoleVoteTarget::GATEKEEPER_GUARD, '◆Target [gatekeeper_guard]');
     //RoleManager::Stack()->p(RoleVoteTarget::DUMMY_GUARD,      '◆Target [dummy_guard]');
 
-    foreach ($vote_data[VoteAction::SPREAD_WIZARD] as $id => $target_list) { //結界師
+    foreach ($vote_data[VoteAction::SPREAD_WIZARD] as $id => $target_list) {
       RoleLoader::LoadMain(DB::$USER->ByID($id))->SetWizardGuard($target_list);
     }
     //RoleManager::Stack()->p(RoleVoteTarget::BARRIER_WIZARD, '◆Target [barrier]');
@@ -1145,8 +1145,10 @@ final class VoteNight extends VoteBase {
 
   //逃亡能力者の情報収集
   private static function LoadEscape() {
+    $method = 'Escape';
     $vote_data = RoleManager::GetVoteData();
-    RoleVote::FilterNightSet($vote_data[VoteAction::ESCAPE], 'Escape');
+    RoleVote::FilterNightSet($vote_data[VoteAction::ESCAPE],   $method);
+    RoleVote::FilterNight($vote_data[VoteAction::STEP_ESCAPE], $method, 'none', 'step');
     //RoleManager::Stack()->p(RoleVoteTarget::ESCAPER, '◆Target [escaper]');
   }
 

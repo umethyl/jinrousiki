@@ -192,6 +192,11 @@ final class TalkParser extends stdClass {
       $this->class = VoteCSS::WIZARD;
       break;
 
+    case VoteAction::STEP_ESCAPE:
+      $action      = VoteAction::ESCAPE;
+      $this->class = VoteCSS::ESCAPE;
+      break;
+
     case VoteAction::STEP_WOLF:
       $action      = VoteAction::WOLF;
       $this->class = VoteCSS::WOLF;

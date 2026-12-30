@@ -327,7 +327,9 @@ final class RoleFilterData {
   public static $scan_plural = ['plural_wizard', 'spark_wizard', 'barrier_wizard', 'plural_mad'];
 
   //透視/足音 (本人起点型)
-  public static $scan_step_chain = ['step_mage', 'step_guard', 'step_wolf', 'step_vampire'];
+  public static $scan_step_chain = [
+    'step_mage', 'step_guard', 'step_escaper', 'step_wolf', 'step_vampire'
+  ];
 
   //透視/足音 (直線型)
   public static $scan_step_line = ['step_assassin', 'step_scanner', 'step_mad', 'step_fox'];

@@ -47,6 +47,7 @@ final class VoteTestHTML {
       case VoteAction::PLURAL_WIZARD:
       case VoteAction::SPARK_WIZARD:
       case VoteAction::SPREAD_WIZARD:
+      case VoteAction::STEP_ESCAPE:
       case VoteAction::STEP_WOLF:
       case VoteAction::SILENT_WOLF:
       case VoteAction::STEP:
@@ -127,6 +128,10 @@ final class VoteTestHTML {
 
       case VoteAction::STEP_GUARD:
 	echo VoteRoleMessage::$GUARD_DO;
+	break;
+
+      case VoteAction::STEP_ESCAPE:
+	echo VoteRoleMessage::$ESCAPE_DO;
 	break;
 
       case VoteAction::MAGE:
