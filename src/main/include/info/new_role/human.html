@@ -2099,7 +2099,7 @@ PP ラインの計算を複雑にするために作成してみました。
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="#invoke_returner">玉依姫</a>・<a href="#cursed_brownie">祟神</a>・<a href="ability.php#vote_kill_counter">処刑カウンター能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>
+<a href="#invoke_returner">玉依姫</a>・<a href="#cursed_brownie">祟神</a>・<a href="ability.php#tengu_kill">神隠し能力者</a>・<a href="ability.php#vote_kill_counter">処刑カウンター能力者</a>・<a href="ability.php#wolf_kill_counter">人狼襲撃カウンター能力者</a>
 <a href="ability.php#wolf_kill_dummy_boy_counter">人狼身代わり君襲撃カウンター能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
@@ -2582,7 +2582,7 @@ Ver. 1.4.0 β9 からは吊られた時のみ<a href="wolf.php#dream_eater_mad">
 </pre>
 <h4>関連役職</h4>
 <pre>
-<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#vote_action">処刑投票能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#tengu_kill">神隠し能力者</a>・<a href="ability.php#vote_action">処刑投票能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -2627,13 +2627,14 @@ LW だった場合など、蘇生が間に合わないケースも存在しま�
 <ol>
 <li>発動すると<a href="sub_role.php#suspend_return">仮死</a>を本人に付加する。</li>
 <li><a href="../spec.php#vote_night">判定</a>は暗殺の死亡処理後。</li>
+<li><a href="sub_role.php#death_note">デスノート</a>による暗殺は対象外。</li>
 <li><a href="#reverse_assassin">反魂</a>と重なった場合は<a href="sub_role.php#suspend_return">仮死</a>を獲得しつつ生存しているケースが発生する。</li>
 <li><a href="sub_role.php#suspend_return">仮死</a>の蘇生能力が発動すると能力を失う (<a href="sub_role.php#lost_ability">能力喪失</a>)。</li>
 <li><a href="lovers.php">恋人陣営</a>になったら無効。</li>
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#suspend_return">仮死能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -2662,7 +2663,7 @@ LW だった場合など、蘇生が間に合わないケースも存在しま�
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#aspirate_poison">毒誘引能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#suspend_return">仮死能力者</a>・<a href="ability.php#aspirate_poison">毒誘引能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -2679,7 +2680,7 @@ LW だった場合など、蘇生が間に合わないケースも存在しま�
 </pre>
 <h4>神隠し誘引能力</h4>
 <ol>
-<li>対象は<a href="#involve_common">龍神</a>と<a href="tengu.php#involve_tengu">大魔縁</a>。</li>
+<li>対象は<a href="ability.php#tengu_kill_passive">神隠し能力者(受動型)</a>、天候「<a href="../weather.php#weather_tengu_kill">白羽の矢</a>」。</li>
 <li>元の対象選定法則には干渉せず、選定結果に含まれている場合に優先的に選択される。</li>
 <li>蘇生して<a href="sub_role.php#lost_ability">能力喪失</a>となっても、誘引能力に影響はない。</li>
 </ol>
@@ -2692,7 +2693,7 @@ LW だった場合など、蘇生が間に合わないケースも存在しま�
 </ol>
 <h4>関連役職</h4>
 <pre>
-<a href="#involve_common">龍神</a>・<a href="tengu.php#involve_tengu">大魔縁</a>・<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
+<a href="sub_role.php#suspend_return">仮死</a>・<a href="ability.php#count_limit">回数制限能力者</a>・<a href="ability.php#suspend_return">仮死能力者</a>・<a href="ability.php#tengu_kill">神隠し能力者</a>・<a href="ability.php#revive">蘇生能力者</a>・<a href="ability.php#possessed_limit">憑依制限能力者</a>
 </pre>
 <h4>[作成者からのコメント]</h4>
 <pre>
@@ -5125,6 +5126,7 @@ MVP の賞品としてプレゼントしたものです。
 <a href="#succubus_escaper">水妖姫</a>
 <a href="#doom_escaper">半鳥女</a>
 <a href="#agent_escaper">諜報員</a>
+<a href="#soul_escaper">怪盗</a>
 <a href="#divine_escaper">麒麟</a>
 <a href="#stargazer_escaper">豆狸</a>
 </p>
@@ -5272,10 +5274,34 @@ Pixiv 人狼のプレイヤーさんの誕生日プレゼントです。
 そのため、逃亡失敗の条件は厳しめに設定されています。
 </pre>
 
+<h3 id="soul_escaper">怪盗 (占い結果：村人 / 霊能結果：村人) [Ver. 5.2.0 α7]</h3>
+<h4>[耐性] 人狼襲撃：特殊 / 罠：有効 / 暗殺：無効 / 遺言：不可</h4>
+<pre>
+逃亡先が<a href="#common_group">共有者系</a>・<a href="wolf.php#wolf_group">人狼系</a>だった場合は死亡する、特殊な逃亡者。
+処刑投票先に<a href="sub_role.php#calling_card">予告状</a>を付加し、当日に逃亡成功した場合は役職を知ることができる。
+</pre>
+<h4>処刑投票能力</h4>
+<ol>
+<li><a href="../spec.php#vote_day">判定</a>は処刑者決定後で、自分が毒やショック死で死亡した場合は無効。</li>
+<li>対象が死亡していた場合は無効 (例：処刑・毒死)。</li>
+<li>自分が処刑された場合は無効。</li>
+<li>付加に成功した場合は、死亡者メッセージ欄に「～に予告状が送られた」と表示される。</li>
+</ol>
+<h4>関連役職</h4>
+<pre>
+<a href="sub_role.php#calling_card">予告状</a>・<a href="ability.php#soul">役職鑑定能力者</a>
+</pre>
+<h4>[作成者からのコメント]</h4>
+<pre>
+「逃亡先の役職を知ることができる能力者」を起点に情景を組み立てていった結果、
+「<a href="#detective_common">探偵</a>から逃げ回りながら情報を盗んでいく存在」が生まれました。
+人狼も容易に狙い撃ちできるので、予告先に逃亡しないのも選択肢です。
+</pre>
+
 <h3 id="divine_escaper">麒麟 (占い結果：村人 / 霊能結果：村人) [Ver. 1.5.0 β4]</h3>
 <h4>[耐性] 人狼襲撃：特殊 / 罠：有効 / 暗殺：無効 / 遺言：不可</h4>
 <pre>
-逃亡先が<a href="wolf.php#wolf_group">人狼系</a>・<a href="#assassin_group">暗殺者系</a>・<a href="ogre.php">鬼陣営</a>だった場合は死亡する、特殊な逃亡者。
+逃亡先が<a href="#assassin_group">暗殺者系</a>・<a href="wolf.php#wolf_group">人狼系</a>・<a href="ogre.php">鬼陣営</a>だった場合は死亡する、特殊な逃亡者。
 逃亡先が村人陣営 (<a href="sub_role.php#lovers">恋人</a>・<a href="sub_role.php#fake_lovers">愛人</a>も含む) なら、翌日発動の<a href="sub_role.php#day_voter">一日村長</a>を付加する。
 </pre>
 <h4>関連役職</h4>

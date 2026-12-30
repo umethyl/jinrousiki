@@ -52,6 +52,7 @@ class Role_fairy extends Role {
 
   //悪戯
   protected function FairyAction(User $user) {
+    //同日に複数から登録される可能性があるため、[id-date] の構造を取る
     $user->AddRole(sprintf('bad_status[%d-%d]', $this->GetID(), DB::$ROOM->date + 1));
   }
 }

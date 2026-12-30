@@ -653,41 +653,19 @@ final class GameHTML {
       $class = 'vote';
       break;
 
-    case DeadReason::FOX_FOLLOWED:
+    case DeadReason::CALLING_CARD:
       $base  = false;
-      $class = 'fox';
+      $class = 'escaper';
       break;
 
-    case DeadReason::LOVERS_FOLLOWED:
-    case DeadReason::VEGA_LOVERS:
+    case DeadReason::ACTIVE_CRITICAL_VOTER:
       $base  = false;
-      $class = 'lovers';
+      $class = 'authority';
       break;
 
-    case DeadReason::REVIVE_SUCCESS:
+    case DeadReason::ACTIVE_CRITICAL_LUCK:
       $base  = false;
-      $class = 'revive';
-      break;
-
-    case DeadReason::PEACH_DEAD:
-    case DeadReason::GENDER_STATUS:
-      $base  = false;
-      $class = 'fairy';
-      break;
-
-    case DeadReason::REVIVE_FAILED:
-      if (false === self::FilterShowReviveFailed()) {
-	return;
-      }
-      $base  = false;
-      $class = 'revive';
-      break;
-
-    case DeadReason::POSSESSED_TARGETED:
-      if (false === $open_reason) {
-	return;
-      }
-      $base = false;
+      $class = 'luck';
       break;
 
     case DeadReason::NOVOTED:
@@ -705,12 +683,64 @@ final class GameHTML {
       }
       break;
 
+    case DeadReason::FOX_FOLLOWED:
+      $base  = false;
+      $class = 'fox';
+      break;
+
+    case DeadReason::LOVERS_FOLLOWED:
+    case DeadReason::VEGA_LOVERS:
+      $base  = false;
+      $class = 'lovers';
+      break;
+
+    case DeadReason::REVIVE_SUCCESS:
+      $base  = false;
+      $class = 'revive';
+      break;
+
+    case DeadReason::REVIVE_FAILED:
+      if (false === self::FilterShowReviveFailed()) {
+	return;
+      }
+      $base  = false;
+      $class = 'revive';
+      break;
+
+    case DeadReason::BELL:
+      $base  = false;
+      $class = 'step';
+      break;
+
+    case DeadReason::STEP:
+      $base  = false;
+      $class = 'step';
+      $stack = [];
+      foreach (Text::Parse(trim($name)) as $id) {
+	$stack[] = DB::$USER->ByID($id)->handle_name;
+      }
+      $name = ArrayFilter::Concat($stack) . ' ';
+      break;
+
+    case DeadReason::PEACH_DEAD:
+    case DeadReason::GENDER_STATUS:
+      $base  = false;
+      $class = 'fairy';
+      break;
+
     case DeadReason::FLOWERED:
     case DeadReason::CONSTELLATION:
     case DeadReason::PIERROT:
       $base   = false;
       $class  = 'fairy';
       $action = Text::ToLower($type . '_' . $result);
+      break;
+
+    case DeadReason::POSSESSED_TARGETED:
+      if (false === $open_reason) {
+	return;
+      }
+      $base = false;
       break;
 
     case DeadReason::JOKER_MOVED:
@@ -740,31 +770,6 @@ final class GameHTML {
       $base   = false;
       $class  = 'wolf';
       $action = Text::ToLower($type . '_' . $result);
-      break;
-
-    case DeadReason::BELL:
-      $base  = false;
-      $class = 'step';
-      break;
-
-    case DeadReason::STEP:
-      $base  = false;
-      $class = 'step';
-      $stack = [];
-      foreach (Text::Parse(trim($name)) as $id) {
-	$stack[] = DB::$USER->ByID($id)->handle_name;
-      }
-      $name = ArrayFilter::Concat($stack) . ' ';
-      break;
-
-    case DeadReason::ACTIVE_CRITICAL_VOTER:
-      $base  = false;
-      $class = 'authority';
-      break;
-
-    case DeadReason::ACTIVE_CRITICAL_LUCK:
-      $base  = false;
-      $class = 'luck';
       break;
 
     case DeadReason::COPIED_TRICK:

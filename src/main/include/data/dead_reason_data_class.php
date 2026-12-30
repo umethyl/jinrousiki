@@ -4,6 +4,7 @@ final class DeadReason {
   const VOTE_KILLED		= 'VOTE_KILLED';
   const VOTE_CANCELLED		= 'VOTE_CANCELLED';
   const BLIND_VOTE		= 'BLIND_VOTE';
+  const CALLING_CARD		= 'CALLING_CARD';
   const WOLF_KILLED		= 'WOLF_KILLED';
   const HUNGRY_WOLF_KILLED	= 'HUNGRY_WOLF_KILLED';
   const POSSESSED		= 'POSSESSED';

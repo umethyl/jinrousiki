@@ -213,6 +213,7 @@ Ver. 5.2.0
 <a href="#sub_ver520a4">α4</a>
 <a href="#sub_ver520a5">α5</a>
 <a href="#sub_ver520a6">α6</a>
+<a href="#sub_ver520a7">α7</a>
 </p>
 
 <table id="main_role">
@@ -2466,7 +2467,7 @@ Ver. 5.2.0
   <td><a href="human.php#escaper_group">逃亡者系</a></td>
   <td>村人</td>
   <td>村人</td>
-  <td class="ability">逃亡先が<a href="wolf.php#wolf_group">人狼系</a>・<a href="human.php#assassin_group">暗殺者系</a>・<a href="ogre.php">鬼陣営</a>だった場合は死亡する、特殊な逃亡者。<br>
+  <td class="ability">逃亡先が<a href="human.php#assassin_group">暗殺者系</a>・<a href="wolf.php#wolf_group">人狼系</a>・<a href="ogre.php">鬼陣営</a>だった場合は死亡する、特殊な逃亡者。<br>
 逃亡先が村人陣営 (<a href="sub_role.php#lovers">恋人</a>も含む) なら、翌日発動の<a href="sub_role.php#day_voter">一日村長</a>を付加する。</td>
   <td>Ver. 1.5.0 β4</td>
 </tr>
@@ -4072,6 +4073,16 @@ Ver. 5.2.0
   <td class="ability">神隠しの候補になった場合に優先的に選ばれて、<a href="sub_role.php#suspend_return">仮死</a>が付加される帰還者。</td>
   <td>Ver. 5.2.0 α7</td>
 </tr>
+<tr>
+  <td><a href="human.php#soul_escaper">怪盗</a></td>
+  <td><a href="human.php">村人</a></td>
+  <td><a href="human.php#escaper_group">逃亡者系</a></td>
+  <td>村人</td>
+  <td>村人</td>
+  <td class="ability">逃亡先が<a href="human.php#common_group">共有者系</a>・<a href="wolf.php#wolf_group">人狼系</a>だった場合は死亡する、特殊な逃亡者。
+処刑投票先に<a href="sub_role.php#calling_card">予告状</a>を付加し、当日に逃亡成功した場合は役職を知ることができる。</td>
+  <td>Ver. 5.2.0 α7</td>
+</tr>
 </table>
 
 <table id="sub_role">
@@ -4993,6 +5004,13 @@ Ver. 5.2.0
     <td>有り</td>
     <td class="ability">所持者が死亡時に、所持者本人が蘇生する。</td>
     <td>Ver. 5.2.0 α6</td>
+  </tr>
+  <tr id="sub_ver520a7">
+    <td><a href="sub_role.php#calling_card">予告状</a></td>
+    <td><a href="sub_role.php#other_group">その他</a></td>
+    <td>強制</td>
+    <td class="ability">表示された日の夜に、付加した<a href="human.php#soul_escaper">怪盗</a>が逃亡に成功した場合、自身の役職を知られてしまう。</td>
+    <td>Ver. 5.2.0 α7</td>
   </tr>
 </table>
 

@@ -180,6 +180,7 @@ final class RoleData {
     'succubus_escaper'		=> '水妖姫',
     'doom_escaper'		=> '半鳥女',
     'agent_escaper'		=> '諜報員',
+    'soul_escaper'		=> '怪盗',
     'divine_escaper'		=> '麒麟',
     'stargazer_escaper'		=> '豆狸',
     'wolf'			=> '人狼',

@@ -124,6 +124,7 @@ final class RoleSubData {
     'penetration'		=> '護衛貫通',
     'aspirator'			=> '吸毒者',
     'jammer_ressurect'		=> '蘇生妨害',
+    'calling_card'		=> '予告状',
     'levitation'		=> '空中浮遊',
     'lost_ability'		=> '能力喪失',
     'muster_ability'		=> '能力発現',
