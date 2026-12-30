@@ -258,6 +258,12 @@ final class RoleHTML {
       $limit  = true;
       break;
 
+    case RoleAbility::ESCAPER:
+      $type   = RoleAbility::MAGE;
+      $header = 'escaper_result';
+      $limit  = true;
+      break;
+
     case RoleAbility::SEX_WOLF:
     case RoleAbility::SHARP_WOLF:
     case RoleAbility::TONGUE_WOLF:

@@ -5,6 +5,7 @@ class DeadMessage {
   public static $vote_killed        = 'は投票の結果処刑されました';			//処刑
   public static $vote_cancelled     = 'の処刑は無かったことにされました';		//処刑キャンセル
   public static $blind_vote         = '傘化けの能力で投票結果が隠されました';		//傘化け
+  public static $calling_card       = 'に予告状が送られたようです';			//予告状
   public static $deadman            = 'は無残な姿で発見されました';			//共通死亡メッセージ
   public static $wolf_killed        = 'は人狼の餌食になったようです';			//人狼襲撃
   public static $hungry_wolf_killed = 'は餓狼の餌食になったようです';			//餓狼襲撃

@@ -31,6 +31,13 @@ final class User extends StackManager {
     $regex_partner = '/([^\[]+)\[([^\]]+)\]/'; //恋人型 (role[id])
     $regex_status  = '/([^-]+)-(.+)/';         //憑依型 (role[date-id])
 
+    /*
+      憑依型の構造は key-value であり、key に対して value が上書きされる
+      憑依は date に対して id は必ず1つとなる構造に対して
+      悪戯は date, id ともに N になりうるので、踏襲すると「同日の悪戯 id」が1つしか取れなくなる
+      そのため、「id に対して最新の date で上書きする」構造となるように [id-date] で登録されている
+      ログで正確に追跡するには player を正しく同期すること
+    */
     //展開処理
     $role_list = [];
     foreach (Text::Parse($this->role) as $role) {

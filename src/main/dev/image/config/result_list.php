@@ -176,6 +176,7 @@ class ResultList extends RoleMessageList {
   public $result_succubus_escaper = ['message' => "さんは|水妖姫|でした", 'type' => 'result_escaper'];
   public $result_doom_escaper = ['message' => "さんは|半鳥女|でした", 'type' => 'result_escaper'];
   public $result_agent_escaper = ['message' => "さんは|諜報員|でした", 'type' => 'result_escaper'];
+  public $result_soul_escaper = ['message' => "さんは|怪盗|でした", 'type' => 'result_escaper'];
   public $result_divine_escaper = ['message' => "さんは|麒麟|でした", 'type' => 'result_escaper'];
   public $result_stargazer_escaper = ['message' => "さんは|豆狸|でした", 'type' => 'result_escaper'];
   public $result_wolf = ['message' => "さんは|人狼|でした", 'delimiter' => ['|' => 'wolf']];
@@ -520,6 +521,7 @@ class ResultList extends RoleMessageList {
   public $pharmacist_success = ['message' => "さんの|解毒|に成功しました", 'type' => 'result_pharmacist'];
   public $pharmacist_cured = ['message' => "さんの|治療|に成功しました", 'type' => 'result_pharmacist'];
   public $assassin_result = ['message' => "|暗殺|結果： ", 'type' => 'result_assassin'];
+  public $escaper_result = ['message' => "|潜入|結果： ", 'type' => 'result_escaper'];
   public $wolf_result = ['message' => "|襲撃|結果： ", 'type' => 'result_wolf'];
   public $possessed_target = ['message' => "さんに|憑依|しています ", 'type' => 'result_wolf'];
   public $fox_targeted = ['message' => "昨晩、|人狼|に狙われたようです", 'type' => 'result_wolf'];

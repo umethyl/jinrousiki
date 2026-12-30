@@ -5,7 +5,8 @@ final class RoleFilterData {
   public static $display_real = [
     'copied', 'copied_trick', 'copied_basic', 'copied_nymph', 'copied_soul', 'copied_teller',
     'lost_ability', 'muster_ability', 'lovers', 'sweet_status', 'challenge_lovers', 'vega_lovers',
-    'fake_lovers', 'possessed_exchange', 'letter_exchange', 'joker', 'rival', 'death_note'
+    'fake_lovers', 'possessed_exchange', 'letter_exchange', 'joker', 'rival', 'death_note',
+    'calling_card'
   ];
 
   //常時表示サブ役職 (仮想 / 順番依存あり)
@@ -31,10 +32,10 @@ final class RoleFilterData {
     'death_note', 'death_selected', 'possessed_target', 'possessed', 'lost_fang', 'infected',
     'psycho_infected', 'bad_status', 'face_status', 'sweet_status', 'male_status', 'female_status',
     'gender_status', 'protected', 'penetration', 'aspirator', 'hood_return', 'stone_return',
-    'suspend_return', 'jammer_ressurect', 'levitation', 'serve_support', 'serve_protect',
-    'lost_ability', 'muster_ability', 'changed_disguise', 'changed_therian', 'changed_vindictive',
-    'changed_tailtip', 'copied', 'copied_trick', 'copied_basic', 'copied_nymph', 'copied_soul',
-    'copied_teller'
+    'suspend_return', 'jammer_ressurect', 'calling_card', 'levitation', 'serve_support',
+    'serve_protect', 'lost_ability', 'muster_ability', 'changed_disguise', 'changed_therian',
+    'changed_vindictive', 'changed_tailtip', 'copied', 'copied_trick', 'copied_basic',
+    'copied_nymph', 'copied_soul', 'copied_teller'
   ];
 
   //霊界非公開
@@ -143,7 +144,7 @@ final class RoleFilterData {
     'spell_common', 'pharmacist', 'cure_pharmacist', 'psycho_pharmacist', 'revive_pharmacist',
     'alchemy_pharmacist', 'centaurus_pharmacist', 'jealousy', 'divorce_jealousy', 'miasma_jealousy',
     'critical_jealousy', 'thunder_brownie', 'harvest_brownie', 'maple_brownie', 'cursed_brownie',
-    'disguise_wolf', 'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf',
+    'soul_escaper', 'disguise_wolf', 'purple_wolf', 'snow_wolf', 'miasma_wolf', 'homogeneous_wolf',
     'heterologous_wolf', 'corpse_courier_mad', 'amaze_mad', 'decieve_mad', 'agitate_mad',
     'miasma_mad', 'critical_mad', 'fire_mad', 'follow_mad', 'purple_fox', 'snow_fox',
     'critical_fox', 'fire_depraver', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'quiz',
@@ -193,9 +194,9 @@ final class RoleFilterData {
   public static $vote_kill_action = [
     'seal_medium', 'purify_medium', 'bacchus_medium', 'cowboy_duelist', 'sea_duelist',
     'returner', 'centaurus_pharmacist', 'spell_common', 'miasma_jealousy', 'critical_jealousy',
-    'corpse_courier_mad', 'amaze_mad', 'decieve_mad', 'miasma_mad', 'fire_mad', 'fire_depraver',
-    'critical_mad', 'critical_fox', 'critical_avenger', 'purple_wolf', 'purple_fox',
-    'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'step_vampire',
+    'soul_escaper', 'corpse_courier_mad', 'amaze_mad', 'decieve_mad', 'miasma_mad', 'fire_mad',
+    'fire_depraver', 'critical_mad', 'critical_fox', 'critical_avenger', 'purple_wolf',
+    'purple_fox', 'cursed_avenger', 'sacrifice_cupid', 'sweet_cupid', 'snow_cupid', 'step_vampire',
     'serve_support', 'disguise_wolf'
   ];
 
