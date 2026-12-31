@@ -178,6 +178,7 @@ final class RoleShortData {
     'stargazer_escaper'		=> '豆',
     'incubus_escaper'		=> '角',
     'succubus_escaper'		=> '水',
+    'flirt_escaper'		=> '遊人',
     'step_escaper'		=> '小豆',
     'doom_escaper'		=> '半',
     'agent_escaper'		=> '諜',

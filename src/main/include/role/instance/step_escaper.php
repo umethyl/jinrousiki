@@ -2,7 +2,7 @@
 /*
   ◆小豆洗い (step_escaper)
   ○仕様
-  ・逃亡失敗：占い師系・魔法使い系系
+  ・逃亡失敗：占い師系・魔法使い系
 */
 RoleLoader::LoadFile('escaper');
 class Role_step_escaper extends Role_escaper {
