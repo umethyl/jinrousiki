@@ -172,6 +172,7 @@ class ResultList extends RoleMessageList {
   public $result_serve_doll_master = ['message' => "さんは|奉公童女|でした", 'type' => 'result_doll'];
   public $result_escaper = ['message' => "さんは|逃亡者|でした", 'delimiter' => ['|' => 'escaper']];
   public $result_psycho_escaper = ['message' => "さんは|迷い人|でした", 'type' => 'result_escaper'];
+  public $result_stargazer_escaper = ['message' => "さんは|豆狸|でした", 'type' => 'result_escaper'];
   public $result_incubus_escaper = ['message' => "さんは|一角獣|でした", 'type' => 'result_escaper'];
   public $result_succubus_escaper = ['message' => "さんは|水妖姫|でした", 'type' => 'result_escaper'];
   public $result_step_escaper = ['message' => "さんは|小豆洗い|でした", 'type' => 'result_escaper'];
@@ -179,7 +180,7 @@ class ResultList extends RoleMessageList {
   public $result_agent_escaper = ['message' => "さんは|諜報員|でした", 'type' => 'result_escaper'];
   public $result_soul_escaper = ['message' => "さんは|怪盗|でした", 'type' => 'result_escaper'];
   public $result_divine_escaper = ['message' => "さんは|麒麟|でした", 'type' => 'result_escaper'];
-  public $result_stargazer_escaper = ['message' => "さんは|豆狸|でした", 'type' => 'result_escaper'];
+  public $result_decay_escaper = ['message' => "さんは|脱走者|でした", 'type' => 'result_escaper'];
   public $result_wolf = ['message' => "さんは|人狼|でした", 'delimiter' => ['|' => 'wolf']];
   public $result_boss_wolf = ['message' => "さんは|白狼|でした", 'type' => 'result_wolf'];
   public $result_mist_wolf = ['message' => "さんは|霧狼|でした", 'type' => 'result_wolf'];

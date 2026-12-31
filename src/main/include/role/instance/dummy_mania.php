@@ -34,7 +34,7 @@ class Role_dummy_mania extends Role_soul_mania {
       CampGroup::WIZARD		=> 'astray_wizard',
       CampGroup::SERVANT	=> 'dummy_servant',
       CampGroup::DOLL		=> 'silver_doll',
-      CampGroup::ESCAPER	=> 'stargazer_escaper',
+      CampGroup::ESCAPER	=> 'decay_escaper',
       CampGroup::WOLF		=> 'emperor_wolf',
       CampGroup::MAD		=> 'immolate_mad',
       CampGroup::FOX		=> 'immolate_fox',
