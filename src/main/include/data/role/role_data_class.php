@@ -179,6 +179,7 @@ final class RoleData {
     'stargazer_escaper'		=> '豆狸',
     'incubus_escaper'		=> '一角獣',
     'succubus_escaper'		=> '水妖姫',
+    'flirt_escaper'		=> '遊び人',
     'step_escaper'		=> '小豆洗い',
     'doom_escaper'		=> '半鳥女',
     'agent_escaper'		=> '諜報員',
