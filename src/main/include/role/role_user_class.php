@@ -348,8 +348,9 @@ final class RoleUser {
 
   //逃亡
   public static function IsEscape(User $user) {
+    //RoleLoader::$actor を汚染しない main_role ローダーが理想
     $role = CampGroup::ESCAPER;
-    return $user->IsMainGroup($role) && self::IsExecute($user, RoleLoader::Load($role));
+    return $user->IsMainGroup($role) && self::IsExecute($user, RoleLoader::Load($user->main_role));
   }
 
   //護衛
