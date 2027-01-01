@@ -100,7 +100,6 @@ final class RoleVoteSuccess {
   const ASSASSIN	= 'assassin';
   const OGRE		= 'ogre';
   const VAMPIRE_KILL	= 'vampire_kill';
-  const VAMPIRE_REVIVE	= 'vampire_revive';
   const PHANTOM		= 'phantom';
   const POSSESSED	= 'possessed';
 
