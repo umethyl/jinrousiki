@@ -56,6 +56,10 @@ class Role_revive_vampire extends Role_vampire {
     }
 
     //蘇生能力者の投票データに登録
+    /*
+      猩々が両方を検出して二重登録を行うが、投票先が同一なので、結果表示上は一つとなる
+      仮に、表示が重複となっても猩々側の解像度アップと認定して挙動の調整は行わない
+    */
     $vote_data = RoleManager::GetVoteData();
     $vote_data[VoteAction::REVIVE][$this->GetID()] = $user->id;
     RoleManager::SetVoteData($vote_data);
