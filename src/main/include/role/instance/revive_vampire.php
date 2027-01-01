@@ -52,6 +52,7 @@ class Role_revive_vampire extends Role_vampire {
     if (null === $this->GetReviveTarget($user)) {
       DB::$ROOM->StoreDead(DB::$USER->GetHandleName($user->uname), DeadReason::REVIVE_FAILED);
     } else {
+      //この段階では蘇生妨害の情報が取れないので蘇生時に判定する
       $this->AddStack($user->id, RoleVoteSuccess::VAMPIRE_REVIVE, $this->GetID());
     }
   }
@@ -76,9 +77,8 @@ class Role_revive_vampire extends Role_vampire {
   final public function ReviveVampire() {
     $name = RoleVoteSuccess::VAMPIRE_REVIVE;
     foreach (RoleManager::Stack()->Get($name) as $id => $target_id) {
-      $target = DB::$USER->ByID($target_id);
-      $this->FilterGrave($target, DB::$USER->ByID($id));
-      $target->Revive();
+      $this->FilterGrave(DB::$USER->ByID($id), $target_id);
+      DB::$USER->ByID($target_id)->Revive();
     }
   }
 }

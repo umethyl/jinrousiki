@@ -78,6 +78,7 @@ if (VoteTestRoom::DATE == 1) {
     //['user_no' => 22,	RequestDataVote::TARGET => 22,	'type' => VoteAction::TRAP],
     ['user_no' => 22,	RequestDataVote::TARGET => 26,	'type' => VoteAction::RIOTE],
     //['user_no' => 22,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_RIOTE],
+    //['user_no' => 22,	RequestDataVote::TARGET => 26,	'type' => VoteAction::GRAVE],
     //['user_no' => 22,	RequestDataVote::TARGET => 22,	'type' => VoteAction::EXIT_DO],
     //['user_no' => 22,	RequestDataVote::TARGET => null,	'type' => VoteAction::NOT_EXIT],
     //['user_no' => 22,	RequestDataVote::TARGET => '9 14',	'type' => VoteAction::PLURAL_WIZARD],

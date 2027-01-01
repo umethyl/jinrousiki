@@ -216,7 +216,7 @@ class Role_poison_cat extends Role {
 	$this->RevivePossessedCancel($user); //憑依キャンセル判定
       }
     } else {
-      $this->FilterGrave($user, $this->GetActor());
+      $this->FilterGrave($this->GetActor(), $user->id);
       if ($user->IsOn(UserMode::REVIVE)) { //蘇生済みならスキップ
 	return true;
       }
@@ -238,12 +238,12 @@ class Role_poison_cat extends Role {
   }
 
   //死者妨害処理
-  final protected function FilterGrave(User $user, User $actor) {
+  final protected function FilterGrave(User $user, int $id) {
     $name = RoleVoteTarget::GRAVE;
-    if ($this->InStack($user->id, $name)) { //死者妨害判定
-      //Text::p($actor->uname, "◆Target [{$name}/{$this->role}]");
+    if ($this->InStack($id, $name)) { //死者妨害判定
+      //Text::p($user->uname, "◆Target [{$name}/{$this->role}]");
       foreach (RoleLoader::LoadFilter($name) as $filter) {
-	$filter->Grave($actor);
+	$filter->Grave($user);
       }
     }
   }

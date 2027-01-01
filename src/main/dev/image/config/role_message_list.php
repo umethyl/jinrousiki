@@ -1221,7 +1221,7 @@ class RoleMessageList {
     'type' => 'vampire', 'delimiter' => ['#' => 'step', '_' => 'vote']];
 
   public $revive_vampire = [
-    'message' => "[役割] [|吸血鬼|陣営] [|吸血鬼|系]\n　あなたは|毘陀羅|です。死者も|吸血|先に選ぶことができ、#蘇生#に成功すると同時に|感染者|にできます。",
+    'message' => "[役割] [|吸血鬼|陣営] [|吸血鬼|系]\n　あなたは|毘陀羅|です。死者も|吸血|先に選ぶことができ、|感染者|にすると同時に#蘇生#できます。",
     'type' => 'vampire', 'delimiter' => ['#' => 'revive']];
 
   public $doom_vampire = [
