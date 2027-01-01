@@ -40,16 +40,7 @@ class Role_poison_cat extends Role {
   }
 
   public function IsCloseCast() {
-    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
-      if ($user->IsDummyBoy()) {
-	continue;
-      }
-
-      if ($user->IsLive()) {
-	return true;
-      }
-    }
-    return false;
+    return $this->IsCloseCastLive();
   }
 
   public function OutputAction() {
@@ -115,7 +106,7 @@ class Role_poison_cat extends Role {
       $revive = min(100, ceil($revive * 1.3));
     }
 
-    $missfire = isset($event) ? 0 : $this->GetMissfireRate($revive); //誤爆率
+    $missfire = isset($event) ? 0 : $this->CallParent('GetMissfireRate', $revive); //誤爆率
     if (DB::$ROOM->IsEvent('missfire_revive')) {
       $missfire *= 2;
     }

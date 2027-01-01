@@ -332,6 +332,7 @@ final class RoleShortData {
     'heterologous_vampire'	=> '夜魔',
     'passion_vampire'		=> '牡',
     'step_vampire'		=> '文',
+    'revive_vampire'		=> '毘',
     'doom_vampire'		=> '冥血',
     'sacrifice_vampire'		=> '公',
     'soul_vampire'		=> '血姫',

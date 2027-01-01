@@ -172,9 +172,9 @@ class Role_guard extends Role {
     } else {
       return $user->IsRole(
 	'phantom_fox', 'voodoo_fox', 'revive_fox', 'doom_fox', 'trap_fox', 'cursed_fox',
-	'cursed_angel', 'incubus_vampire', 'succubus_vampire', 'doom_vampire', 'sacrifice_vampire',
-	'soul_vampire', 'poison_chiroptera', 'cursed_chiroptera', 'boss_chiroptera',
-	'cursed_avenger', 'critical_avenger', 'trap_avenger', 'soul_tengu'
+	'cursed_angel', 'incubus_vampire', 'succubus_vampire', 'revive_vampire', 'doom_vampire',
+	'sacrifice_vampire', 'soul_vampire', 'poison_chiroptera', 'cursed_chiroptera',
+	'boss_chiroptera', 'cursed_avenger', 'critical_avenger', 'trap_avenger', 'soul_tengu'
       );
     }
   }

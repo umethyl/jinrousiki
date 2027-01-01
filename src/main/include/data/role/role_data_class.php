@@ -333,6 +333,7 @@ final class RoleData {
     'heterologous_vampire'	=> '夜魔',
     'passion_vampire'		=> '牡丹灯籠',
     'step_vampire'		=> '文武王',
+    'revive_vampire'		=> '毘陀羅',
     'doom_vampire'		=> '冥血鬼',
     'sacrifice_vampire'		=> '吸血公',
     'soul_vampire'		=> '吸血姫',

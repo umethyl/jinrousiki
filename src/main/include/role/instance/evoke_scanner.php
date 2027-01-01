@@ -10,7 +10,6 @@ class Role_evoke_scanner extends Role_mind_scanner {
   //霊界非公開 (生存 + 投票前 / 口寄せ対象者あり)
   public function IsCloseCast() {
     $main_list = [];
-    $sub_list  = [];
     foreach (DB::$USER->GetRoleUser($this->role) as $user) {
       if ($user->IsDummyBoy()) {
 	continue;
@@ -30,11 +29,7 @@ class Role_evoke_scanner extends Role_mind_scanner {
     }
 
     //非公開判定役職所持者の情報収集
-    $sub_role = $this->GetMindRole();
-    foreach (DB::$USER->GetRoleUser($sub_role) as $user) {
-      ArrayFilter::AddMerge($sub_list, $user->GetPartner($sub_role));
-    }
-
+    $sub_list = $this->GetCloseCastSubRole($this->GetMindRole());
     return count(array_intersect($main_list, $sub_list)) > 0;
   }
 

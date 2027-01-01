@@ -1200,8 +1200,8 @@ final class VoteNight extends VoteBase {
 
     $method = 'SetInfect';
     $vote_data = RoleManager::GetVoteData();
-    RoleVote::FilterNight($vote_data[VoteAction::VAMPIRE], $method); //吸血鬼の処理
-    RoleVote::FilterNightStep($vote_data[VoteAction::STEP_VAMPIRE], $method); //文武王の処理
+    RoleVote::FilterNight($vote_data[VoteAction::VAMPIRE],          $method);
+    RoleVote::FilterNightStep($vote_data[VoteAction::STEP_VAMPIRE], $method);
     self::FilterDelayTrapKill(); //罠死処理
 
     foreach (RoleFilterData::$guard_finish_action as $actor_role) { //護衛判定後処理

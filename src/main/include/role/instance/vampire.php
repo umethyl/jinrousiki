@@ -2,8 +2,10 @@
 /*
   ◆吸血鬼 (vampire)
   ○仕様
-  ・吸血：通常
   ・仲間表示：感染者・洗脳者
+  ・吸血：通常
+  ・吸血無効生存状態：死亡
+  ・吸血死：有効
 */
 class Role_vampire extends Role {
   public $action = VoteAction::VAMPIRE;
@@ -55,18 +57,27 @@ class Role_vampire extends Role {
     }
 
     //無効判定 (護衛 > 死亡 > 逃亡)
-    if (RoleUser::Guard($user) || $user->IsDead(true) || RoleUser::IsEscape($user)) {
+    if (RoleUser::Guard($user) || $this->DisableSetInfectLive($user) || RoleUser::IsEscape($user)) {
       return;
     }
 
     //吸血リスト登録 (吸血鬼襲撃 > 時間差コピー能力者 > 通常)
     if ($user->IsMainGroup(CampGroup::VAMPIRE)) {
-      RoleLoader::LoadMain($user)->InfectVampire($actor);
+      if ($this->EnableInfectKill($user)) {
+	RoleLoader::LoadMain($user)->InfectVampire($actor);
+      }
     } elseif (RoleUser::IsDelayCopy($user) && $user->IsCamp(Camp::VAMPIRE)) {
-      $this->DelayInfectKill($user);
+      if ($this->EnableInfectKill($user)) {
+	$this->DelayInfectKill($user);
+      }
     } else {
       $this->SetInfectTarget($user->id);
     }
+  }
+
+  //吸血無効生存判定
+  protected function DisableSetInfectLive(User $user) {
+    return $user->IsDead(true);
   }
 
   //吸血リスト登録
@@ -81,6 +92,11 @@ class Role_vampire extends Role {
     $this->DelayInfectKill($this->GetActor());
   }
 
+  //吸血死有効判定
+  protected function EnableInfectKill(User $user) {
+    return true;
+  }
+
   //吸血死対象登録
   final protected function DelayInfectKill(User $user) {
     if (false === RoleUser::Avoid($user)) {
@@ -88,7 +104,7 @@ class Role_vampire extends Role {
     }
   }
 
-  //吸血死＆吸血処理
+  //吸血＆吸血死処理
   final public function VampireKill() {
     foreach ($this->GetStack(RoleVoteSuccess::VAMPIRE_KILL) as $id => $flag) { //吸血死処理
       DB::$USER->Kill($id, DeadReason::VAMPIRE_KILLED);
