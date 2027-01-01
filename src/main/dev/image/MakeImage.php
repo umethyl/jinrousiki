@@ -27,16 +27,17 @@ $font = 'azuki.ttf';
 //$role = 'invoke_returner';
 //$role = 'psycho_pharmacist';
 //$role = 'gatekeeper_servant';
-$role = 'flirt_escaper';
+//$role = 'flirt_escaper';
 //$role = 'step_escaper';
 //$role = 'soul_escaper';
 //$role = 'decay_escaper';
 //$role = 'decieve_mad';
+$role = 'revive_vampire';
 //$role = 'elder_ogre';
 //$role = 'mountain_ogre';
 
-$calib_list = [0,0,0,0];
-//$calib_list = [0.5,0,0,0]; //wolf, vampire
+//$calib_list = [0,0,0,0];
+$calib_list = [0.5,0,0,0]; //wolf, vampire
 //$calib_list = [0.8,0,0.7]; //collector_ogre
 //$calib_list = [0.3,0,0,0]; //duelist
 

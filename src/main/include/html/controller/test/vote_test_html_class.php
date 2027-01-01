@@ -83,6 +83,8 @@ final class VoteTestHTML {
       case VoteAction::WOLF:
       case VoteAction::STEP:
       case VoteAction::DREAM:
+      case VoteAction::GRAVE:
+      case VoteAction::RIOTE:
       case VoteAction::EXIT_DO:
       case VoteAction::NOT_EXIT:
       case VoteAction::CUPID:

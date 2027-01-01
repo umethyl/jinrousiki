@@ -43,7 +43,7 @@ final class RoleFilterData {
     'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat', 'doom_cat', 'missfire_cat',
     'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
     'invoke_returner', 'revive_priest', 'evoke_scanner', 'revive_doll_master', 'return_fox',
-    'revive_fox', 'soul_mania', 'dummy_mania', 'revive_mania'
+    'revive_fox', 'revive_vampire', 'soul_mania', 'dummy_mania', 'revive_mania'
   ];
 
   //発言表示

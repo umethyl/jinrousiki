@@ -321,6 +321,30 @@ abstract class Role extends stdClass {
     return $this->GetActor()->GetDoomDate($this->role) == DB::$ROOM->date;
   }
 
+  //-- 霊界非公開判定 --//
+  //霊界非公開判定 (本人生存)
+  final protected function IsCloseCastLive() {
+    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
+      if ($user->IsDummyBoy()) {
+	continue;
+      }
+
+      if ($user->IsLive()) {
+	return true;
+      }
+    }
+    return false;
+  }
+
+  //霊界非公開判定サブ役職所持者の情報収集
+  final protected function GetCloseCastSubRole($role) {
+    $list = [];
+    foreach (DB::$USER->GetRoleUser($role) as $user) {
+      ArrayFilter::AddMerge($list, $user->GetPartner($role));
+    }
+    return $list;
+  }
+
   //-- 投票能力判定 --//
   //投票能力判定
   final public function IsVote() {

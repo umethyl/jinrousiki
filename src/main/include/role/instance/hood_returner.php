@@ -10,7 +10,6 @@ class Role_hood_returner extends RoleAbility_returner {
   //霊界非公開 (未発動 + 生存 / 未発動 + 死亡 + 頭巾所持者あり)
   public function IsCloseCast() {
     $main_list = [];
-    $sub_list  = [];
     foreach (DB::$USER->GetRoleUser($this->role) as $user) {
       if ($user->IsDummyBoy()) {
 	continue;
@@ -30,11 +29,7 @@ class Role_hood_returner extends RoleAbility_returner {
     }
 
     //非公開判定役職所持者の情報収集
-    $sub_role = $this->GetReturnRole();
-    foreach (DB::$USER->GetRoleUser($sub_role) as $user) {
-      ArrayFilter::AddMerge($sub_list, $user->GetPartner($sub_role));
-    }
-
+    $sub_list = $this->GetCloseCastSubRole($this->GetReturnRole());
     return count(array_intersect($main_list, $sub_list)) > 0;
   }
 

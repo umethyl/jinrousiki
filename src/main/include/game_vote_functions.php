@@ -848,6 +848,7 @@ final class VoteNight extends VoteBase {
 	self::LoadGrave();
 	self::FilterRevive();
 	self::FilterReviveReturn();
+	self::FilterReviveVampire();
       }
       self::FilterRiote();
 
@@ -1193,15 +1194,17 @@ final class VoteNight extends VoteBase {
 
   //吸血処理
   private static function FilterVampire() {
-    $role = 'vampire';
-    $name = RoleVoteSuccess::VAMPIRE_KILL;
-    RoleManager::Stack()->Init($role); //吸血対象者リスト
-    RoleManager::Stack()->Init($name); //吸血死対象者リスト
+    $role   = 'vampire';
+    $name   = RoleVoteSuccess::VAMPIRE_KILL;
+    $revive = RoleVoteSuccess::VAMPIRE_REVIVE;
+    RoleManager::Stack()->Init($role);   //吸血対象者リスト
+    RoleManager::Stack()->Init($name);   //吸血死対象者リスト
+    RoleManager::Stack()->Init($revive); //蘇生対象者リスト
 
     $method = 'SetInfect';
     $vote_data = RoleManager::GetVoteData();
-    RoleVote::FilterNight($vote_data[VoteAction::VAMPIRE], $method); //吸血鬼の処理
-    RoleVote::FilterNightStep($vote_data[VoteAction::STEP_VAMPIRE], $method); //文武王の処理
+    RoleVote::FilterNight($vote_data[VoteAction::VAMPIRE],          $method);
+    RoleVote::FilterNightStep($vote_data[VoteAction::STEP_VAMPIRE], $method);
     self::FilterDelayTrapKill(); //罠死処理
 
     foreach (RoleFilterData::$guard_finish_action as $actor_role) { //護衛判定後処理
@@ -1215,6 +1218,7 @@ final class VoteNight extends VoteBase {
     if (RoleManager::Stack()->Exists($role) || RoleManager::Stack()->Exists($name)) {
       RoleLoader::Load($role)->VampireKill();
     }
+    //RoleManager::Stack()->p($revive, "◆Target [{$revive}]");
     RoleManager::Stack()->Clear($role);
     RoleManager::Stack()->Clear($name);
   }
@@ -1535,6 +1539,21 @@ final class VoteNight extends VoteBase {
 	RoleLoader::Load($role)->ReviveReturn($user);
       }
     }
+  }
+
+  //吸血鬼能力の蘇生処理
+  private static function FilterReviveVampire() {
+    if (DB::$ROOM->IsEvent('no_revive')) { //快晴なら無効
+      return;
+    }
+
+    $role = 'revive_vampire';
+    $name = RoleVoteSuccess::VAMPIRE_REVIVE;
+    //RoleManager::Stack()->p($name, "◆Target [{$role}]");
+    if (RoleManager::Stack()->Exists($name)) {
+      RoleLoader::Load($role)->ReviveVampire();
+    }
+    RoleManager::Stack()->Clear($name);
   }
 
   //暴動能力者の処理

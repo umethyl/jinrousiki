@@ -40,16 +40,7 @@ class Role_poison_cat extends Role {
   }
 
   public function IsCloseCast() {
-    foreach (DB::$USER->GetRoleUser($this->role) as $user) {
-      if ($user->IsDummyBoy()) {
-	continue;
-      }
-
-      if ($user->IsLive()) {
-	return true;
-      }
-    }
-    return false;
+    return $this->IsCloseCastLive();
   }
 
   public function OutputAction() {
@@ -115,7 +106,7 @@ class Role_poison_cat extends Role {
       $revive = min(100, ceil($revive * 1.3));
     }
 
-    $missfire = isset($event) ? 0 : $this->GetMissfireRate($revive); //誤爆率
+    $missfire = isset($event) ? 0 : $this->CallParent('GetMissfireRate', $revive); //誤爆率
     if (DB::$ROOM->IsEvent('missfire_revive')) {
       $missfire *= 2;
     }
@@ -225,14 +216,7 @@ class Role_poison_cat extends Role {
 	$this->RevivePossessedCancel($user); //憑依キャンセル判定
       }
     } else {
-      $name = RoleVoteTarget::GRAVE;
-      if ($this->InStack($user->id, $name)) { //死者妨害判定
-	//Text::p($this->GetActor()->uname, "◆Target [{$name}/{$this->role}]");
-	foreach (RoleLoader::LoadFilter($name) as $filter) {
-	  $filter->Grave($this->GetActor());
-	}
-      }
-
+      $this->FilterGrave($user, $this->GetActor());
       if ($user->IsOn(UserMode::REVIVE)) { //蘇生済みならスキップ
 	return true;
       }
@@ -250,6 +234,17 @@ class Role_poison_cat extends Role {
     if (RoleUser::IsPossessedTarget($user)) {
       $user->Flag()->Off(UserMode::POSSESSED_RESET);
       $user->Flag()->On(UserMode::POSSESSED_CANCEL);
+    }
+  }
+
+  //死者妨害処理
+  final protected function FilterGrave(User $user, User $actor) {
+    $name = RoleVoteTarget::GRAVE;
+    if ($this->InStack($user->id, $name)) { //死者妨害判定
+      //Text::p($actor->uname, "◆Target [{$name}/{$this->role}]");
+      foreach (RoleLoader::LoadFilter($name) as $filter) {
+	$filter->Grave($actor);
+      }
     }
   }
 
