@@ -32,7 +32,8 @@ $font = 'azuki.ttf';
 //$role = 'soul_escaper';
 //$role = 'decay_escaper';
 //$role = 'decieve_mad';
-$role = 'revive_vampire';
+//$role = 'revive_vampire';
+$role = 'return_vampire';
 //$role = 'elder_ogre';
 //$role = 'mountain_ogre';
 

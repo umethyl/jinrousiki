@@ -30,7 +30,7 @@ class Role_step_vampire extends Role_vampire {
 	  (RoleUser::IsDelayCopy($user) && $user->IsCamp(Camp::VAMPIRE))) {
 	continue;
       }
-      $user->AddRole(DB::$USER->ByUname($uname)->GetID('infected'));
+      $user->AddRole(DB::$USER->ByUname($uname)->GetID($this->GetPartnerRole()));
     }
   }
 

@@ -21,8 +21,8 @@ class Role_vampire extends Role {
 
   protected function GetPartner() {
     $id        = $this->GetID();
-    $main      = 'infected';
-    $sub       = 'psycho_infected';
+    $main      = $this->GetPartnerRole();
+    $sub       = $this->GetAllPartnerRole();
     $main_list = [];
     $sub_list  = [];
     foreach (DB::$USER->Get() as $user) {
@@ -34,6 +34,21 @@ class Role_vampire extends Role {
       }
     }
     return [$main . '_list' => $main_list,  $sub . '_list' => $sub_list];
+  }
+
+  //仲間表示対象役職取得
+  final protected function GetPartnerRole() {
+    return 'infected';
+  }
+
+  //共通仲間表示対象役職取得
+  final protected function GetAllPartnerRole() {
+    return 'psycho_infected';
+  }
+
+  //自分の感染者判定
+  final protected function IsVampirePartner(User $user) {
+    return $user->IsPartner($this->GetPartnerRole(), $this->GetID());
   }
 
   public function OutputAction() {

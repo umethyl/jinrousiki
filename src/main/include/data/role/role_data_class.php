@@ -337,6 +337,7 @@ final class RoleData {
     'doom_vampire'		=> '冥血鬼',
     'sacrifice_vampire'		=> '吸血公',
     'soul_vampire'		=> '吸血姫',
+    'return_vampire'		=> '真祖',
     'scarlet_vampire'		=> '屍鬼',
     'chiroptera'		=> '蝙蝠',
     'poison_chiroptera'		=> '毒蝙蝠',

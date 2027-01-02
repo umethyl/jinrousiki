@@ -8,9 +8,12 @@
 //DB::$ROOM->Stack()->p('event', '◆Event');
 //Text::p(DB::$ROOM->game_option, '◆GameOption');
 
+/* OpenCast */
+//検証時には RoleFilterData::$close_cast の優先順位を入れ替える
+//Text::v(OptionManager::IsRoomOpenCast(), '◆OpenCast');
+
 /* USER */
 //Text::p(DB::$USER->GetRole(), '◆ROOM/Role');
-//Text::v(DB::$ROOM->IsOpenCast(), '◆OpenCast');
 //foreach (DB::$USER->Get() as $user) {
 //  Text::p($user->Stack(), "◆{$user->uname} [{$user->main_role}]");
 //}
