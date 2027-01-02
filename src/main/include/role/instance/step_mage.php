@@ -66,7 +66,7 @@ class Role_step_mage extends Role_mage {
     $handle_stack = [];
     foreach ($stack as $id) { //投票順に意味があるので sort しない
       //対象者のみ憑依追跡する
-      $target_stack[] = ($id == $target->id) ? DB::$USER->ByReal($id)->id : $id;
+      $target_stack[] = ($id == $target->id) ? DB::$USER->GetRealID($id) : $id;
       $handle_stack[] = DB::$USER->ByID($id)->handle_name;
     }
 

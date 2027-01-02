@@ -99,6 +99,11 @@ final class UserLoader extends stdClass {
     return GM::ID;
   }
 
+  //実ユーザー ID 取得
+  public function GetReadID($id) {
+    return $this->ByReal($id)->id;
+  }
+
   //生存者を取得する
   public function SearchLive($strict = false) {
     $stack = [];

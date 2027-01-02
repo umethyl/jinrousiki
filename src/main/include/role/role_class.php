@@ -835,7 +835,7 @@ abstract class Role extends stdClass {
       $user = DB::$USER->ByID($id);
       $live = DB::$USER->IsVirtualLive($user->id); //生死判定は仮想を使う
       $this->ValidateVoteNightTarget($user, $live);
-      $target_stack[$id] = DB::$USER->ByReal($id)->id;
+      $target_stack[$id] = DB::$USER->GetRealID($id);
       $handle_stack[$id] = $user->handle_name;
     }
 
