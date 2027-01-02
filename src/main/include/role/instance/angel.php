@@ -18,7 +18,7 @@ class Role_angel extends Role_cupid {
 
   //共感者判定
   protected function IsSympathy(User $a, User $b) {
-    return ! Sex::IsSame($a, $b);
+    return false === Sex::IsSame($a, $b);
   }
 
   //共感者付加処理

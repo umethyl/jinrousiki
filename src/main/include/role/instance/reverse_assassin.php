@@ -47,7 +47,7 @@ class Role_reverse_assassin extends Role_assassin {
 	}
 
 	$virtual = $user->GetVirtual();
-	if (! $user->IsSame($virtual)) { //憑依中ならリセット
+	if ($user->IsPossessed($virtual)) { //憑依中ならリセット
 	  $user->ReturnPossessed('possessed_target'); //本人
 	  $virtual->ReturnPossessed($role); //憑依先
 	}
@@ -67,7 +67,7 @@ class Role_reverse_assassin extends Role_assassin {
 	$virtual->Flag()->On(UserMode::REVIVE);
 	DB::$ROOM->StoreDead($virtual->handle_name, DeadReason::REVIVE_SUCCESS);
       } else {
-	if (! $user->IsSame($user->GetReal())) { //憑依されていたらリセット
+	if ($user->IsPossessed()) { //憑依されていたらリセット
 	  $user->ReturnPossessed($role);
 	}
 	$user->Revive(); //蘇生処理

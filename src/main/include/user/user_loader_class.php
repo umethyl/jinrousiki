@@ -245,8 +245,8 @@ final class UserLoader extends stdClass {
       break;
 
     default: //遺言処理
-      $user->StoreLastWords($virtual->handle_name);
-      if (false === $virtual->IsSame($real)) {
+      $real->StoreLastWords($virtual->handle_name);
+      if ($virtual->IsPossessed($real)) {
 	$virtual->StoreLastWords();
       }
       break;

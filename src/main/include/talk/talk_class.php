@@ -286,7 +286,7 @@ final class TalkBuilder {
     case RoomScene::DAY:
     case RoomScene::NIGHT:
       $virtual = $actor->GetVirtual();
-      if (false === $actor->IsSame($virtual)) {
+      if ($actor->IsPossessed($virtual)) {
 	$actor = $virtual;
       }
       break;
@@ -679,7 +679,7 @@ final class TalkBuilder {
 	if (! $this->IsMindRead($talk, $actor, $real_actor, true)) {
 	  return false;
 	}
-      } elseif (! $this->actor->IsSame($actor)) {
+      } elseif ($this->actor->IsPossessed($actor)) {
 	return false;
       }
     }

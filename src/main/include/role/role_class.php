@@ -522,7 +522,7 @@ abstract class Role extends stdClass {
     if ($this->IsVoteDayCheckBoxSelf()) {
       return true;
     } else {
-      return false === $user->IsSame($virtual_self);
+      return $user->IsPossessed($virtual_self);
     }
   }
 

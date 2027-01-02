@@ -72,7 +72,7 @@ class Role_possessed_wolf extends Role_wolf {
 	  $this->PossessedCancelWolfKill($target);
 	}
 
-	if (! $user->IsSame($virtual)) { //憑依中なら元の体に戻される
+	if ($user->IsPossessed($virtual)) { //憑依中なら元の体に戻される
 	  //憑依先のリセット処理
 	  $virtual->ReturnPossessed('possessed');
 	  $virtual->StoreLastWords();
@@ -107,7 +107,7 @@ class Role_possessed_wolf extends Role_wolf {
 	$user->Update('last_words', null);
       }
 
-      if (! $user->IsSame($virtual)) { //多段憑依対応
+      if ($user->IsPossessed($virtual)) { //多段憑依対応
 	$virtual->ReturnPossessed('possessed');
 	if ($user->IsLive(true)) {
 	  $virtual->StoreLastWords();

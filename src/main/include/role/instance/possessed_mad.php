@@ -85,7 +85,7 @@ class Role_possessed_mad extends Role {
       return false;
     } elseif (RoleUser::LimitedPossessed($user)) {
       return false;
-    } elseif (false === $user->IsSame($user->GetReal())) {
+    } elseif ($user->IsPossessed()) {
       return false;
     }
     $this->AddStack($user->id, 'possessed_dead');

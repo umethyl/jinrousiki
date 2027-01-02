@@ -184,7 +184,7 @@ class Role_poison_cat extends Role {
 
       $virtual = $user->GetVirtual();
       if ($user->IsDead()) { //確定死者
-	if (! $user->IsSame($virtual)) { //憑依後に死亡していた場合はリセット処理を行う
+	if ($user->IsPossessed($virtual)) { //憑依後に死亡していた場合はリセット処理を行う
 	  $user->ReturnPossessed('possessed_target');
 
 	  //憑依先が他の憑依能力者に憑依されていないのならリセット処理を行う
@@ -209,7 +209,7 @@ class Role_poison_cat extends Role {
 	$this->RevivePossessedCancel($user); //憑依キャンセル判定
 	return true;
       } else { //当夜に死んだケース
-	if (! $user->IsSame($virtual)) { //憑依中ならリセット
+	if ($user->IsPossessed($virtual)) { //憑依中ならリセット
 	  $user->ReturnPossessed('possessed_target'); //本人
 	  $virtual->ReturnPossessed('possessed'); //憑依先
 	}
@@ -228,7 +228,7 @@ class Role_poison_cat extends Role {
 	return true;
       }
 
-      if (! $user->IsSame($user->GetReal())) { //憑依されていたらリセット
+      if ($user->IsPossessed()) { //憑依されていたらリセット
 	$user->ReturnPossessed('possessed');
       }
     }
