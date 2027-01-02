@@ -593,7 +593,7 @@ final class TalkBuilder {
       if ($talk->scene == RoomScene::HEAVEN) {
 	$real = $user;
       } elseif (null === $real) {
-	$real = DB::$USER->ByReal($user->id);
+	$real = $user->GetReal();
       }
       $name .= $real->GenerateShortRoleName();
     } elseif (RQ::Fetch()->name && DB::$ROOM->IsFinished()) { //ユーザ名表示モード

@@ -422,7 +422,7 @@ final class VoteDay extends VoteBase {
       $list      = DB::$ROOM->Stack()->GetKey('vote', $id);			//投票データ
       $virtual   = DB::$USER->ByVirtual($id);					//仮想ユーザ
       $target    = DB::$USER->ByVirtual($list['target_no']);			//投票先の仮想ユーザ
-      $real      = DB::$USER->ByReal($virtual->id);				//実ユーザ
+      $real      = $virtual->GetReal();						//実ユーザ
       $vote      = ArrayFilter::GetInt($list, 'vote_number');			//投票数
       $base_poll = ArrayFilter::GetInt($vote_count_list, $virtual->uname);	//得票数 (補正前)
       RoleManager::Stack()->Set(VoteDayElement::POLL_NUMBER, $base_poll);

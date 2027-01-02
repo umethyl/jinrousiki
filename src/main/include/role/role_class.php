@@ -817,7 +817,7 @@ abstract class Role extends stdClass {
 	$this->ValidateVoteNightTarget($user, $live);
 	
 	//憑依者がすでに死んでいたら元の投票先を見る (死者投票型対応)
-	$real = DB::$USER->ByReal($user->id);
+	$real   = $user->GetReal();
 	$target = $real->IsLive() ? $real : $user;
 	$this->SetStack($target->id, RequestDataVote::TARGET);
 	$this->SetStack($user->handle_name, 'target_handle');

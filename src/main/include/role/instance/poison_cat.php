@@ -228,7 +228,7 @@ class Role_poison_cat extends Role {
 	return true;
       }
 
-      if (! $user->IsSame(DB::$USER->ByReal($user->id))) { //憑依されていたらリセット
+      if (! $user->IsSame($user->GetReal())) { //憑依されていたらリセット
 	$user->ReturnPossessed('possessed');
       }
     }
