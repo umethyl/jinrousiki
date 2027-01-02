@@ -285,7 +285,7 @@ final class TalkBuilder {
     switch ($talk->scene) { //仮想ユーザセット
     case RoomScene::DAY:
     case RoomScene::NIGHT:
-      $virtual = DB::$USER->ByVirtual($actor->id);
+      $virtual = $actor->GetVirtual();
       if (false === $actor->IsSame($virtual)) {
 	$actor = $virtual;
       }
