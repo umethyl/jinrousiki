@@ -43,7 +43,7 @@ final class RoleFilterData {
     'revive_medium', 'poison_cat', 'revive_cat', 'sacrifice_cat', 'doom_cat', 'missfire_cat',
     'fetish_cat', 'eclipse_cat', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
     'invoke_returner', 'revive_priest', 'evoke_scanner', 'revive_doll_master', 'return_fox',
-    'revive_fox', 'revive_vampire', 'soul_mania', 'dummy_mania', 'revive_mania'
+    'revive_fox', 'revive_vampire', 'return_vampire', 'soul_mania', 'dummy_mania', 'revive_mania'
   ];
 
   //発言表示
@@ -346,7 +346,8 @@ final class RoleFilterData {
   //蘇生制限判定
   public static $limited_revive = [
     'detective_common', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
-    'invoke_returner', 'return_fox', 'scarlet_vampire', 'resurrect_mania', 'jammer_ressurect'
+    'invoke_returner', 'return_fox', 'return_vampire', 'scarlet_vampire', 'resurrect_mania',
+    'jammer_ressurect'
   ];
 
   //復活
@@ -359,7 +360,9 @@ final class RoleFilterData {
   public static $disable_resurrect = ['seal_wolf'];
 
   //生還
-  public static $revive_return = ['returner', 'hood_return', 'stone_return', 'suspend_return'];
+  public static $revive_return = [
+    'returner', 'hood_return', 'stone_return', 'suspend_return', 'return_vampire'
+  ];
 
   //仮死生還
   public static $suspend_return = ['thorn_returner', 'aspirate_returner', 'invoke_returner'];
@@ -389,8 +392,8 @@ final class RoleFilterData {
   public static $limited_possessed = [
     'detective_common', 'returner', 'hood_returner', 'thorn_returner', 'aspirate_returner',
     'invoke_returner', 'revive_priest', 'revive_pharmacist', 'revive_brownie', 'revive_doll',
-    'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid', 'scarlet_vampire', 'revive_ogre',
-    'revive_avenger', 'resurrect_mania', 'revive_mania'
+    'revive_wolf', 'revive_mad', 'return_fox', 'revive_cupid', 'return_vampire', 'scarlet_vampire',
+    'revive_ogre', 'revive_avenger', 'resurrect_mania', 'revive_mania'
   ];
 
   //暗殺反射判定 (常時反射)
@@ -447,7 +450,7 @@ final class RoleFilterData {
     CampGroup::CUPID		=> 'minstrel_cupid',
     CampGroup::ANGEL		=> 'sacrifice_angel',
     CampGroup::QUIZ		=> 'quiz',
-    CampGroup::VAMPIRE		=> 'soul_vampire',
+    CampGroup::VAMPIRE		=> 'return_vampire',
     CampGroup::CHIROPTERA	=> 'boss_chiroptera',
     CampGroup::FAIRY		=> 'ice_fairy',
     CampGroup::OGRE		=> 'sacrifice_ogre',

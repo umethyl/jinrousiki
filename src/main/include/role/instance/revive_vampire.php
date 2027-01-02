@@ -65,10 +65,6 @@ class Role_revive_vampire extends Role_vampire {
     RoleManager::SetVoteData($vote_data);
   }
 
-  protected function GetReviveRate() {
-    return 25;
-  }
-
   protected function GetMissfireRate($revive) {
     return 0;
   }

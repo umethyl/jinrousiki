@@ -334,6 +334,7 @@ class ResultList extends RoleMessageList {
   public $result_doom_vampire = ['message' => "さんは|冥血鬼|でした", 'type' => 'result_vampire'];
   public $result_sacrifice_vampire = ['message' => "さんは|吸血公|でした", 'type' => 'result_vampire'];
   public $result_soul_vampire = ['message' => "さんは|吸血姫|でした", 'type' => 'result_vampire'];
+  public $result_return_vampire = ['message' => "さんは|真祖|でした", 'type' => 'result_vampire'];
   public $result_scarlet_vampire = ['message' => "さんは|屍鬼|でした", 'type' => 'result_vampire'];
   public $result_chiroptera = ['message' => "さんは|蝙蝠|でした", 'delimiter' => ['|' => 'chiroptera']];
   public $result_poison_chiroptera = ['message' => "さんは|毒蝙蝠|でした", 'type' => 'result_chiroptera'];

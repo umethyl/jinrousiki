@@ -17,10 +17,8 @@ class Role_follow_vampire extends Role_vampire {
 
   //巻き添え吸血死処理
   private function InfectFollowed() {
-    $id   = $this->GetID();
-    $role = 'infected';
     foreach (DB::$USER->GetRoleUser($role) as $user) {
-      if ($user->IsPartner($role, $id) && $user->IsLive(true) &&
+      if ($this->IsVampirePartner($user) && $user->IsLive(true) &&
 	  false === RoleUser::Avoid($user)) {
 	DB::$USER->Kill($user->id, DeadReason::VAMPIRE_KILLED);
       }
