@@ -285,8 +285,8 @@ final class TalkBuilder {
     switch ($talk->scene) { //仮想ユーザセット
     case RoomScene::DAY:
     case RoomScene::NIGHT:
-      $virtual = DB::$USER->ByVirtual($actor->id);
-      if (false === $actor->IsSame($virtual)) {
+      $virtual = $actor->GetVirtual();
+      if ($actor->IsPossessed($virtual)) {
 	$actor = $virtual;
       }
       break;
@@ -593,7 +593,7 @@ final class TalkBuilder {
       if ($talk->scene == RoomScene::HEAVEN) {
 	$real = $user;
       } elseif (null === $real) {
-	$real = DB::$USER->ByReal($user->id);
+	$real = $user->GetReal();
       }
       $name .= $real->GenerateShortRoleName();
     } elseif (RQ::Fetch()->name && DB::$ROOM->IsFinished()) { //ユーザ名表示モード
@@ -679,7 +679,7 @@ final class TalkBuilder {
 	if (! $this->IsMindRead($talk, $actor, $real_actor, true)) {
 	  return false;
 	}
-      } elseif (! $this->actor->IsSame($actor)) {
+      } elseif ($this->actor->IsPossessed($actor)) {
 	return false;
       }
     }

@@ -609,7 +609,7 @@ final class GameHTML {
 
     $header = Text::BR . Message::SPACER;
     $uname  = Text::Replace($user->uname, $stack->trip_from, $stack->trip_to); //トリップ対応
-    if (! $real->IsSame($user) && $real->IsLive()) { //憑依状態なら憑依者を追加
+    if ($real->IsPossessed($user) && $real->IsLive()) { //憑依状態なら憑依者を追加
       $uname .= $header . Text::QuoteBracket($real->uname);
     }
 

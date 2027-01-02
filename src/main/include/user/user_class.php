@@ -254,6 +254,11 @@ final class User extends StackManager {
     return $this->IsSameName(GM::DUMMY_BOY) && ! ($strict && DB::$ROOM->IsQuiz());
   }
 
+  //憑依判定
+  public function IsPossessed(User $user = null) {
+    return false === $this->IsSame($user ?? $this->GetReal());
+  }
+
   //役職判定
   public function IsRole(...$target_list) {
     $role_list = $this->role_list;

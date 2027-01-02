@@ -99,6 +99,11 @@ final class UserLoader extends stdClass {
     return GM::ID;
   }
 
+  //実ユーザー ID 取得
+  public function GetReadID($id) {
+    return $this->ByReal($id)->id;
+  }
+
   //生存者を取得する
   public function SearchLive($strict = false) {
     $stack = [];
@@ -209,9 +214,9 @@ final class UserLoader extends stdClass {
   //仮想的な生死を返す
   public function IsVirtualLive($id, $strict = false) {
     //憑依されている場合は憑依者の生死を返す
-    $real_user = $this->ByReal($id);
-    if ($real_user->id != $id) {
-      return $real_user->IsLive($strict);
+    $real = $this->ByReal($id);
+    if ($real->id != $id) {
+      return $real->IsLive($strict);
     }
 
     //憑依先に移動している場合は常に死亡扱い
@@ -225,12 +230,12 @@ final class UserLoader extends stdClass {
 
   //死亡処理
   public function Kill($id, $reason, $type = null) {
-    $user = $this->ByReal($id);
-    if (false === $user->ToDead()) {
+    $real = $this->ByReal($id);
+    if (false === $real->ToDead()) {
       return false;
     }
 
-    $virtual = $this->ByVirtual($user->id);
+    $virtual = $real->GetVirtual();
     DB::$ROOM->StoreDead($virtual->handle_name, $reason, $type);
 
     switch ($reason) {
@@ -240,8 +245,8 @@ final class UserLoader extends stdClass {
       break;
 
     default: //遺言処理
-      $user->StoreLastWords($virtual->handle_name);
-      if (false === $virtual->IsSame($user)) {
+      $real->StoreLastWords($virtual->handle_name);
+      if ($virtual->IsPossessed($real)) {
 	$virtual->StoreLastWords();
       }
       break;

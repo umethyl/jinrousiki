@@ -522,7 +522,7 @@ abstract class Role extends stdClass {
     if ($this->IsVoteDayCheckBoxSelf()) {
       return true;
     } else {
-      return false === $user->IsSame($virtual_self);
+      return $user->IsPossessed($virtual_self);
     }
   }
 
@@ -817,7 +817,7 @@ abstract class Role extends stdClass {
 	$this->ValidateVoteNightTarget($user, $live);
 	
 	//憑依者がすでに死んでいたら元の投票先を見る (死者投票型対応)
-	$real = DB::$USER->ByReal($user->id);
+	$real   = $user->GetReal();
 	$target = $real->IsLive() ? $real : $user;
 	$this->SetStack($target->id, RequestDataVote::TARGET);
 	$this->SetStack($user->handle_name, 'target_handle');
@@ -835,7 +835,7 @@ abstract class Role extends stdClass {
       $user = DB::$USER->ByID($id);
       $live = DB::$USER->IsVirtualLive($user->id); //生死判定は仮想を使う
       $this->ValidateVoteNightTarget($user, $live);
-      $target_stack[$id] = DB::$USER->ByReal($id)->id;
+      $target_stack[$id] = DB::$USER->GetRealID($id);
       $handle_stack[$id] = $user->handle_name;
     }
 
